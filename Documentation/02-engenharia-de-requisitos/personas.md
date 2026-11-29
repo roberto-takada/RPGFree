@@ -1,10 +1,6 @@
 # RPGFree — Personas
 
-> **ARQUIVADO** (2026-11-29). Documento de origem das rodadas de levantamento, mantido para consulta histórica. Foi **substituído** pela documentação consolidada: veja o [índice](../README.md). Os números de RN, RF, UC e as decisões aqui podem estar **desatualizados**.
-
-
-> Status: **rascunho para validação**. Data: 2026-11-26.
-> Personas **fictícias**, construídas a partir das decisões das rodadas 1 a 4. Nomes, idades e perfis são ilustrativos. Referências no formato **RN-xx** apontam para as regras de negócio dos documentos [01](01-resumo-de-entendimento.md), [02](02-decisoes-rodada-2.md), [03](03-decisoes-rodada-3.md) e [04](04-decisoes-rodada-4.md).
+> **Versão consolidada 1.0** (2026-11-29). Personas **fictícias**, construídas a partir das decisões do projeto. Nomes, idades e perfis são ilustrativos. As referências **RN-xx** apontam para o catálogo de [Regras de negócio](regras-de-negocio.md). A evolução das decisões está no histórico do git.
 
 ## 1. Como usar este documento
 
@@ -317,91 +313,28 @@ Autor de cenários que quer compartilhar ou distribuir mundos prontos. **Fora do
 | Duda | | | ✔ | | | | ✔ |
 | Teo | | ✔ | | | ✔ | | |
 
-## 8. Decisões da validação das personas
+## 8. Regras de negócio relacionadas
 
-| # | Tema | Decisão |
-|---|---|---|
-| 1 | Marina | Perfil **leigo ou semi-leigo**, conhecimento limitado de sistemas de internet. Quer organizar mundo e campanha e, no futuro, mestrar com mapa de combate usando plugins baixados para as fichas. |
-| 2 | Acessibilidade | **Helena** e **Dona Lúcia** são as personas de **teste dos pontos de acessibilidade**. Viram critérios de aceite das interfaces. |
-| 3 | Modo desenvolvedor | Aceito como **Should Have ou Could Have** (RN-88). |
-| 4 | Espectador | Vê **somente o que existe ao vivo** e pode **interagir no chat** (RN-87). |
-| 5 | Novas personas | Aceitas: **Joãozinho** (guia passo a passo, Setup Wizard), **Paulo** (migra de outra ferramenta) e **Duda** (joga no dispositivo do Mestre). |
+| Persona | Regras principais |
+|---|---|
+| **Marina** (Mestre) | RN-05 a RN-08, RN-29, RN-30, RN-14, RN-15, RN-11, RN-12, RN-45, RN-89 |
+| **Caio** (Jogador) | RN-14, RN-15, RN-33, RN-34, RN-48, RN-85, RN-102, RN-87 |
+| **Rafael** (Administrador) | RN-47, RN-37, RN-51, RN-58, RN-59, RN-60 a RN-70, RN-80, RN-81, RN-116, RN-117 |
+| **Dona Lúcia** (Espectador) | RN-16, RN-87, RN-90, RN-96, RN-46 |
+| **Bruno** (Dev de plugin) | RN-21, RN-44, RN-57, RN-88, RN-111, RN-118 |
+| **Helena** (acessibilidade) | RN-46, RN-122, RN-72 |
+| **Joãozinho** (guia passo a passo) | RN-45, RN-89, RN-93, RN-95, RN-97 |
+| **Paulo** (migração, fora do MVP) | RN-91 |
+| **Duda** (dispositivo compartilhado, fora do MVP) | RN-92, RN-120 |
+| **Teo** (criador de conteúdo, Could) | RN-27 |
 
-### Regras de negócio decorrentes
-- **RN-16 (revisada)** O Espectador não edita conteúdo, mas **participa do chat** da sessão.
-- **RN-87** O Espectador vê **apenas o que está ao vivo** (sessão em andamento, no que o Mestre expôs aos presentes). Não navega pelo mundo ou pela campanha fora da sessão. Pode escrever no chat, sujeito às regras da mesa. *(quanto à moderação do chat, ver ponto 9.3)*
-- **RN-88** *(Should/Could Have)* O sistema oferece um **modo desenvolvedor** para plugins: logs detalhados, recarga a quente e validação do plugin. Só o Administrador o habilita.
-- **RN-89** O sistema oferece um **Setup Wizard** guiado no primeiro uso:
-  - cria a conta do Administrador, exibindo o código de recuperação uma única vez (RN-48);
-  - pergunta o modo de uso (só neste computador ou com amigos) e aplica padrões seguros;
-  - evita jargão técnico e decisões desnecessárias;
-  - termina com uma lista de "primeiros passos" (criar mundo, convidar jogador, fazer backup).
-  O assistente deve cumprir WCAG 2.2 AA e ser **testado com a persona Joãozinho** como critério de aceite.
+Catálogo completo em [Regras de negócio](regras-de-negocio.md).
 
-## 9. Decisões da segunda validação
+## 9. Decisões de escopo das personas
 
-| # | Tema | Decisão |
-|---|---|---|
-| 1 | Setup Wizard | **Must Have.** |
-| 2 | Importar de outras ferramentas (Paulo) | **Fora do MVP.** |
-| 3 | Chat do Espectador | O Mestre pode **limitar** os espectadores, e eles têm **canal separado** dos jogadores. |
-| 4 | Jogador sem conta (Duda) | **Fora do escopo por ora.** Evolui para **conta de convidado temporária** (opção a) assim que possível. |
-| 5 | Ajuda guiada | **Ajuda contextual** além do primeiro uso. |
-
-### Regras de negócio decorrentes
-- **RN-89 (revisada)** O **Setup Wizard** é **Must Have**. No MVP, o assistente cobre o **uso local** e a **rede local** (RN-95). A configuração de **acesso pela internet** é **Could Have** (RN-94).
-- **RN-94** *(Could Have)* Ao escolher o modo "convidar amigos pela internet", o Setup Wizard conduz a configuração de acesso remoto:
-  - verifica se o servidor está acessível de fora, mostra o **endereço** que os amigos devem usar e permite **copiá-lo** com um clique;
-  - configura a **porta** do servidor e orienta (ou automatiza, se possível) o **redirecionamento de porta** no roteador;
-  - explica cada passo em linguagem simples, sem jargão (RN-89, RN-93);
-  - testa a conexão e informa **sucesso ou o que falhou**, com instruções de correção;
-  - ativa por padrão proteções mínimas de acesso remoto (por exemplo, conexão cifrada, quando viável);
-  - oferece uma saída "voltar para uso só neste computador", que desfaz a abertura.
-  *(Could Have: só entra depois de o estudo de mitigação de riscos, em ADR, concluir um caminho seguro; ver seção 10 e R-05)*
-- **RN-95** No MVP, o Setup Wizard oferece dois modos: **só neste computador** e **rede local** (amigos na mesma casa ou rede). Para os dois, mostra o endereço de acesso e como copiá-lo. O acesso pela internet **não é configurado pelo assistente** no MVP; a documentação e a ajuda contextual (RN-93) explicam as opções disponíveis.
-- **RN-97** Para convidar amigos **fora da rede local** no MVP, o sistema oferece um **guia na documentação e na ajuda contextual** (RN-93) que explica as opções, os riscos e a alternativa de hospedagem em nuvem (RN-23). A solução guiada e mais segura fica para depois do estudo de mitigação (ADR).
-- **RN-96** O Mestre pode **desligar a leitura do canal dos jogadores pelos espectadores** (por sessão). O padrão é leitura permitida (RN-87).
-- **RN-87 (revisada)** O chat tem dois canais: **canal dos jogadores** e **canal dos espectadores**.
-  - O **Espectador** pode **ler os dois canais** e **escrever apenas no canal dos espectadores**.
-  - O **Jogador** só **lê e escreve no canal dos jogadores**. Não vê o canal dos espectadores.
-  - O **Mestre** acompanha os dois canais.
-  - O Espectador continua vendo apenas o que está ao vivo (nunca o mundo ou a campanha fora da sessão).
-- **RN-90** O **Mestre pode limitar o chat dos espectadores** (por exemplo, silenciar um espectador, desativar o canal ou restringi-lo temporariamente). Os mecanismos exatos serão definidos nos requisitos.
-- **RN-91** A **importação de conteúdo de outras ferramentas** está **fora do MVP**. Quando entrar, deve ser pensada como extensão (plugin), com Markdown ou texto como primeiro formato (Could Have).
-- **RN-92** **Jogador sem conta própria** está **fora do escopo** inicial (vale a RN-01). A evolução prevista é a **conta de convidado temporária**, criada pelo Mestre e válida só para a sessão.
-- **RN-93** O sistema oferece **ajuda contextual** persistente (dicas na própria tela, explicação do que cada ação faz, e possibilidade de reabrir tutoriais), além do Setup Wizard. Pode ser ativada ou desativada pelo usuário. Prioridade **Should Have** (o Setup Wizard é Must Have).
-
-### Respostas da terceira validação
-- O Setup Wizard **configura rede, endereços e portas** quando o usuário escolhe convidar amigos (RN-94).
-- O Espectador **lê os dois canais** e escreve só no dos espectadores. O Jogador lê e escreve só no dos jogadores (RN-87).
-- A ajuda contextual é **Should Have** (RN-93).
-
-### Respostas da quarta validação
-- O **acesso pela internet** (abrir o servidor) fica como **Could Have** no Wizard (RN-94). No MVP o Wizard cobre uso local e rede local (RN-95).
-- As **possibilidades de mitigação da exposição à internet** serão **investigadas** antes de qualquer implementação (estudo e ADR).
-- O Mestre pode **desligar por sessão** a leitura do canal dos jogadores pelos espectadores (RN-96).
-
-## 10. Riscos e pontos em aberto
-
-### Riscos
-| ID | Risco | Mitigação / situação |
-|---|---|---|
-| **R-05** | **Expor o servidor à internet** para um usuário leigo: roteadores diferentes, CGNAT do provedor (sem IP público), IP que muda, exposição a varreduras e ataques. | O assistente **não abre** o servidor no MVP (RN-94 é Could Have). Estudar mitigações em ADR antes de implementar. |
-| **R-06** | **Wizard prometendo o que não consegue** (roteadores e provedores). | Reduzido pelo escopo do MVP (uso local e rede local). Se RN-94 entrar: testar a conexão antes de dizer "pronto" e falhar de forma amigável. |
-| **R-07** | **Espectador lendo o canal dos jogadores** pode revelar planos e spoilers. | Mestre desativa por sessão (RN-96). |
-
-### Pontos em aberto
-1. **Estudo de mitigação da exposição à internet (ADR):** avaliar, sem decidir agora:
-   - redirecionamento de porta (UPnP ou manual guiado);
-   - túnel de terceiros (dispensa abrir portas, mas traz dependência externa e privacidade a avaliar);
-   - VPN privada entre os participantes;
-   - hospedagem em nuvem pelo Mestre (RN-23);
-   - HTTPS e certificado/domínio para leigos.
-   Critérios: segurança, funcionar para leigos, privacidade (LGPD), custo e dependências externas.
-2. ~~Convidar amigos fora da rede local no MVP~~ **Resolvido** (RN-97): guia na documentação e na ajuda contextual, até existir uma solução mais segura.
-
-## 11. Próximos passos
-
-1. O ponto 1 da seção 10 (estudo de mitigação) segue como ADR futuro. Os demais estão resolvidos.
-2. Gerar os **Requisitos funcionais e não funcionais** em `06-requisitos.md`, com rastreio às RN e às personas.
-3. Em seguida, **casos de uso** das Partes A e B.
+- **Marina** é o público principal: perfil **leigo ou semi-leigo**, que mestra no futuro com mapa de combate e plugins baixados.
+- **Helena** e **Dona Lúcia** são as personas de **teste de acessibilidade**: seus cenários viram **critérios de aceite** das interfaces.
+- **Joãozinho** é o teste do **Setup Wizard** (Must Have) e da **ajuda contextual** (Should Have).
+- **Bruno** usa um **modo desenvolvedor** que é Should/Could Have (RN-88).
+- **Paulo** (importar de outras ferramentas) e **Duda** (jogador sem conta) ficam **fora do MVP**.
+- O **Espectador** vê só o que está ao vivo e usa o canal dos espectadores (RN-87).

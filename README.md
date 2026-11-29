@@ -31,14 +31,14 @@ Comece pelo [índice da documentação](Documentation/README.md).
 
 | Documento | Conteúdo |
 |---|---|
-| [Engenharia de Software](Documentation/01-engenharia-de-software.md) | Visão, escopo, arquitetura e práticas |
+| [Engenharia de Software](Documentation/01-engenharia-de-software/README.md) | Visão, escopo, arquitetura e práticas |
 | [Engenharia de Requisitos](Documentation/02-engenharia-de-requisitos/README.md) | Regras de negócio, requisitos e rastreabilidade |
-| [Personas](Documentation/03-personas.md) | Quem usa o sistema |
-| [Casos de uso](Documentation/04-casos-de-uso.md) | Como cada ator usa o sistema |
-| [Modelo de domínio](Documentation/05-modelo-de-dominio.md) | Entidades e regras de visibilidade |
-| [Riscos e pendências](Documentation/06-riscos-e-pendencias.md) | O que falta fazer |
+| [Personas](Documentation/02-engenharia-de-requisitos/personas.md) | Quem usa o sistema |
+| [Casos de uso](Documentation/02-engenharia-de-requisitos/casos-de-uso.md) | Como cada ator usa o sistema |
+| [Modelo de domínio](Documentation/03-modelo-de-dominio.md) | Entidades e regras de visibilidade |
+| [Riscos e pendências](Documentation/01-engenharia-de-software/riscos-e-pendencias.md) | O que falta fazer |
 | [ADRs](Documentation/adr/README.md) | Decisões de arquitetura |
-| [Glossário](Documentation/07-glossario.md) | Termos do projeto |
+| [Glossário](Documentation/glossario.md) | Termos do projeto |
 
 ## Licença
 

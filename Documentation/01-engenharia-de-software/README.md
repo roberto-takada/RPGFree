@@ -1,6 +1,6 @@
 # RPGFree — Engenharia de Software
 
-> **Versão consolidada 1.0** (2026-11-29). Visão do produto, escopo, arquitetura em alto nível, práticas de engenharia e plano de entrega. As decisões técnicas detalhadas estão nos [ADRs](adr/README.md). O que o sistema deve fazer está na [Engenharia de Requisitos](02-engenharia-de-requisitos/README.md).
+> **Versão consolidada 1.0** (2026-11-29). Visão do produto, escopo, arquitetura em alto nível, práticas de engenharia e plano de entrega. As decisões técnicas detalhadas estão nos [ADRs](../adr/README.md). O que o sistema deve fazer está na [Engenharia de Requisitos](../02-engenharia-de-requisitos/README.md).
 
 ## 1. Visão
 
@@ -17,7 +17,7 @@ O **RPGFree** é um ecossistema **open source** (GNU GPL v3 ou posterior), **gra
 **Diferencial pretendido:** não é um conceito original. A proposta é ser uma opção **livre, simples de hospedar por leigos, segura por padrão e rápida na mesa**, com **colaboração em tempo real** na criação do mundo.
 
 ### Quem usa
-Mestre, Jogador, Espectador e Administrador, representados pelas [personas](03-personas.md) Marina (público principal, leiga ou semi-leiga), Caio, Dona Lúcia, Rafael, Bruno, Helena (acessibilidade) e Joãozinho (guia passo a passo).
+Mestre, Jogador, Espectador e Administrador, representados pelas [personas](../02-engenharia-de-requisitos/personas.md) Marina (público principal, leiga ou semi-leiga), Caio, Dona Lúcia, Rafael, Bruno, Helena (acessibilidade) e Joãozinho (guia passo a passo).
 
 ## 2. Princípios
 
@@ -39,10 +39,10 @@ Mestre, Jogador, Espectador e Administrador, representados pelas [personas](03-p
 - **Sistema:** login e papéis, código de recuperação, sessões encerráveis, backup e importação, Setup Wizard, plugins declarativos com plugin de referência (D&D SRD 5.1), atualização manual guiada, acesso local, por portas guiadas ou por VPS, PT-BR e EN, testes automatizados e CI.
 
 ### 3.2 Depois do MVP
-Atualização dentro do aplicativo, script em plugins, acesso pela internet configurado pelo Wizard, neblina de guerra, grade hexagonal, mosaicos, PostgreSQL, Linux ARM64 e macOS, catálogo de plugins. Lista completa em [Riscos e pendências](06-riscos-e-pendencias.md).
+Atualização dentro do aplicativo, script em plugins, acesso pela internet configurado pelo Wizard, neblina de guerra, grade hexagonal, mosaicos, PostgreSQL, Linux ARM64 e macOS, catálogo de plugins. Lista completa em [Riscos e pendências](riscos-e-pendencias.md).
 
 ### 3.3 Ordem de desenvolvimento
-**PoC de CRDT** → **Parte A** → **Parte B** → **Parte C**, com o **sistema de plugins** pronto antes ou junto da Parte C. O MVP só é entregue quando as três partes têm sua versão mínima. O detalhamento em marcos é a pendência **P-01**.
+**PoC de CRDT** → **Parte A** → **Parte B** → **Parte C**, com o **sistema de plugins** pronto antes ou junto da Parte C. O MVP só é entregue quando as três partes têm sua versão mínima. O detalhamento em marcos está no [Roadmap](roadmap.md).
 
 ## 4. Arquitetura
 
@@ -83,16 +83,16 @@ flowchart TB
 
 | ADR | Tema | Decisão |
 |---|---|---|
-| [001](adr/ADR-001-stack-e-empacotamento.md) | Stack | **C# / .NET** no servidor, **YDotNet** para o CRDT, executável único para Windows e Linux. Plano B: implementação híbrida do CRDT. |
-| [002](adr/ADR-002-modelo-de-dados-e-armazenamento.md) | Dados | **SQLite** único (modo WAL), **versões imutáveis** com copy-on-write, mídia por hash, armazenamento frio comprimido. PostgreSQL como evolução. |
-| [003](adr/ADR-003-tempo-real-e-colaboracao.md) | Tempo real | **SignalR** (MessagePack), **Yjs** com servidor como relé autorizado por documento, servidor autoritativo no jogo. Plano B: dois canais. |
-| [004](adr/ADR-004-plugins-e-sandbox.md) | Plugins | **Declarativos** no MVP (manifesto JSON, esquemas, fórmulas, componentes). Script pós-MVP, com inclinação para JavaScript. |
-| [005](adr/ADR-005-atualizador.md) | Atualização | **Manual guiada** no MVP, instalação por usuário, reversão automática. Atualização no aplicativo depois. |
-| [006](adr/ADR-006-acesso-a-internet.md) | Acesso | **Modo local**, **portas guiadas** e **VPS**, com HTTPS tentado quando exposto e linha de base de segurança. |
-| [007](adr/ADR-007-licenciamento-do-plugin-de-referencia.md) | Licenças | **SRD 5.1 sob CC BY 4.0**, plugins em **repositórios separados**, núcleo GPL-3.0-or-later, DCO. |
-| [008](adr/ADR-008-metas-numericas.md) | Metas | Perfis de referência, metas em três níveis, retenção e segurança numéricas. |
-| [009](adr/ADR-009-framework-do-cliente-web.md) | Cliente | **Angular + TypeScript**, com editor e mapa fora do ciclo do framework. |
-| [010](adr/ADR-010-biblioteca-do-mapa.md) | Mapa | **PixiJS** com PoC, núcleo em TypeScript puro, camada acessível. Plano B: Konva. |
+| [001](../adr/ADR-001-stack-e-empacotamento.md) | Stack | **C# / .NET** no servidor, **YDotNet** para o CRDT, executável único para Windows e Linux. Plano B: implementação híbrida do CRDT. |
+| [002](../adr/ADR-002-modelo-de-dados-e-armazenamento.md) | Dados | **SQLite** único (modo WAL), **versões imutáveis** com copy-on-write, mídia por hash, armazenamento frio comprimido. PostgreSQL como evolução. |
+| [003](../adr/ADR-003-tempo-real-e-colaboracao.md) | Tempo real | **SignalR** (MessagePack), **Yjs** com servidor como relé autorizado por documento, servidor autoritativo no jogo. Plano B: dois canais. |
+| [004](../adr/ADR-004-plugins-e-sandbox.md) | Plugins | **Declarativos** no MVP (manifesto JSON, esquemas, fórmulas, componentes). Script pós-MVP, com inclinação para JavaScript. |
+| [005](../adr/ADR-005-atualizador.md) | Atualização | **Manual guiada** no MVP, instalação por usuário, reversão automática. Atualização no aplicativo depois. |
+| [006](../adr/ADR-006-acesso-a-internet.md) | Acesso | **Modo local**, **portas guiadas** e **VPS**, com HTTPS tentado quando exposto e linha de base de segurança. |
+| [007](../adr/ADR-007-licenciamento-do-plugin-de-referencia.md) | Licenças | **SRD 5.1 sob CC BY 4.0**, plugins em **repositórios separados**, núcleo GPL-3.0-or-later, DCO. |
+| [008](../adr/ADR-008-metas-numericas.md) | Metas | Perfis de referência, metas em três níveis, retenção e segurança numéricas. |
+| [009](../adr/ADR-009-framework-do-cliente-web.md) | Cliente | **Angular + TypeScript**, com editor e mapa fora do ciclo do framework. |
+| [010](../adr/ADR-010-biblioteca-do-mapa.md) | Mapa | **PixiJS** com PoC, núcleo em TypeScript puro, camada acessível. Plano B: Konva. |
 
 ### 4.3 Decisões transversais
 - **Isolamento do Texto do mestre:** é um documento separado, com permissão própria. Não existe "versão filtrada" dele (RN-29, RN-30).
@@ -121,7 +121,7 @@ flowchart TB
 1. A ramificação principal é **protegida**. Todo trabalho entra por **pull request**, mesmo com um desenvolvedor.
 2. O CI roda **build, testes, análise estática, vulnerabilidades e licenças** em cada commit e pull request. **CI verde** é obrigatório para o merge. Alvo de duração: até 15 minutos.
 3. **Commits descritivos** e histórico limpo. Contribuições com **DCO** (`Signed-off-by`).
-4. Pull requests que alteram regras ou requisitos **citam os IDs** (RN, RF, RNF, UC) e atualizam a [rastreabilidade](02-engenharia-de-requisitos/rastreabilidade.md).
+4. Pull requests que alteram regras ou requisitos **citam os IDs** (RN, RF, RNF, UC) e atualizam a [rastreabilidade](../02-engenharia-de-requisitos/rastreabilidade.md).
 5. Rotina noturna: carga, acessibilidade ampla, migração entre versões e licenças.
 
 ### 5.3 Releases e entrega (RNF-28)
@@ -165,7 +165,7 @@ Um item só é considerado **pronto** quando:
 | **Meio da Parte C** | Latência do mapa, chat e rolagens, orçamento de rede, cargas C1 a C4. |
 | **Antes do MVP** | **Congelar as metas**, consulta jurídica concluída, política de marca e `SECURITY.md`. |
 
-O plano de entrega detalhado (roadmap) e a organização dos repositórios são as próximas peças a escrever (pendências P-01 e P-02).
+O plano de entrega detalhado está no [Roadmap](roadmap.md). A [organização dos repositórios](repositorios.md) (pendência P-02) está validada (repositório na conta pessoal e assinatura de releases adiada).
 
 ## 8. Riscos
-O painel de riscos e pendências está em [Riscos e pendências](06-riscos-e-pendencias.md). Os maiores são o **tamanho do MVP com um só desenvolvedor**, o **CRDT em .NET**, o **vazamento por eventos de tempo real** e a **exposição do servidor à internet**.
+O painel de riscos e pendências está em [Riscos e pendências](riscos-e-pendencias.md). Os maiores são o **tamanho do MVP com um só desenvolvedor**, o **CRDT em .NET**, o **vazamento por eventos de tempo real** e a **exposição do servidor à internet**.

@@ -1,11 +1,7 @@
-# RPGFree — Casos de Uso (rascunho)
+# RPGFree — Casos de Uso
 
-> **ARQUIVADO** (2026-11-29). Documento de origem das rodadas de levantamento, mantido para consulta histórica. Foi **substituído** pela documentação consolidada: veja o [índice](../README.md). Os números de RN, RF, UC e as decisões aqui podem estar **desatualizados**.
-
-
-> Status: **rascunho para validação**. Data: 2026-11-26.
-> Deriva de [06-requisitos.md](06-requisitos.md), [05-personas.md](05-personas.md) e das RN dos documentos 01 a 04. Cobre as Partes **A**, **B** e **C parcial** (mapa, chat, dados, fichas, handouts), mais instalação, contas, plugins e atualização.
-> Notação: **UC-xx** caso de uso, **RF/RNF** requisitos, **RN** regras de negócio, **FA** fluxo alternativo, **FE** fluxo de exceção.
+> **Versão consolidada 1.0** (2026-11-29). Cobre as Partes **A**, **B** e **C parcial** (mapa, chat, dados, fichas, handouts), mais instalação, contas, plugins e atualização. Deriva dos [Requisitos funcionais](requisitos-funcionais.md), das [Personas](personas.md) e das [Regras de negócio](regras-de-negocio.md).
+> Notação: **UC-xx** caso de uso, **RF/RNF** requisitos, **RN** regras de negócio, **FA** fluxo alternativo, **FE** fluxo de exceção. Os casos marcados **pós-MVP** não entram na primeira entrega.
 
 ## 1. Atores
 
@@ -29,7 +25,7 @@ Os papéis Mestre, Jogador e Espectador são **por campanha**. O Administrador �
 | **Backup** | UC-20 Baixar backup (.zip) · UC-21 Importar backup · UC-22 Backup e importação da instância |
 | **Parte B: Campanhas** | UC-30 Publicar mundo como campanha · UC-31 Gerir participantes · UC-32 Conceder permissões · UC-33 Consultar campanha (visão parcial) · UC-34 Editar conteúdo permitido · UC-35 Trazer mudança do mundo para a campanha · UC-36 Reconectar após queda |
 | **Plugins** | UC-40 Instalar plugin · UC-41 Ativar/desativar plugin na campanha · UC-42 Bloquear plugin (Administrador) |
-| **Atualização** | UC-50 Verificar versão · UC-51 Atualizar o sistema |
+| **Atualização** | UC-52 Atualizar manualmente (MVP) · UC-50 Verificar versão (pós-MVP) · UC-51 Atualizar no aplicativo (pós-MVP) |
 | **Parte C: Mesa** | UC-60 Agendar e iniciar sessão · UC-61 Usar chat · UC-62 Moderar chat dos espectadores · UC-63 Rolar dados · UC-64 Gerir mapa de combate e tokens · UC-65 Usar fichas de personagens e NPCs · UC-66 Compartilhar handouts |
 
 ## 3. Diagrama textual de atores e casos
@@ -40,7 +36,7 @@ flowchart LR
   ADM --- UC04[UC-04 Gerir contas]
   ADM --- UC22[UC-22 Backup da instância]
   ADM --- UC42[UC-42 Bloquear plugin]
-  ADM --- UC51[UC-51 Atualizar sistema]
+  ADM --- UC52[UC-52 Atualizar manualmente]
   MES([Mestre]) --- UC10[UC-10 Gerir mundos]
   MES --- UC30[UC-30 Publicar campanha]
   MES --- UC32[UC-32 Conceder permissões]
@@ -157,7 +153,7 @@ flowchart LR
 - **Regra de segurança:** para o jogador, vínculos para entidades **não liberadas** não revelam o nome nem a existência (RN-14).
 
 #### UC-14 Gerir árvore genealógica
-- **Ator:** Mestre. **RF:** RF-36. **RN:** doc. 01 seção 6.
+- **Ator:** Mestre. **RF:** RF-36. **RN:** RN-04.
 - **Fluxo principal:** o Mestre relaciona personagens (pais, cônjuges, filhos), e o sistema desenha a árvore.
 - **FE1:** Relação cíclica ou impossível (por exemplo, alguém ser antepassado de si mesmo): o sistema impede e explica.
 - **Acessibilidade:** a árvore tem **alternativa textual** (lista hierárquica navegável por teclado, RNF-01).
@@ -291,14 +287,25 @@ flowchart LR
 
 ### 5.6 Atualização
 
-#### UC-50 Verificar versão
+#### UC-52 Atualizar manualmente (MVP)
+- **Ator:** Administrador. **RF:** RF-80. **RN:** RN-61, RN-66, RN-68, RN-112.
+- **Fluxo principal:**
+  1. O Administrador baixa o pacote da página de releases e confere o **checksum e a assinatura** (guia na documentação e na ajuda contextual).
+  2. Fecha o aplicativo e instala **por cima**, por usuário, sem privilégios de administrador. A **pasta de dados** não é tocada.
+  3. Na primeira partida, o sistema cria o **backup e o snapshot** automáticos, aplica a **migração** do banco e informa o resultado.
+  4. O sistema lista os **plugins que ficaram incompatíveis** com a nova versão da API, sem apagar dados (RN-59).
+- **FE1:** A migração falha: o sistema **reverte** o banco e o programa do backup, **recusa iniciar** e explica o motivo.
+- **FE2:** O banco tem **esquema mais novo** que o programa (versão anterior reinstalada): o sistema **recusa iniciar**, sem alterar dados.
+- **FA1 (reverter depois de usar a nova versão):** restaurar o backup pré-atualização **desfaz o que foi feito desde então**. O sistema avisa e oferece **baixar um backup do estado atual** antes.
+
+#### UC-50 Verificar versão *(pós-MVP)*
 - **Ator:** Sistema, Administrador. **RF:** RF-80, RF-81. **RN:** RN-60 a RN-65, RN-69.
 - **Pré-condição:** o Administrador **habilitou** a verificação (opt-in).
 - **Fluxo principal:** uma vez por dia o sistema consulta o GitHub Releases e, se há versão nova, mostra o **aviso e o changelog** ao Administrador.
 - **FE1:** Sem internet ou limite de requisições: falha em silêncio e tenta mais tarde.
 - **Regra:** não envia telemetria nem identificadores da instância.
 
-#### UC-51 Atualizar o sistema
+#### UC-51 Atualizar no aplicativo *(pós-MVP)*
 - **Ator:** Administrador. **RF:** RF-82, RF-83. **RN:** RN-64, RN-66 a RN-68.
 - **Fluxo principal:**
   1. O Administrador clica em **"Desejo Atualizar"**.
@@ -371,7 +378,7 @@ flowchart LR
 | Caso de uso | RF principais |
 |---|---|
 | UC-01 | RF-01 a RF-06 |
-| UC-02 a UC-06 | RF-10 a RF-21, RF-24 |
+| UC-02 a UC-06 | RF-10 a RF-21, RF-24 a RF-26 |
 | UC-10, UC-11 | RF-30 a RF-32 |
 | UC-12, UC-13 | RF-33 a RF-35 |
 | UC-14 a UC-16 | RF-36 a RF-38 |
@@ -382,42 +389,6 @@ flowchart LR
 | UC-33, UC-34 | RF-61, RF-63 a RF-65 |
 | UC-35, UC-36 | RF-66 a RF-68 |
 | UC-40 a UC-42 | RF-70 a RF-74 |
-| UC-50, UC-51 | RF-80 a RF-83 |
+| UC-52 | RF-80 |
+| UC-50, UC-51 (pós-MVP) | RF-81 a RF-83 |
 | UC-60 a UC-66 | RF-90 a RF-99 |
-
-## 7. Decisões e pontos em aberto
-
-### Decisões
-1. **Instalação de plugins:** o Administrador **autoriza** o uso, mesmo que o Mestre copie o arquivo (UC-40, RF-71).
-2. **"Ver como jogador":** **Must** (UC-32, RF-69).
-3. **Rolagens secretas do Mestre:** entram no MVP (UC-63, RF-94).
-4. **Mapa:** ocultar tokens é Must (RF-95). **Neblina de guerra e áreas ocultas** são **Should** (RF-99).
-5. **Importação:** o usuário **digita o nome do objeto** para confirmar (UC-21, RF-52).
-6. **Exclusão de conta:** **anonimização** (RN-98, RF-24, UC-04).
-
-### Regra de negócio
-- **RN-98 (revisada)** Ao excluir uma conta, o sistema **anonimiza** o usuário:
-  - anotações e contribuições passam a constar como "usuário removido";
-  - os dados pessoais são apagados;
-  - as **mensagens de chat mantêm o nome de usuário** (apelido), para preservar o contexto das sessões para os demais participantes.
-- **RN-99** Um **Mestre dono de campanhas não pode excluir a conta** enquanto não **transferir as campanhas a outro Mestre** ou **baixar o backup** delas. O sistema explica a pendência e oferece os dois caminhos.
-
-### Decisões da última rodada
-1. **Chat:** o nome de usuário é mantido nas mensagens.
-2. **Mestre excluído:** a exclusão é impedida até transferir as campanhas ou baixar o backup (RN-99).
-
-### Decisões complementares
-1. **Apelido (nickname):** além do nome de usuário de login, cada conta possui um **apelido**, que é o nome exibido ao grupo (chat, histórico, presença). O sistema orienta a **não usar o nome real**.
-2. **Troca de apelido:** o usuário pode trocar o apelido a qualquer momento, inclusive antes de excluir a conta, e a troca **vale retroativamente** nas mensagens e no histórico (RN-100).
-
-### Regra de negócio
-- **RN-100** Cada usuário tem um **apelido** exibido aos demais. O apelido pode ser alterado e a alteração vale retroativamente. Na exclusão da conta, as mensagens de chat **mantêm o apelido vigente** (RN-98).
-
-### Em aberto
-Nenhum. Ajuste decorrente: onde os textos acima dizem "nome de usuário" no chat e no histórico, vale o **apelido** (RN-100).
-
-## 8. Próximos passos
-
-1. Validar este documento.
-2. **Modelo de domínio** e **atributos de qualidade** (`08-modelo-de-dominio.md`).
-3. **ADRs**: stack, banco, tempo real (CRDT), plugins (sandbox), atualizador, acesso à internet, licenciamento do plugin de referência e metas numéricas.

@@ -1,6 +1,6 @@
 # RPGFree — Requisitos Funcionais
 
-> **Versão consolidada 1.0** (2026-11-29). Cada requisito deriva das [regras de negócio](regras-de-negocio.md) (coluna **RN**) e é motivado por [personas](../03-personas.md). O escopo do MVP e a legenda estão no [índice da Engenharia de Requisitos](README.md). Os testes de aceite saem dos [casos de uso](../04-casos-de-uso.md).
+> **Versão consolidada 1.0** (2026-11-29). Cada requisito deriva das [regras de negócio](regras-de-negocio.md) (coluna **RN**) e é motivado por [personas](personas.md). O escopo do MVP e a legenda estão no [índice da Engenharia de Requisitos](README.md). Os testes de aceite saem dos [casos de uso](casos-de-uso.md).
 >
 > **Prioridade:** M Must, S Should, C Could. **Personas:** MA Marina (Mestre), CA Caio (Jogador), RA Rafael (Administrador), LU Dona Lúcia (Espectador), BR Bruno (Dev de plugin), HE Helena (acessibilidade), JO Joãozinho (guia passo a passo). A **Parte C** entra no MVP de forma parcial.
 

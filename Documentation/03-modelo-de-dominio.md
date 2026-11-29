@@ -1,10 +1,6 @@
-# RPGFree — Modelo de Domínio (rascunho)
+# RPGFree — Modelo de Domínio
 
-> **ARQUIVADO** (2026-11-29). Documento de origem das rodadas de levantamento, mantido para consulta histórica. Foi **substituído** pela documentação consolidada: veja o [índice](../README.md). Os números de RN, RF, UC e as decisões aqui podem estar **desatualizados**.
-
-
-> Status: **rascunho para validação**. Data: 2026-11-26.
-> Modelo **conceitual e independente de tecnologia**. Não define tabelas, banco ou linguagem. Isso fica para os ADRs. Deriva de [06-requisitos.md](06-requisitos.md) e [07-casos-de-uso.md](07-casos-de-uso.md), com as regras de negócio (RN) dos documentos 01 a 05.
+> **Versão consolidada 1.0** (2026-11-29). Modelo **conceitual e independente de tecnologia**: não define tabelas, banco nem linguagem (isso está nos [ADRs](adr/README.md)). Deriva dos [Requisitos](02-engenharia-de-requisitos/README.md), dos [Casos de uso](02-engenharia-de-requisitos/casos-de-uso.md) e das [Regras de negócio](02-engenharia-de-requisitos/regras-de-negocio.md).
 
 ## 1. Contextos do domínio
 
@@ -256,43 +252,6 @@ Resumo das regras de acesso sobre os dados da campanha. O servidor aplica todas.
 10. **Servidor autoritativo** na posição de tokens e no resultado das rolagens (RN-73, UC-63).
 11. **Permissão revogada** vale imediatamente, inclusive para edições em curso (RN-76).
 
-## 12. Glossário atualizado
+## 12. Glossário
 
-Termos do doc. 01 mantidos, mais: **Apelido** (nome exibido, RN-100), **EntidadeDeCampanha** (cópia da entidade na campanha), **Vínculo** (referência por `id`), **Permissão** (ver/alterar sobre o `conteudo`), **Versão** (estado legível de uma entidade), **Snapshot** (estado completo de mundo/campanha), **Pacote** (arquivo `.zip` de backup), **Sessão de login** (acesso autenticado) versus **Sessão de jogo** (encontro da mesa).
-
-> Atenção ao termo **"sessão"**: nos documentos ele aparece com dois sentidos (login e jogo). No domínio, os nomes distintos `Sessao` (login) e `SessaoDeJogo` evitam a confusão.
-
-## 13. Decisões e pontos em aberto
-
-### Decisões
-1. **Vários Mestres:** uma campanha pode ter vários Mestres, **todos com os mesmos poderes**, e um mundo pode ter **vários donos** (RN-101).
-2. **Organização das entidades:** em avaliação (ver ponto em aberto 1).
-3. **Personagens controlados:** um Jogador pode controlar **mais de um** personagem, e isso é **MVP** das Partes B e C (RN-102).
-4. **Permissão em lote:** seleção múltipla no MVP. Agrupamentos por tipo, pasta ou tag depois.
-5. **Mapas e tokens:** **1 para N** entre campanha e mapa, e cada mapa tem **vários estados de tokens**.
-6. **Retenção do histórico de chat e rolagens:** a **sessão mais recente** fica em **cache** (acesso rápido). As **sessões anteriores** vão para **armazenamento frio comprimido** (RN-103).
-7. **Plugins e Texto do mestre:** tipos de entidade de plugin **sempre** têm `textoMestre`, obrigatório.
-
-### Regras de negócio novas
-- **RN-101** Uma campanha pode ter **vários Mestres** com os mesmos poderes, e um mundo pode ter **vários donos**. Isso permite a transferência de campanhas (RN-99). O **último Mestre** não pode se remover nem ser removido: para sair, precisa transferir o papel a outro participante (RN-105). Todos os Mestres veem o `textoMestre` uns dos outros.
-- **RN-102** Um Jogador pode controlar **vários personagens**, com um **principal**. Cada personagem tem ficha e token próprios.
-- **RN-103** O histórico de chat e rolagens da **sessão mais recente** fica em cache **por tempo indeterminado, até ser substituída** pela sessão seguinte. As anteriores são movidas para **armazenamento frio comprimido**, recuperáveis sob demanda. A recuperação pode ser mais lenta. Os backups incluem esses dados.
-- **RN-106** O tempo de permanência no armazenamento frio é **definido pelo Mestre** por campanha. O **padrão é 90 dias**. Passado o prazo, a sessão antiga é apagada, após aviso ao Mestre e com a possibilidade de **baixar antes** o histórico (ou o backup).
-- **RN-107** A organização das entidades no MVP é por **tipo, pastas e tags**. A organização por **relações** (estrutura derivada dos vínculos) é o **estado final** desejado, fora do MVP.
-- **RN-105** O último Mestre de uma campanha não pode ser removido nem se remover sem antes transferir o papel.
-- **RN-104** Todo tipo de entidade, inclusive os de plugin, possui obrigatoriamente o campo `textoMestre` (isolamento, invariante 1).
-
-### Decisões da última rodada
-1. **Organização:** **pastas + tags** no MVP, **relações como organização** no estado final (RN-107).
-2. **Último Mestre:** não pode ser removido nem se remover sem transferir (RN-105).
-3. **Cold storage:** a última sessão fica sem prazo até ser substituída. As anteriores ficam por um prazo **definido pelo Mestre**, com **padrão de 90 dias** (RN-103, RN-106).
-4. **Texto do mestre:** todos os Mestres veem o `textoMestre` uns dos outros (RN-101).
-
-### Em aberto
-Nenhum. Ajuste: no ponto 4 da seção anterior, "agrupamentos por tipo, pasta ou tag" para permissões em lote passam a ser possíveis assim que pastas e tags existirem (no MVP, seleção múltipla e por pasta).
-
-## 14. Próximos passos
-
-1. Modelo de domínio fechado nesta rodada.
-2. **ADRs**, na ordem de impacto: modelo de dados e armazenamento, **tempo real e colaboração (CRDT)**, **plugins e sandbox**, stack e empacotamento, atualizador, **acesso à internet**, licenciamento do plugin de referência e metas numéricas.
-3. Plano de entrega (roadmap em marcos) e organização do repositório.
+Os termos do domínio estão no [Glossário](glossario.md). Atenção ao termo **"sessão"**, que tem dois sentidos distintos: `Sessao` (acesso autenticado, **sessão de login**) e `SessaoDeJogo` (**encontro da mesa**). Os nomes distintos evitam a confusão.

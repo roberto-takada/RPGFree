@@ -10,8 +10,8 @@ Vários documentos deixaram valores para depois: latência da mesa, escala por i
 
 Este ADR propõe **valores iniciais** e define **como medi-los**. São **hipóteses de trabalho**, **não promessas**: serão **revistos** com dados reais em marcos definidos (seção 9).
 
-### Como ler as metas
-Para os valores mais importantes há três níveis:
+### Níveis das metas
+
 
 | Nível | Significado |
 |---|---|
@@ -281,12 +281,8 @@ Execução em **máquina de referência fixa** (não nos executores compartilhad
 | **Meio da Parte C** | Latência do mapa, chat e rolagens, orçamento de rede, carga C1 a C4 |
 | **Antes do MVP** | **Congelar** as metas do MVP. Documentar o que ficou abaixo do **alvo**, mas acima do **mínimo** |
 
-## 10. Recomendação e riscos
+## 10. Riscos
 
-### Recomendação
-Adotar as **metas das seções 3 a 7 como valores iniciais**, com os **três níveis** (mínimo, alvo, ambicioso) nos itens de desempenho, e **revisá-las nos marcos da seção 9**. O **mínimo** vira **critério de bloqueio de release**. O **alvo** orienta a engenharia.
-
-### Riscos
 | ID | Risco | Mitigação |
 |---|---|---|
 | R-M1 | **Metas fora da realidade**, sem medição prévia. | Tratá-las como hipóteses, revisar nos marcos, e começar as medições **na PoC**. |
@@ -327,14 +323,3 @@ Aceitas as metas das seções 3 a 7 como **valores iniciais**, com os **ajustes*
 3. **Medições iniciais** na **PoC** (ADR-001, ADR-009) para validar as latências do CRDT e o tamanho do binário.
 4. **Máquina de referência fixa** para carga (RNF-26): definir onde roda.
 
-### Perguntas originais (arquivadas)
-
-1. **Perfis de escala (P1 a P3):** o **P2 Típico** (30 usuários, 3 sessões, 20 conexões) representa o seu público? Quer outro número?
-2. **Latências:** aceita os **três níveis** (mínimo, alvo, ambicioso) e o uso do **mínimo** como **critério de bloqueio**?
-3. **Retenção:** aceita **X = 180 dias**, **Y = 100 versões** e **snapshots automáticos: 10 ou 30 dias**?
-4. **Segurança:** aceita o **atraso progressivo** da seção 6.2 (teto de **60 s**) e **Argon2id calibrado** (250 a 500 ms)?
-5. **Sessões dos demais papéis:** manter **sem expiração por inatividade**, mas com **limite técnico absoluto** (por exemplo, **1 ano**), e a opção **"dispositivo compartilhado"** (7.4)? Ou **sem limite algum**?
-6. **Cobertura:** aceita **70% geral** e **90% nos módulos críticos**?
-7. **Plataformas:** aceita **Linux ARM64** (Raspberry Pi) como **Should** e **macOS fora do MVP**?
-8. **Limites de arquivos** (mapa 25 MB, handout 10 MB, token 2 MB): adequados?
-9. **Tela do celular:** aceita que o **mapa de combate** tenha foco em **tablet e computador**, com o **celular adequado a consulta, ficha e chat**?

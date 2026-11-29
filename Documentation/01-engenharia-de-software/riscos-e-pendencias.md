@@ -1,6 +1,6 @@
 # RPGFree — Riscos e Pendências
 
-> **Versão consolidada 1.0** (2026-11-29). Registro único dos **riscos** do projeto e das **pendências** (spikes, documentos, consultas e decisões adiadas). Os detalhes e as mitigações completas estão nos [ADRs](adr/README.md). Este documento é o **painel**: revise-o a cada marco.
+> **Versão consolidada 1.0** (2026-11-29). Registro único dos **riscos** do projeto e das **pendências** (spikes, documentos, consultas e decisões adiadas). Os detalhes e as mitigações completas estão nos [ADRs](../adr/README.md). Este documento é o **painel**: revise-o a cada marco.
 
 ## 1. Riscos
 
@@ -62,8 +62,8 @@
 
 | ID | Pendência | Tipo | Origem |
 |---|---|---|---|
-| P-01 | **Roadmap em marcos** (ordem do trabalho, entregas, Definição de Pronto detalhada). | Doc | Engenharia de Software |
-| P-02 | **Organização dos repositórios** (núcleo, plugin SRD, plugin genérico, esquemas), CI, ramificação protegida, DCO, modelos de issue e PR. | Doc | ADR-007, RNF-29 |
+| P-01 | **Roadmap em marcos**: [roadmap](roadmap.md), **validado** em 29/11/2026. | Doc | Engenharia de Software |
+| P-02 | **Organização dos repositórios**: [organização dos repositórios](repositorios.md), **validada** (conta pessoal, assinatura adiada). | Doc | ADR-007, RNF-29 |
 | P-03 | **PoC de CRDT**: servidor .NET (YDotNet) + TipTap + Yjs em Angular, com permissão por documento, compactação, executável único e latência. | PoC | ADR-001, ADR-003, ADR-009 |
 | P-04 | **Confirmar licenças** de YDotNet, `yrs`, SignalR, Angular e TipTap (sem recursos pagos). | Jur | ADR-001, ADR-007 |
 
@@ -84,11 +84,12 @@
 
 | ID | Pendência | Tipo | Origem |
 |---|---|---|---|
-| P-13 | **Consulta jurídica** com o [anexo de perguntas](adr/ADR-007-anexo-perguntas-juridicas.md): licenças, atribuição, marca, DCO ou CLA, LGPD. | Jur | ADR-007 |
+| P-13 | **Consulta jurídica** com a lista de perguntas já preparada pelo dev (licenças, atribuição, marca, DCO ou CLA, LGPD). **Iniciar assim que possível** (em paralelo ao M0) e concluir antes do Beta. | Jur | ADR-007, Roadmap |
 | P-14 | **Política de marca** do nome "RPGFree" e do logotipo. | Jur | ADR-007 |
 | P-15 | **`SECURITY.md`** com canal de divulgação de vulnerabilidades. | Doc | ADR-006 |
 | P-16 | **Política de privacidade da instância** (modelo para o Mestre), com a retenção dos registros de segurança. | Doc | ADR-006, RN-115 |
 | P-17 | **Tela e dados de "Licenças e atribuições"**, e texto de atribuição exato do SRD. | Doc | ADR-007 |
+| P-28 | **Assinatura dos releases e guarda da chave** (D10 adiada): retomar **antes do Beta**, por causa do RN-66. | Dec | Organização dos repositórios, ADR-005 |
 
 ### 2.4 Depois do MVP
 

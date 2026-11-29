@@ -118,8 +118,3 @@ Portanto, pela condição colocada, **a escolha é Angular + TypeScript**. O que
 1. Executar a PoC descrita na seção 8 (marco técnico compartilhado com o ADR-001).
 2. ADR da biblioteca do mapa (PixiJS, Konva ou outra), ao final da lista.
 
-### Perguntas originais (arquivadas)
-
-1. **Confirma Angular + TypeScript**, nos termos acima?
-2. **Aceita incluir no spike do ADR-001** a verificação do editor colaborativo (TipTap + Yjs em Angular) junto ao CRDT no servidor? Se o editor se mostrar problemático, o gatilho passa a ser reavaliar este ADR.
-3. **Biblioteca do mapa** (PixiJS, Konva ou outra): decidir mais tarde, em ADR próprio, na época da Parte C.

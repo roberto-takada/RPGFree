@@ -11,7 +11,7 @@
 | [Requisitos não funcionais](requisitos-nao-funcionais.md) | Atributos de qualidade verificáveis (RNF) e testes automatizados |
 | [Rastreabilidade](rastreabilidade.md) | RN → requisitos, casos de uso → requisitos, ADRs → o que afetam |
 
-Documentos relacionados: [Personas](../03-personas.md), [Casos de uso](../04-casos-de-uso.md), [Modelo de domínio](../05-modelo-de-dominio.md), [ADRs](../adr/README.md), [Glossário](../07-glossario.md).
+Documentos relacionados: [Personas](personas.md), [Casos de uso](casos-de-uso.md), [Modelo de domínio](../03-modelo-de-dominio.md), [ADRs](../adr/README.md), [Glossário](../glossario.md).
 
 ## Cadeia de derivação
 
@@ -64,3 +64,9 @@ Regra de ouro: **nenhum requisito sem regra de origem, e nenhuma regra sem requi
 3. Decisões **de arquitetura** vão para um **ADR** (novo, ou adendo ao existente).
 4. **Números de RN, RF, RNF e UC nunca são reaproveitados.** Os RF seguem faixas por tema (00 a 09 instalação, 10 a 29 contas, 30 a 49 Parte A, 50 a 59 backup, 60 a 69 Parte B, 70 a 79 plugins, 80 a 89 atualização e administração, 90 a 99 mesa, 100 em diante acréscimos), então **lacunas na numeração são intencionais**.
 5. Pull requests que alteram regras ou requisitos devem **citar os IDs** afetados.
+
+## Registro de alterações
+
+Entradas mais recentes no topo. Formato: `descrição, DD/MM/AAAA, HH:MM, dev`. Regras em [CLAUDE.md](../../CLAUDE.md).
+
+- Criado o registro de alterações dos requisitos. Regras de atualização definidas no CLAUDE.md, 29/11/2026, 11:02, roberto-takada

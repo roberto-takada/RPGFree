@@ -1,6 +1,6 @@
 # RPGFree — Regras de Negócio
 
-> **Versão consolidada 1.0** (2026-11-29). Catálogo único e atualizado das regras de negócio (RN). Cada regra aparece **uma vez**, na sua **última versão** aceita. A evolução das decisões está arquivada em [historico/](../historico/).
+> **Versão consolidada 1.0** (2026-11-29). Catálogo único e atualizado das regras de negócio (RN). Cada regra aparece **uma vez**, na sua **última versão** aceita. A evolução das decisões está no histórico do git.
 > Tecnologia e parâmetros finos ficam nos [ADRs](../adr/README.md). Os requisitos que implementam as regras estão em [Requisitos funcionais](requisitos-funcionais.md) e [Requisitos não funcionais](requisitos-nao-funcionais.md). O rastreio completo está em [Rastreabilidade](rastreabilidade.md).
 
 ## Como ler
@@ -12,7 +12,7 @@
 | **Fase** | **MVP** (entra no primeiro lançamento), **Pós-MVP** (planejada logo depois) ou **Futuro** (sem data). |
 | **Origem** | Onde a decisão foi tomada: Rodadas 1 a 4, Personas, Casos de uso, Domínio ou o ADR correspondente. |
 
-**Convenções:** *Mestre*, *Jogador* e *Espectador* são papéis **por campanha**. *Administrador* é papel **do sistema**. *Texto do mestre* e *Conteúdo* são os dois campos de texto de toda entidade. Termos em [Glossário](../07-glossario.md).
+**Convenções:** *Mestre*, *Jogador* e *Espectador* são papéis **por campanha**. *Administrador* é papel **do sistema**. *Texto do mestre* e *Conteúdo* são os dois campos de texto de toda entidade. Termos em [Glossário](../glossario.md).
 
 ## Resumo
 
@@ -226,7 +226,7 @@
 
 ## Regras revisadas ao longo do projeto
 
-Decisões posteriores **substituíram** o texto original de algumas regras. O catálogo acima mostra sempre a versão vigente. Este quadro registra **o que mudou**, para quem ler os documentos arquivados.
+Decisões posteriores **substituíram** o texto original de algumas regras. O catálogo acima mostra sempre a versão vigente. Este quadro registra **o que mudou**, para quem consultar o histórico do git.
 
 | Regra | Mudança |
 |---|---|

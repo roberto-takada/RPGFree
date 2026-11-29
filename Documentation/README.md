@@ -2,34 +2,50 @@
 
 > **Versão consolidada 1.0** (2026-11-29). Ponto de entrada da documentação do projeto. Tudo em Markdown, versionado junto do código.
 
+## Estrutura
+
+```
+Documentation/
+├── README.md                      este índice
+├── glossario.md                   termos do projeto
+├── 01-engenharia-de-software/     visão, arquitetura, roadmap, repositórios, riscos e pendências
+├── 02-engenharia-de-requisitos/   regras, requisitos, rastreabilidade, personas, casos de uso
+├── 03-modelo-de-dominio.md        entidades, relações, visibilidade, invariantes
+├── adr/                           decisões de arquitetura (ADR-001 a ADR-010)
+└── modelos/                       rascunhos de arquivos do repositório (temporário, até o fim do M0)
+```
+
 ## Mapa dos documentos
 
-| # | Documento | Para que serve |
+| Área | Documento | Para que serve |
 |---|---|---|
-| 01 | [Engenharia de Software](01-engenharia-de-software.md) | Visão, escopo do MVP, arquitetura, práticas de engenharia, Definição de Pronto e marcos |
-| 02 | [Engenharia de Requisitos](02-engenharia-de-requisitos/README.md) | Escopo, priorização e controle de mudanças |
-| 02a | [Regras de negócio](02-engenharia-de-requisitos/regras-de-negocio.md) | Catálogo único das 125 regras (RN) |
-| 02b | [Requisitos funcionais](02-engenharia-de-requisitos/requisitos-funcionais.md) | O que o sistema faz (RF) |
-| 02c | [Requisitos não funcionais](02-engenharia-de-requisitos/requisitos-nao-funcionais.md) | Qualidade, segurança, desempenho e testes (RNF) |
-| 02d | [Rastreabilidade](02-engenharia-de-requisitos/rastreabilidade.md) | RN → requisitos, casos de uso e ADRs |
-| 03 | [Personas](03-personas.md) | Quem usa o sistema e por quê |
-| 04 | [Casos de uso](04-casos-de-uso.md) | Como cada ator usa o sistema (UC) |
-| 05 | [Modelo de domínio](05-modelo-de-dominio.md) | Entidades, relações, visibilidade e invariantes |
-| 06 | [Riscos e pendências](06-riscos-e-pendencias.md) | Painel de riscos e do que falta fazer |
-| 07 | [Glossário](07-glossario.md) | Termos usados em todos os documentos |
-| — | [ADRs](adr/README.md) | Decisões de arquitetura (ADR-001 a ADR-010) |
-| — | [Histórico](historico/) | Documentos originais das rodadas de levantamento, **arquivados** |
+| **Engenharia de Software** | [Visão e arquitetura](01-engenharia-de-software/README.md) | Visão, escopo do MVP, arquitetura, práticas, Definição de Pronto |
+| | [Roadmap](01-engenharia-de-software/roadmap.md) | Plano de entrega em marcos (M0 a M9) |
+| | [Organização dos repositórios](01-engenharia-de-software/repositorios.md) | Repositórios, pastas, fluxo de trabalho, automação do GitHub |
+| | [Riscos e pendências](01-engenharia-de-software/riscos-e-pendencias.md) | Painel de riscos e do que falta fazer |
+| **Engenharia de Requisitos** | [Índice](02-engenharia-de-requisitos/README.md) | Escopo, priorização e controle de mudanças |
+| | [Regras de negócio](02-engenharia-de-requisitos/regras-de-negocio.md) | Catálogo único das 125 regras (RN) |
+| | [Requisitos funcionais](02-engenharia-de-requisitos/requisitos-funcionais.md) | O que o sistema faz (RF) |
+| | [Requisitos não funcionais](02-engenharia-de-requisitos/requisitos-nao-funcionais.md) | Qualidade, segurança, desempenho, testes (RNF) |
+| | [Rastreabilidade](02-engenharia-de-requisitos/rastreabilidade.md) | RN → requisitos, casos de uso e ADRs |
+| | [Personas](02-engenharia-de-requisitos/personas.md) | Quem usa o sistema e por quê |
+| | [Casos de uso](02-engenharia-de-requisitos/casos-de-uso.md) | Como cada ator usa o sistema (UC) |
+| **Modelo de domínio** | [Modelo de domínio](03-modelo-de-dominio.md) | Entidades, relações, visibilidade e invariantes |
+| **Decisões** | [ADRs](adr/README.md) | Decisões de arquitetura (ADR-001 a ADR-010) |
+| **Apoio** | [Glossário](glossario.md) | Termos usados em todos os documentos |
+| | [Modelos para o repositório](modelos/README.md) | **Rascunhos** de CONTRIBUTING, SECURITY, PR, issues, GitHub Actions e configurações |
 
 ## Por onde começar
 
 | Se você quer… | Leia |
 |---|---|
-| Entender o projeto | [Engenharia de Software](01-engenharia-de-software.md), seções 1 a 3 |
-| Saber o que o sistema faz | [Requisitos funcionais](02-engenharia-de-requisitos/requisitos-funcionais.md) e [Casos de uso](04-casos-de-uso.md) |
+| Entender o projeto | [Engenharia de Software](01-engenharia-de-software/README.md), seções 1 a 3 |
+| Saber o que o sistema faz | [Requisitos funcionais](02-engenharia-de-requisitos/requisitos-funcionais.md) e [Casos de uso](02-engenharia-de-requisitos/casos-de-uso.md) |
 | Saber por que algo é assim | [Regras de negócio](02-engenharia-de-requisitos/regras-de-negocio.md) e o [ADR](adr/README.md) correspondente |
-| Implementar uma funcionalidade | Regra → requisito → caso de uso → [Modelo de domínio](05-modelo-de-dominio.md) |
+| Implementar uma funcionalidade | Regra → requisito → caso de uso → [Modelo de domínio](03-modelo-de-dominio.md) |
 | Criar um plugin | [ADR-004](adr/ADR-004-plugins-e-sandbox.md) e [ADR-007](adr/ADR-007-licenciamento-do-plugin-de-referencia.md) |
-| Ver o que falta | [Riscos e pendências](06-riscos-e-pendencias.md) |
+| Ver o que falta | [Riscos e pendências](01-engenharia-de-software/riscos-e-pendencias.md) |
+| Ver a ordem do trabalho | [Roadmap](01-engenharia-de-software/roadmap.md) |
 
 ## Convenções
 
@@ -51,9 +67,22 @@
 1. **Regra mudou?** Edite o [catálogo](02-engenharia-de-requisitos/regras-de-negocio.md) e registre a revisão.
 2. **Requisito mudou?** Ajuste os requisitos e a [rastreabilidade](02-engenharia-de-requisitos/rastreabilidade.md).
 3. **Decisão técnica nova?** Crie um ADR (ou adendo) e atualize o [índice](adr/README.md).
-4. **Risco ou pendência nova?** Registre em [Riscos e pendências](06-riscos-e-pendencias.md).
-5. Faça tudo **na mesma pull request** da mudança de código.
+4. **Risco ou pendência nova?** Registre em [Riscos e pendências](01-engenharia-de-software/riscos-e-pendencias.md).
+5. **Registre a alteração** no README correspondente (seção "Registro de alterações"), com data, hora e dev. O README principal da raiz **não** recebe registros.
+6. Faça tudo **na mesma pull request** da mudança de código. Os commits são feitos **somente pelo dev** (ver [CLAUDE.md](../CLAUDE.md)).
 
 ## Estado atual
 
-Fase de **Engenharia de Software e Requisitos**: a documentação está consolidada e os **dez ADRs estão aceitos**. Ainda **não há código**. Os próximos passos são o **roadmap em marcos** (P-01), a **organização dos repositórios** (P-02) e a **PoC de CRDT** (P-03).
+Fase de **Engenharia de Software e Requisitos**: a documentação está consolidada e os **dez ADRs estão aceitos**. Ainda **não há código**. Os próximos passos são a validação da **organização dos repositórios** (P-02), a **consulta jurídica** (P-13) e a **PoC de CRDT** (P-03), conforme o [roadmap](01-engenharia-de-software/roadmap.md).
+
+## Registro de alterações
+
+Entradas mais recentes no topo. Formato: `descrição, DD/MM/AAAA, HH:MM, dev`. Regras em [CLAUDE.md](../CLAUDE.md).
+
+- Adicionados os rascunhos dos modelos do repositório (modelos/) e o material para a consulta jurídica (juridico/), P-13 pronta para iniciar, 29/11/2026, 18:59, roberto-takada
+- Reorganizada a pasta (docs por área), removidos o histórico e o anexo jurídico, condensados os ADRs, o roadmap e a organização dos repositórios, 29/11/2026, 19:27, roberto-takada
+- Validada a organização dos repositórios (D4 conta pessoal, D10 assinatura adiada) e registrada a pendência P-28, 29/11/2026, 18:51, roberto-takada
+- Adicionada a proposta de organização dos repositórios (09-organizacao-dos-repositorios.md), P-02 em validação, 29/11/2026, 18:43, roberto-takada
+- Validado o roadmap (08-roadmap.md): sequência dos marcos, só Beta e MVP públicos, consulta jurídica (P-13) iniciada cedo, 29/11/2026, 18:40, roberto-takada
+- Adicionado o roadmap em marcos (08-roadmap.md), proposto para validação, e ligado à Engenharia de Software e aos riscos e pendências (P-01), 29/11/2026, 11:09, roberto-takada
+- Criadas as regras de manutenção da documentação (CLAUDE.md) e este registro de alterações, 29/11/2026, 11:02, roberto-takada
