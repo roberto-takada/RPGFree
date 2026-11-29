@@ -1,0 +1,30 @@
+# RPGFree — Registro de Decisões de Arquitetura (ADRs)
+
+> Cada ADR registra **uma** decisão: o contexto, as opções avaliadas, os critérios, a decisão e as consequências. Estados: **Proposto** (em discussão), **Aceito**, **Substituído**, **Rejeitado**.
+> Os ADRs derivam dos requisitos em [Requisitos](../02-engenharia-de-requisitos/README.md) e do modelo em [Modelo de domínio](../05-modelo-de-dominio.md).
+
+## Índice
+
+| ADR | Tema | Estado |
+|---|---|---|
+| [ADR-001](ADR-001-stack-e-empacotamento.md) | Stack e empacotamento | **Aceito** (C#/.NET + YDotNet, plano B híbrido) |
+| [ADR-002](ADR-002-modelo-de-dados-e-armazenamento.md) | Modelo de dados e armazenamento | **Aceito** (SQLite único, PostgreSQL como evolução) |
+| [ADR-003](ADR-003-tempo-real-e-colaboracao.md) | Tempo real e colaboração (CRDT) | **Aceito** (SignalR + Yjs como relé autorizado; plano B: dois canais) |
+| [ADR-004](ADR-004-plugins-e-sandbox.md) | Plugins e sandbox | **Aceito** (declarativo no MVP; script pós-MVP, inclinação JavaScript) |
+| [ADR-005](ADR-005-atualizador.md) | Atualizador | **Aceito** (manual guiado no MVP; atualização no app pós-MVP) |
+| [ADR-006](ADR-006-acesso-a-internet.md) | Acesso à internet (mitigação de exposição) | **Aceito** (MVP: modo local, abertura de portas guiada e VPS) |
+| [ADR-007](ADR-007-licenciamento-do-plugin-de-referencia.md) ([anexo jurídico](ADR-007-anexo-perguntas-juridicas.md)) | Licenciamento do plugin de referência (OGL e GPL) | **Aceito** (SRD 5.1 via CC BY 4.0; plugins em repositórios separados) |
+| [ADR-008](ADR-008-metas-numericas.md) | Metas numéricas (desempenho, escala, retenção, cobertura de testes) | **Aceito** (valores iniciais, revisão por marcos) |
+| [ADR-009](ADR-009-framework-do-cliente-web.md) | Framework do cliente web | **Aceito** (Angular + TypeScript) |
+| [ADR-010](ADR-010-biblioteca-do-mapa.md) | Biblioteca do mapa de combate (canvas) | **Aceito** (PixiJS com spike; plano B Konva) |
+
+## Modelo de cada ADR
+
+1. Contexto e problema
+2. Critérios de decisão
+3. Opções consideradas (vantagens, desvantagens)
+4. Comparação
+5. Recomendação
+6. Decisão (preenchida após a escolha)
+7. Consequências e riscos
+8. Perguntas em aberto
