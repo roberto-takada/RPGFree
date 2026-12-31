@@ -24,7 +24,7 @@ Os ADRs anteriores fixaram a stack, mas não as versões, as ferramentas de test
 | 4 | **Testes no cliente** | **Vitest** (unitários) e **Playwright** (ponta a ponta) |
 | 5 | **API HTTP** | **Minimal APIs**, agrupadas por funcionalidade, com documento **OpenAPI** do qual saem os tipos do cliente. O tempo real continua no SignalR ([ADR-003](ADR-003-tempo-real-e-colaboracao.md)) |
 | 6 | **Idioma do código** | **Inglês** em identificadores, arquivos, tabelas, rotas, campos JSON, **comentários e commits**. Os nomes dos termos do domínio estão no [glossário](../glossario.md#nomes-no-código) |
-| 7 | **Tipos do cliente** | **openapi-typescript** |
+| 7 | **Tipos do cliente** | **openapi-typescript**, isolado em `src/Client/tools/openapi/` com TypeScript 5, porque não aceita o TypeScript 6 exigido pelo Angular 22. Voltar às dependências normais quando aceitar |
 | 8 | **Executor de testes .NET** | **Microsoft.Testing.Platform** |
 | 9 | **Idioma da documentação** | **PT-BR** (fonte) e **inglês** (`.en.md`) |
 
