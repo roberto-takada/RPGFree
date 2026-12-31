@@ -34,7 +34,7 @@ jobs:
           cache-dependency-path: teste-frontend/package-lock.json
       - run: npm ci
       - run: npm run build:pages
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: teste-frontend/dist/rpgfree-teste/browser
