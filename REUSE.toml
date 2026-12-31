@@ -15,11 +15,14 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Contribuidores do RPGFree"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
+# Code folders: fills in whatever a file header does not state.
 [[annotations]]
-path = "schemas/**"
+path = ["src/**", "tests/**"]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Contribuidores do RPGFree"
-SPDX-License-Identifier = "MIT"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# schemas/ will be MIT (ADR-007): add its annotation and LICENSES/MIT.txt together with the first schema.
 
 [[annotations]]
 path = ["**/package-lock.json", "**/packages.lock.json"]

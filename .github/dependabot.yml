@@ -8,14 +8,26 @@ updates:
     directory: "/src/Client"
     schedule:
       interval: "weekly"
+    ignore:
+      # Angular 22 requires TypeScript 6.0.x; openapi-typescript requires 5.x
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: "npm"
     directory: "/src/Client/tools/openapi"
     schedule:
       interval: "weekly"
+    ignore:
+      # Angular 22 requires TypeScript 6.0.x; openapi-typescript requires 5.x
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "npm"
     directory: "/teste-frontend"
     schedule:
       interval: "weekly"
+    ignore:
+      # Angular 22 requires TypeScript 6.0.x; openapi-typescript requires 5.x
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
