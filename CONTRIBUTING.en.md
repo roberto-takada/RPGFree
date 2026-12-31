@@ -12,7 +12,9 @@
 
 - Code is **GPL-3.0-or-later**, and your contribution is licensed the same way.
 - Every commit carries `Signed-off-by` ([DCO](https://developercertificate.org)): `git commit -s`.
+<!-- REUSE-IgnoreStart -->
 - New source files carry the header `// SPDX-License-Identifier: GPL-3.0-or-later`.
+<!-- REUSE-IgnoreEnd -->
 - Third-party content or dependencies require a compatible license.
 
 ## Setup
