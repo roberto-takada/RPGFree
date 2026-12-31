@@ -1,8 +1,10 @@
+[English](README.en.md)
+
 # RPGFree
 
 Ecossistema **open source** (GNU GPL v3 ou posterior), **gratuito**, **self-hosted** e extensível por **plugins**, para **criar mundos de RPG, gerir campanhas e jogar online**. Agnóstico de sistema de regras.
 
-> **Estado:** fase de **Engenharia de Software e Requisitos**. A documentação está consolidada e os doze ADRs estão aceitos. **Ainda não há código.**
+> **Estado:** **código ativamente em desenvolvimento** (marco M0, Fundações). Os doze ADRs estão aceitos.
 
 ## O que é
 
@@ -39,6 +41,10 @@ Comece pelo [índice da documentação](Documentation/README.md).
 | [Riscos e pendências](Documentation/01-engenharia-de-software/riscos-e-pendencias.md) | O que falta fazer |
 | [ADRs](Documentation/adr/README.md) | Decisões de arquitetura |
 | [Glossário](Documentation/glossario.md) | Termos do projeto |
+
+## Contribuir
+
+Veja o [guia de contribuição](CONTRIBUTING.md), o [código de conduta](CODE_OF_CONDUCT.md) e a [política de segurança](SECURITY.md).
 
 ## Licença
 

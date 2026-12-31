@@ -35,6 +35,8 @@
 
 Entradas mais recentes no topo. Formato: `descrição, DD/MM/AAAA, HH:MM, dev`. Regras em [CLAUDE.md](../../CLAUDE.md).
 
+- Ajustada no ADR-011 a ligação dos tokens ao Tailwind 4, 31/12/2026, 17:30, roberto-takada
+- Atualizado o ADR-012 (openapi-typescript, Microsoft.Testing.Platform, commits em inglês, documentação em dois idiomas), 31/12/2026, 17:23, roberto-takada
 - Definida no ADR-011 a origem de verdade dos tokens de design (arquivo no código), 31/12/2026, 14:01, roberto-takada
 - Adicionado o ADR-012 (ferramentas e convenções de desenvolvimento), 31/12/2026, 13:55, roberto-takada
 - Adicionado o ADR-011 (estilização do cliente web com Tailwind e tokens de design), 27/12/2026, 22:51, roberto-takada

@@ -1,0 +1,30 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<a
+  class="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:rounded-control focus:bg-surface focus:p-3"
+  href="#main"
+  (click)="skipToContent($event)"
+  i18n="@@app.skipToContent"
+  >Skip to content</a
+>
+<header
+  class="flex flex-wrap items-center justify-between gap-4 border-b border-line bg-surface p-4"
+>
+  <span class="font-display text-xl font-semibold" translate="no" i18n="@@app.name">RPGFree</span>
+  <label class="flex items-center gap-2">
+    <span class="text-muted" i18n="@@app.language">Language</span>
+    <select
+      #language
+      class="min-h-11 rounded-control border border-control bg-field px-3"
+      (change)="changeLocale(language.value)"
+    >
+      <!-- Language names stay in their own language. -->
+      <!-- eslint-disable @angular-eslint/template/i18n -->
+      <option value="en-US" lang="en-US" [selected]="locale === 'en-US'">English</option>
+      <option value="pt-BR" lang="pt-BR" [selected]="locale === 'pt-BR'">Português (Brasil)</option>
+      <!-- eslint-enable @angular-eslint/template/i18n -->
+    </select>
+  </label>
+</header>
+<main #main id="main" tabindex="-1" class="p-4">
+  <router-outlet />
+</main>

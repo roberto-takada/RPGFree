@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["@angular/localize"]
+  },
+  "include": ["app/**/*.ts", "core/**/*.ts", "ui/**/*.ts"]
+}

@@ -23,9 +23,12 @@ Os ADRs anteriores fixaram a stack, mas não as versões, as ferramentas de test
 | 3 | **Testes no servidor** | **xUnit v3**, com as **asserções nativas** |
 | 4 | **Testes no cliente** | **Vitest** (unitários) e **Playwright** (ponta a ponta) |
 | 5 | **API HTTP** | **Minimal APIs**, agrupadas por funcionalidade, com documento **OpenAPI** do qual saem os tipos do cliente. O tempo real continua no SignalR ([ADR-003](ADR-003-tempo-real-e-colaboracao.md)) |
-| 6 | **Idioma do código** | **Inglês** em identificadores, arquivos, tabelas, rotas e campos JSON. Os nomes dos termos do domínio estão no [glossário](../glossario.md#nomes-no-código) |
+| 6 | **Idioma do código** | **Inglês** em identificadores, arquivos, tabelas, rotas, campos JSON, **comentários e commits**. Os nomes dos termos do domínio estão no [glossário](../glossario.md#nomes-no-código) |
+| 7 | **Tipos do cliente** | **openapi-typescript** |
+| 8 | **Executor de testes .NET** | **Microsoft.Testing.Platform** |
+| 9 | **Idioma da documentação** | **PT-BR** (fonte) e **inglês** (`.en.md`) |
 
-**O que não muda:** a documentação segue em PT-BR, e os textos da interface vêm da localização PT-BR e EN (RN-124). Os nomes `conteudo` e `textoMestre`, usados em ADRs anteriores, correspondem no código a `content` e `gmNotes`.
+**Textos:** os textos da interface vêm da localização PT-BR e EN (RN-124). Os nomes `conteudo` e `textoMestre`, usados em ADRs anteriores, correspondem no código a `content` e `gmNotes`.
 
 **Dependências:** bibliotecas que passaram a exigir licença comercial em versões recentes (por exemplo, FluentAssertions, MediatR e AutoMapper) **não entram**. Toda dependência nova passa pela análise de licenças (RNF-27).
 
@@ -48,6 +51,4 @@ Os ADRs anteriores fixaram a stack, mas não as versões, as ferramentas de test
 
 ## Perguntas em aberto
 
-1. Ferramenta que gera os tipos do cliente a partir do OpenAPI (M0).
-2. Executor de testes do .NET: VSTest ou Microsoft.Testing.Platform (M0).
-3. Idioma dos comentários no código e das mensagens de commit (M0).
+1. Quando traduzir para o inglês os documentos de `Documentation/` (P-32).

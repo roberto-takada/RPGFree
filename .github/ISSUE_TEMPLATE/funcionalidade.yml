@@ -1,0 +1,32 @@
+name: Funcionalidade / Feature
+description: Sugerir funcionalidade ou melhoria / Suggest a feature or improvement
+title: "[Feature] "
+labels: ["tipo:feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema resolve / What problem it solves
+      description: Quem é afetado / Who is affected
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta / Proposal
+    validations:
+      required: true
+  - type: input
+    id: items
+    attributes:
+      label: RN, RF, UC relacionados / Related RN, RF, UC
+  - type: checkboxes
+    id: impacts
+    attributes:
+      label: Pode afetar / May affect
+      options:
+        - label: Permissões ou visibilidade / Permissions or visibility
+        - label: Dados pessoais (LGPD) / Personal data
+        - label: Acessibilidade / Accessibility
+        - label: Desempenho da mesa / Table performance
+        - label: Plugins

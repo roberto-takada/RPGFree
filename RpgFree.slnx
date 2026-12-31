@@ -1,0 +1,19 @@
+<!--
+  SPDX-FileCopyrightText: 2026 Contribuidores do RPGFree
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<Solution>
+  <Folder Name="/src/Server/">
+    <Project Path="src/Server/RpgFree.Application/RpgFree.Application.csproj" />
+    <Project Path="src/Server/RpgFree.Cli/RpgFree.Cli.csproj" />
+    <Project Path="src/Server/RpgFree.Domain/RpgFree.Domain.csproj" />
+    <Project Path="src/Server/RpgFree.Host/RpgFree.Host.csproj" />
+    <Project Path="src/Server/RpgFree.Infrastructure/RpgFree.Infrastructure.csproj" />
+    <Project Path="src/Server/RpgFree.Plugins/RpgFree.Plugins.csproj" />
+    <Project Path="src/Server/RpgFree.Realtime/RpgFree.Realtime.csproj" />
+  </Folder>
+  <Folder Name="/tests/Server/">
+    <Project Path="tests/Server/RpgFree.IntegrationTests/RpgFree.IntegrationTests.csproj" />
+    <Project Path="tests/Server/RpgFree.UnitTests/RpgFree.UnitTests.csproj" />
+  </Folder>
+</Solution>

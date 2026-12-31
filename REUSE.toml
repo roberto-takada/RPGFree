@@ -1,0 +1,28 @@
+version = 1
+
+# Provisional: copyright holder and licenses of docs and schemas depend on legal review (P-13).
+
+# Files that cannot carry an SPDX header. Headers inside files take precedence.
+[[annotations]]
+path = ["**/*.json", "**/*.slnx", "**/*.props", "**/*.csproj", ".editorconfig", ".gitattributes", ".gitignore", ".nvmrc", "REUSE.toml", "**/.prettierrc", "**/.prettierignore", "teste-frontend/**", "src/Client/public/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Contribuidores do RPGFree"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+[[annotations]]
+path = ["Documentation/**", "*.md", ".github/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Contribuidores do RPGFree"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+[[annotations]]
+path = "schemas/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Contribuidores do RPGFree"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["**/package-lock.json", "**/packages.lock.json"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Contribuidores do RPGFree"
+SPDX-License-Identifier = "CC0-1.0"

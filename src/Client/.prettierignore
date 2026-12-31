@@ -1,0 +1,9 @@
+node_modules
+dist
+.angular
+coverage
+package-lock.json
+tools/openapi/package-lock.json
+ui/tokens.css
+ui/design-tokens.json
+core/api/schema.d.ts

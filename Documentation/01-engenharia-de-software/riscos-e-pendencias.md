@@ -80,6 +80,7 @@
 | P-11 | **Máquina de referência fixa** para os testes de carga. | Dec | ADR-008 |
 | P-12 | **Medições iniciais** das metas na PoC e revisão nos marcos do ADR-008. | PoC | ADR-008 |
 | P-31 | **Origem de verdade dos tokens de design**: **resolvida** em 31/12/2026, um arquivo versionado no código ([ADR-011](../adr/ADR-011-estilizacao-do-cliente-web.md)). | Dec | ADR-011, identidade visual |
+| P-32 | **Traduzir `Documentation/` para o inglês** (arquivos `.en.md`), de preferência depois que os documentos estabilizarem no M0 e M1. Os arquivos da raiz já têm as duas versões. | Doc | ADR-012 |
 
 ### 2.3 Antes do primeiro lançamento público
 

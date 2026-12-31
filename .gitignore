@@ -1,3 +1,36 @@
 # Agentes e skills do Claude Code (locais, por enquanto)
 /.claude/agents/
 /.claude/skills/
+
+# .NET
+[Bb]in/
+[Oo]bj/
+TestResults/
+
+# Node e Angular
+node_modules/
+dist/
+.angular/
+*.log
+
+# Dados locais do RPGFree em desenvolvimento
+/data/
+*.db
+*.db-wal
+*.db-shm
+
+# Resultados de testes e cobertura
+coverage/
+playwright-report/
+test-results/
+/tests/Load/resultados/
+
+# Segredos
+.env
+*.pfx
+*.key
+
+# Editores e sistema
+.idea/
+.vs/
+.DS_Store

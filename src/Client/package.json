@@ -1,0 +1,57 @@
+{
+  "name": "rpgfree-client",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "prestart": "npm run tokens",
+    "start": "ng serve",
+    "prebuild": "npm run tokens",
+    "build": "ng build",
+    "tokens": "node scripts/generate-tokens.mjs",
+    "test": "npm run test:unit && npm run test:components && npm run i18n:check",
+    "test:unit": "vitest run --config vitest.config.mjs",
+    "test:components": "ng test --watch=false",
+    "i18n:check": "node scripts/check-translations.mjs",
+    "lint": "eslint . && cd ../.. && node src/Client/node_modules/eslint/bin/eslint.js -c src/Client/eslint.config.tests.mjs tests/Client && cd src/Client && npm run typecheck && prettier --config .prettierrc --check . ../../tests/Client",
+    "typecheck": "tsc -p tsconfig.core.json && tsc -p tsconfig.node-tests.json",
+    "format": "prettier --config .prettierrc --write . ../../tests/Client",
+    "generate:api": "node scripts/generate-api.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@12.2.3",
+  "dependencies": {
+    "@angular/cdk": "^22.3.6",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/localize": "^22.3.4",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@fontsource/fraunces": "^6.0.3",
+    "@fontsource/inter": "^6.0.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.0",
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^26.6.12",
+    "angular-eslint": "^22.9.0",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.0.0",
+    "postcss": "^8.5.3",
+    "prettier": "^3.8.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.0.0"
+  },
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=26.0.0"
+  }
+}

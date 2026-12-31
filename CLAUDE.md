@@ -4,7 +4,7 @@ Este arquivo reúne as regras que o Claude deve seguir neste repositório. Elas 
 
 ## Contexto
 
-O **RPGFree** é um ecossistema open source (GNU GPL v3 ou posterior), self-hosted, para criar mundos de RPG, gerir campanhas e jogar online. O projeto está na fase de **Engenharia de Software e Requisitos**, e **ainda não há código**. O ponto de entrada da documentação é [Documentation/README.md](Documentation/README.md).
+O **RPGFree** é um ecossistema open source (GNU GPL v3 ou posterior), self-hosted, para criar mundos de RPG, gerir campanhas e jogar online. O projeto está com **código ativamente em desenvolvimento** (marco M0, Fundações). O ponto de entrada da documentação é [Documentation/README.md](Documentation/README.md).
 
 ## Regra 1: manter os README atualizados
 
@@ -68,7 +68,8 @@ Por instrução do desenvolvedor, nesta fase o Claude **cria, altera e exclui ar
 - na pasta **`Documentation/`**;
 - nos arquivos **`README.md`** (respeitando a regra do README principal acima);
 - neste **`CLAUDE.md`** e nas pastas **`.claude/agents/`** e **`.claude/skills/`**, quando o dev pedir;
-- nas pastas de código, **por meio do agente responsável**, conforme a tabela abaixo.
+- nas pastas de código, **por meio do agente responsável**, conforme a tabela abaixo;
+- nos **arquivos de comunidade, licença e configuração** da raiz e em **`.github/`**, quando o dev pedir.
 
 Todos os documentos usam a extensão **`.md`**. Qualquer alteração fora desse escopo exige **autorização explícita** do dev.
 
@@ -87,7 +88,7 @@ Cada agente **lê** todo o repositório, mas **só altera** as pastas da sua lin
 | `revisor-de-codigo` | Nada (somente leitura) |
 | `auditor-de-seguranca` | Nada (somente leitura) |
 
-A estrutura das pastas está em [Organização dos repositórios](Documentation/01-engenharia-de-software/repositorios.md). `.github/` e os demais arquivos da raiz continuam exigindo autorização explícita.
+A estrutura das pastas está em [Organização dos repositórios](Documentation/01-engenharia-de-software/repositorios.md). `.github/` e os demais arquivos da raiz continuam exigindo pedido do dev.
 
 ## Limites de segurança
 
@@ -100,7 +101,7 @@ Valem para o Claude, os agentes e as skills. Só o dev pode liberar uma exceçã
 
 ## Convenções da documentação
 
-1. **Idioma:** português do Brasil.
+1. **Idioma:** a documentação é mantida em **português do Brasil** e **inglês**. O PT-BR é a fonte, e a versão em inglês fica ao lado, com o sufixo `.en.md`. **Código, comentários e commits** são em inglês ([ADR-012](Documentation/adr/ADR-012-ferramentas-e-convencoes.md)).
 2. **Números nunca são reaproveitados:** RN, RF, RNF, UC e ADR. Itens novos recebem o próximo número.
 3. **Cada assunto tem um dono:** regras no [catálogo de regras](Documentation/02-engenharia-de-requisitos/regras-de-negocio.md), requisitos nos requisitos, tecnologia nos [ADRs](Documentation/adr/README.md). Evite repetir conteúdo: aponte com link.
 4. **Mudou uma regra?** Atualize, nesta ordem: o catálogo de regras (registrando a revisão), os requisitos, a [rastreabilidade](Documentation/02-engenharia-de-requisitos/rastreabilidade.md) e os documentos afetados (casos de uso, modelo de domínio, ADRs). Depois, o registro de alterações (Regra 1).
@@ -108,6 +109,10 @@ Valem para o Claude, os agentes e as skills. Só o dev pode liberar uma exceçã
 6. **Riscos e pendências** novos entram em [Riscos e pendências](Documentation/01-engenharia-de-software/riscos-e-pendencias.md).
 7. Confira os **links relativos** e as **referências a IDs** depois de editar.
 8. **Estilo:** texto claro e direto, sem jargão desnecessário, com tabelas para comparações.
+
+## Ferramentas sem telemetria
+
+Ao rodar comandos, use `DOTNET_CLI_TELEMETRY_OPTOUT=1`, `DOTNET_GENERATE_ASPNET_CERTIFICATE=false` e `NG_CLI_ANALYTICS=false`.
 
 ## Privacidade
 

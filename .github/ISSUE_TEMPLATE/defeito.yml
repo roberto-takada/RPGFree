@@ -1,0 +1,52 @@
+name: Defeito / Bug
+description: Algo não funciona como esperado / Something is not working
+title: "[Bug] "
+labels: ["tipo:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Não inclua senhas, códigos ou dados pessoais. / Do not include passwords, codes or personal data.**
+        Segurança / Security: aba **Security** → **Report a vulnerability**.
+  - type: textarea
+    id: description
+    attributes:
+      label: O que aconteceu / What happened
+      description: E o que você esperava / And what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir / Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versão ou commit / Version or commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Sistema, navegador e dispositivo / OS, browser and device
+  - type: dropdown
+    id: role
+    attributes:
+      label: Seu papel / Your role
+      options:
+        - Administrador / Administrator
+        - Mestre / Game Master
+        - Jogador / Player
+        - Espectador / Spectator
+  - type: checkboxes
+    id: accessibility
+    attributes:
+      label: Acessibilidade / Accessibility
+      options:
+        - label: Envolve leitor de tela, teclado, zoom ou contraste / Involves screen reader, keyboard, zoom or contrast
+  - type: textarea
+    id: logs
+    attributes:
+      label: Erros ou capturas de tela / Errors or screenshots

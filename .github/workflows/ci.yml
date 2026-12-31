@@ -1,0 +1,88 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  TESTINGPLATFORM_TELEMETRY_OPTOUT: "1"
+  DOTNET_GENERATE_ASPNET_CERTIFICATE: "false"
+  DOTNET_NOLOGO: "1"
+  NG_CLI_ANALYTICS: "false"
+
+jobs:
+  server:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore RpgFree.slnx --locked-mode
+      - run: dotnet build RpgFree.slnx -c Release --no-restore
+      - if: matrix.os == 'ubuntu-latest'
+        run: dotnet format RpgFree.slnx --verify-no-changes --no-restore
+      - run: dotnet test --solution RpgFree.slnx -c Release --no-build
+      - if: matrix.os == 'ubuntu-latest'
+        name: Vulnerable packages
+        shell: bash
+        run: |
+          dotnet list RpgFree.slnx package --vulnerable --include-transitive | tee vuln.txt
+          ! grep -qiE "has the following vulnerable|os seguintes pacotes vulner" vuln.txt
+
+  client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/Client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: src/Client/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --audit-level=high
+
+  docs-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --offline --exclude-path Documentation/modelos "Documentation/**/*.md" "*.md"
+          fail: true
+
+  # Informative until the REUSE annotations are confirmed; not part of the required "ci" check.
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: fsfe/reuse-action@v5
+
+  # Single required status check for branch protection.
+  ci:
+    if: always()
+    needs: [server, client, docs-links]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check results
+        run: |
+          test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = "false"

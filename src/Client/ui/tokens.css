@@ -1,0 +1,163 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* GENERATED from design-tokens.json by scripts/generate-tokens.mjs. Do not edit. */
+
+:root {
+  color-scheme: light;
+  --bg: 246 243 236;
+  --sf: 255 255 255;
+  --sf2: 239 234 224;
+  --fld: 237 231 218;
+  --bd: 220 212 196;
+  --bd-ctl: 133 125 106;
+  --tx: 28 31 38;
+  --mu: 91 96 107;
+  --ac: 138 79 0;
+  --on-ac: 255 255 255;
+  --ac-soft: 245 230 204;
+  --focus: 11 13 18;
+  --ln: 31 105 153;
+  --gm: 138 63 176;
+  --gmbg: 242 232 250;
+  --ok: 27 115 71;
+  --wn: 122 90 0;
+  --wnbg: 251 240 204;
+  --dg: 179 38 30;
+  --in: 68 86 107;
+  --inbg: 230 236 242;
+  --p1: 170 53 24;
+  --p2: 156 129 22;
+  --p3: 74 147 21;
+  --p4: 21 147 137;
+  --p5: 24 85 170;
+  --p6: 170 24 121;
+  --on-p1: 255 255 255;
+  --on-p2: 0 0 0;
+  --on-p3: 0 0 0;
+  --on-p4: 0 0 0;
+  --on-p5: 255 255 255;
+  --on-p6: 255 255 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: 15 18 24;
+    --sf: 23 27 35;
+    --sf2: 31 36 48;
+    --fld: 11 14 19;
+    --bd: 42 49 64;
+    --bd-ctl: 114 124 143;
+    --tx: 232 230 225;
+    --mu: 163 169 181;
+    --ac: 232 169 58;
+    --on-ac: 26 18 6;
+    --ac-soft: 58 44 18;
+    --focus: 245 247 250;
+    --ln: 107 198 242;
+    --gm: 212 154 240;
+    --gmbg: 43 29 56;
+    --ok: 92 194 138;
+    --wn: 242 208 75;
+    --wnbg: 51 41 12;
+    --dg: 240 138 128;
+    --in: 169 187 207;
+    --inbg: 27 39 51;
+    --p1: 235 137 112;
+    --p2: 235 210 112;
+    --p3: 163 235 112;
+    --p4: 112 235 224;
+    --p5: 112 163 235;
+    --p6: 235 112 194;
+    --on-p1: 0 0 0;
+    --on-p2: 0 0 0;
+    --on-p3: 0 0 0;
+    --on-p4: 0 0 0;
+    --on-p5: 0 0 0;
+    --on-p6: 0 0 0;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: 15 18 24;
+  --sf: 23 27 35;
+  --sf2: 31 36 48;
+  --fld: 11 14 19;
+  --bd: 42 49 64;
+  --bd-ctl: 114 124 143;
+  --tx: 232 230 225;
+  --mu: 163 169 181;
+  --ac: 232 169 58;
+  --on-ac: 26 18 6;
+  --ac-soft: 58 44 18;
+  --focus: 245 247 250;
+  --ln: 107 198 242;
+  --gm: 212 154 240;
+  --gmbg: 43 29 56;
+  --ok: 92 194 138;
+  --wn: 242 208 75;
+  --wnbg: 51 41 12;
+  --dg: 240 138 128;
+  --in: 169 187 207;
+  --inbg: 27 39 51;
+  --p1: 235 137 112;
+  --p2: 235 210 112;
+  --p3: 163 235 112;
+  --p4: 112 235 224;
+  --p5: 112 163 235;
+  --p6: 235 112 194;
+  --on-p1: 0 0 0;
+  --on-p2: 0 0 0;
+  --on-p3: 0 0 0;
+  --on-p4: 0 0 0;
+  --on-p5: 0 0 0;
+  --on-p6: 0 0 0;
+}
+
+/* Default palettes, fonts and radii are removed so only semantic classes exist. */
+@theme inline {
+  --color-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-page: rgb(var(--bg));
+  --color-surface: rgb(var(--sf));
+  --color-surface-alt: rgb(var(--sf2));
+  --color-field: rgb(var(--fld));
+  --color-line: rgb(var(--bd));
+  --color-control: rgb(var(--bd-ctl));
+  --color-fg: rgb(var(--tx));
+  --color-muted: rgb(var(--mu));
+  --color-accent: rgb(var(--ac));
+  --color-on-accent: rgb(var(--on-ac));
+  --color-accent-soft: rgb(var(--ac-soft));
+  --color-focus: rgb(var(--focus));
+  --color-link: rgb(var(--ln));
+  --color-master: rgb(var(--gm));
+  --color-master-soft: rgb(var(--gmbg));
+  --color-success: rgb(var(--ok));
+  --color-warning: rgb(var(--wn));
+  --color-warning-soft: rgb(var(--wnbg));
+  --color-danger: rgb(var(--dg));
+  --color-info: rgb(var(--in));
+  --color-info-soft: rgb(var(--inbg));
+  --color-presence-1: rgb(var(--p1));
+  --color-on-presence-1: rgb(var(--on-p1));
+  --color-presence-2: rgb(var(--p2));
+  --color-on-presence-2: rgb(var(--on-p2));
+  --color-presence-3: rgb(var(--p3));
+  --color-on-presence-3: rgb(var(--on-p3));
+  --color-presence-4: rgb(var(--p4));
+  --color-on-presence-4: rgb(var(--on-p4));
+  --color-presence-5: rgb(var(--p5));
+  --color-on-presence-5: rgb(var(--on-p5));
+  --color-presence-6: rgb(var(--p6));
+  --color-on-presence-6: rgb(var(--on-p6));
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --radius-chip: 999px;
+}

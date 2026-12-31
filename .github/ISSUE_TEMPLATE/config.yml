@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Vulnerabilidade de segurança
+    url: https://github.com/roberto-takada/RPGFree/security/advisories/new
+    about: Não abra issue pública. Use o relato privado de vulnerabilidade.
+  - name: Dúvidas e conversas
+    url: https://github.com/roberto-takada/RPGFree/discussions
+    about: Para perguntas e ideias, use as Discussions.

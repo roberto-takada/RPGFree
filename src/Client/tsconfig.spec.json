@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["vitest/globals", "@angular/localize"]
+  },
+  "include": ["app/**/*.d.ts", "testing/**/*.ts", "../../tests/Client/components/**/*.spec.ts"]
+}

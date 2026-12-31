@@ -1,0 +1,11 @@
+{
+  "locale": "pt-BR",
+  "translations": {
+    "app.language": "Idioma",
+    "app.name": "RPGFree",
+    "app.skipToContent": "Pular para o conteúdo",
+    "home.intro": " Crie mundos, conduza campanhas e jogue online no seu próprio servidor. ",
+    "home.pageTitle": "Início - RPGFree",
+    "home.title": "Bem-vindo ao RPGFree"
+  }
+}

@@ -10,7 +10,7 @@ A [identidade visual](../04-design/identidade-visual-modular.md) pede uma interf
 ## Decisão
 
 1. **Tailwind CSS** como sistema de utilitários de estilo, ligado a **variáveis CSS** (tokens). Versão e formato de configuração (a série 4 configura em CSS, com `@theme`) são confirmados no M0.
-2. **Tokens semânticos** (`--bg`, `--sf`, `--ac`, `--gm`, `--focus` e demais da identidade visual) guardados como **canais RGB**, para o Tailwind aplicar transparência (`rgb(var(--ac) / <alpha-value>)`).
+2. **Tokens semânticos** (`--bg`, `--sf`, `--ac`, `--gm`, `--focus` e demais da identidade visual) guardados como **canais RGB**, ligados ao Tailwind 4 por `@theme inline` com `rgb(var(--ac))`.
 3. **Atributos no `<html>`** escolhem o que vale: `data-concept`, `data-theme` (`light`, `dark`, ou o do navegador por `prefers-color-scheme`), `data-nav` (`side` ou `top`) e `data-user-colors`. Trocar qualquer um muda só variáveis, sem gerar outro CSS.
 4. **As telas usam só classes semânticas** (`bg-surface`, `text-accent`, `border-master`). **Cor, fonte ou texto fixos nos componentes são proibidos**, e o CI **verifica** isso (regra de lint e teste).
 5. **Textos da interface vêm só da localização** (i18n do Angular, PT-BR e EN). O tema não carrega texto (RNF-32).

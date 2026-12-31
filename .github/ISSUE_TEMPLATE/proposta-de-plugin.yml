@@ -1,0 +1,31 @@
+name: Proposta de plugin / Plugin proposal
+description: Propor um plugin de sistema de regras / Propose a rules system plugin
+title: "[Plugin] "
+labels: ["area:plugins"]
+body:
+  - type: input
+    id: system
+    attributes:
+      label: Sistema de regras / Rules system
+    validations:
+      required: true
+  - type: textarea
+    id: license
+    attributes:
+      label: Licença do conteúdo / Content license
+      description: Não envie conteúdo proprietário / Do not send proprietary content
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: O que cobre / What it covers
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmações / Confirmations
+      options:
+        - label: Não usa marcas ou conteúdo reservado sem permissão / No reserved trademarks or content without permission
+          required: true
+        - label: O manifesto declara licenças e atribuição / The manifest declares licenses and attribution
+          required: true
