@@ -25,7 +25,17 @@ export class Ui {
   accent = signal<Accent | null>(load('accent', null));
   reduced = signal<boolean>(load('reduced', false));
   helpOn = signal<boolean>(load('help', true));
-  offline = signal(false);
+  offline = signal(typeof navigator !== 'undefined' && !navigator.onLine);
+  configured = signal<boolean>(load('configured', true));
+  mustChange = signal<boolean>(load('mustChange', false));
+  shared = signal<boolean>(load('shared', false));
+  windowMin = signal<number>(load('windowMin', 10));
+  adminTimeout = signal<number>(load('adminTimeout', 30));
+  logRetention = signal<number>(load('logRetention', 90));
+  dataState = signal<'normal' | 'loading' | 'error' | 'empty'>('normal');
+  sessionOpen = signal(true);
+  saveFail = signal(false);
+  portBusy = signal(false);
   devOpen = signal(true);
   frameW = signal(1194);
   loggedIn = signal<boolean>(load('logged', true));
@@ -52,7 +62,8 @@ export class Ui {
         r.style.setProperty('--ac-soft', chan(mix(this.pal(p, 'sf'), hex, this.theme() === 'dark' ? 0.22 : 0.16)));
       } else delete r.dataset['userColors'];
     });
-    for (const [k, s] of Object.entries({ concept: this.concept, theme: this.themePref, nav: this.navPref, lang: this.lang, role: this.role, admin: this.isAdmin, device: this.device, accent: this.accent, reduced: this.reduced, help: this.helpOn, logged: this.loggedIn }))
+    if (typeof addEventListener !== 'undefined') { addEventListener('offline', () => this.offline.set(true)); addEventListener('online', () => this.offline.set(false)); }
+    for (const [k, s] of Object.entries({ concept: this.concept, theme: this.themePref, nav: this.navPref, lang: this.lang, role: this.role, admin: this.isAdmin, device: this.device, accent: this.accent, reduced: this.reduced, help: this.helpOn, logged: this.loggedIn, configured: this.configured, mustChange: this.mustChange, shared: this.shared, windowMin: this.windowMin, adminTimeout: this.adminTimeout, logRetention: this.logRetention }))
       effect(() => localStorage.setItem('rpgfree.' + k, JSON.stringify((s as () => unknown)())));
   }
   private pal(p: Record<string, string>, k: string) { return p[k]; }

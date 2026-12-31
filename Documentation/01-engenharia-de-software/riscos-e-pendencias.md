@@ -79,7 +79,7 @@
 | P-10 | **Documentação da atualização manual** e da verificação de checksum e assinatura. | Doc | ADR-005 |
 | P-11 | **Máquina de referência fixa** para os testes de carga. | Dec | ADR-008 |
 | P-12 | **Medições iniciais** das metas na PoC e revisão nos marcos do ADR-008. | PoC | ADR-008 |
-| P-31 | **Origem de verdade dos tokens de design**: este documento, um arquivo versionado no código, ou o arquivo como origem e o documento gerado dele. Decidir no M0. | Dec | ADR-011, identidade visual |
+| P-31 | **Origem de verdade dos tokens de design**: **resolvida** em 31/12/2026, um arquivo versionado no código ([ADR-011](../adr/ADR-011-estilizacao-do-cliente-web.md)). | Dec | ADR-011, identidade visual |
 
 ### 2.3 Antes do primeiro lançamento público
 

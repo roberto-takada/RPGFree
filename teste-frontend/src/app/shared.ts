@@ -63,7 +63,7 @@ export class Banner {
 @Component({
   selector: 'app-master-field', imports: [Icon, TPipe], changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<section class="texto-mestre rounded-card p-4" [attr.aria-label]="label() | t">
-    <h3 class="mb-2 flex items-center gap-2 text-sm font-semibold text-master"><app-icon name="eyeoff" [size]="18" />{{ label() | t }}</h3>
+    <h3 class="texto-mestre-titulo mb-2 flex items-center gap-2 text-sm font-semibold text-master"><app-icon name="eyeoff" [size]="18" />{{ label() | t }}</h3>
     <div class="text-ink"><ng-content /></div></section>`,
 })
 export class MasterField { label = input('master.label'); }

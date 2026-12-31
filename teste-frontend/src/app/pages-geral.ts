@@ -1,67 +1,119 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Ui } from './ui';
 import { Game } from './game';
 import { Banner, Icon, MasterField, PageHeader, Avatar } from './shared';
-import { TPipe } from './i18n';
+import { TPipe, tr } from './i18n';
+import { Sync, Session } from './session';
+import { DataState, Dialog, LangSwitcher, NewPassword, RecoveryCode, ThemeSwitcher } from './kit';
 import { contrast } from './color';
 
 @Component({
   selector: 'page-inicio', imports: [RouterLink, Icon, Banner, PageHeader, TPipe, Avatar],
   template: `
-    <app-page-header [title]="('home.title' | t)" kicker="Olá, {{ game.me().nick }}" sub="Aqui está o que vale fazer agora." />
-    @if (ui.helpOn()) { <div class="mb-4"><app-banner kind="info">Dica: use o painel de teste no topo para trocar de papel, conceito, tema e dispositivo e ver como cada tela se adapta.</app-banner></div> }
+    <app-page-header [title]="'home.title' | t" [kicker]="'home.hello' | t: { n: game.me().nick }" [sub]="'home.sub' | t" />
+    @if (ui.helpOn()) { <div class="mb-4"><app-banner kind="info">{{ 'home.tip' | t }}</app-banner></div> }
     <div class="grid gap-4" [class]="ui.lay() === 'phone' ? '' : 'grid-cols-3'">
       <section class="card p-5" [class]="ui.lay() === 'phone' ? '' : 'col-span-2'">
         <h2 class="text-xl font-semibold">{{ 'home.steps' | t }}</h2>
         <ol class="mt-3 grid gap-3">
-          @for (s of steps(); track s.t) {
-            <li class="flex items-center gap-3 rounded-ctl border border-line p-3">
-              <span class="flex h-7 w-7 items-center justify-center rounded-chip" [class]="s.done ? 'bg-ok text-page' : 'border border-ctl text-mute'"><app-icon [name]="s.done ? 'check' : 'chev'" [size]="16" /></span>
-              <div class="min-w-0 flex-1"><p class="font-semibold">{{ s.t }}</p><p class="text-sm text-mute">{{ s.d }}</p></div>
-              <a [routerLink]="s.to" class="btn">{{ 'btn.open' | t }}</a></li> }</ol></section>
-      <section class="card p-5"><h2 class="text-xl font-semibold">Próxima sessão</h2>
-        <p class="mt-2 text-3xl font-semibold font-display">Quinta, 20h</p><p class="text-mute">A Aurora de Valdoria · 4 jogadores confirmados</p>
-        <div class="mt-3 flex -space-x-1">@for (p of game.people; track p.id) { <app-avatar [name]="p.nick" [c]="p.c" /> }</div>
-        <a routerLink="/mesa" class="btn btn-primary mt-4">Entrar na sala de espera</a></section>
+          @for (s of steps(); track s.k) {
+            <li class="flex flex-wrap items-center gap-3 rounded-ctl border border-line p-3">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-chip" [class]="s.done ? 'bg-ok text-page' : 'border border-ctl text-mute'"><app-icon [name]="s.done ? 'check' : 'chev'" [size]="16" /></span>
+              <div class="min-w-[10rem] flex-1"><p class="font-semibold">{{ s.k | t }} <span class="text-sm font-normal text-mute">· {{ (s.done ? 'step.done' : 'step.todo') | t }}</span></p><p class="text-sm text-mute">{{ s.k + '.d' | t }}</p></div>
+              <a [routerLink]="s.to" [queryParams]="s.q" class="btn" [attr.aria-label]="('btn.open' | t) + ': ' + (s.k | t)">{{ 'btn.open' | t }}</a></li> }</ol></section>
+      <section class="card p-5"><h2 class="text-xl font-semibold">{{ 'home.next' | t }}</h2>
+        @if (ui.sessionOpen() && ui.dataState() !== 'empty') {
+          <p class="mt-2 font-display text-3xl font-semibold">{{ 'home.next.when' | t }}</p><p class="text-mute">A Aurora de Valdoria</p>
+          <div class="mt-3 flex -space-x-1">@for (p of game.people; track p.id) { <app-avatar [name]="p.nick" [c]="p.c" /> }</div>
+          <a routerLink="/mesa" class="btn btn-primary mt-4">{{ 'home.next.enter' | t }}</a>
+        } @else { <p class="mt-2 text-mute">{{ 'home.nosession' | t }}</p> }</section>
     </div>`,
 })
 export class Inicio {
   ui = inject(Ui); game = inject(Game);
-  steps = computed(() => this.ui.role() === 'mestre'
-    ? [{ t: 'Criar seu primeiro mundo', d: 'Reúna personagens, locais e itens.', to: '/mundos', done: true },
-       { t: 'Publicar como campanha', d: 'Convide jogadores e decida o que eles veem.', to: '/campanhas/painel', done: true },
-       { t: 'Conceder permissões', d: 'Por padrão, nada é liberado.', to: '/campanhas/permissoes', done: false },
-       { t: 'Marcar a primeira sessão', d: 'Defina o dia e prepare o mapa.', to: '/mesa', done: false }]
-    : [{ t: 'Guardar o código de recuperação', d: 'Ele aparece uma única vez.', to: '/primeiro-acesso', done: true },
-       { t: 'Ler o que o Mestre liberou', d: 'Sua visão da campanha.', to: '/campanhas/consulta', done: false },
-       { t: 'Conferir a sua ficha', d: 'Atributos, perícias e rolagens.', to: '/ficha', done: false }]);
+  steps = computed(() => {
+    const has = this.ui.dataState() !== 'empty';
+    const session = has && this.ui.sessionOpen();
+    const step = (k: string, to: string, done = false, q: Record<string, string> = {}) => ({ k: 'step.' + k, to, done, q });
+    if (this.ui.role() === 'mestre') {
+      const released = has && Object.values(this.game.perm()).some((m) => Object.values(m).some((x) => x.ver));
+      const first = [step('world', '/mundos', has)];
+      return this.ui.isAdmin() && !has
+        ? [...first, step('invite', '/admin', false, { aba: 'contas' }), step('backup', '/ajuda')]
+        : [...first, step('publish', '/campanhas', has), step('perm', '/campanhas/permissoes', released), step('session', '/campanhas/painel', session)];
+    }
+    if (this.ui.role() === 'espectador') return [step('watch', '/mesa'), step('chat', '/chat')];
+    return [step('code', '/conta', !this.ui.mustChange()), step('read', '/campanhas/consulta'), step('sheet', '/ficha')];
+  });
 }
 
 @Component({
-  selector: 'page-conta', imports: [RouterLink, PageHeader, Banner, Avatar, Icon],
+  selector: 'page-conta', imports: [RouterLink, PageHeader, Banner, Avatar, Icon, TPipe, Dialog, NewPassword, RecoveryCode, ThemeSwitcher, LangSwitcher],
   template: `
-    <app-page-header title="Minha conta" kicker="Conta" />
+    <app-page-header [title]="'acc.title' | t"><button class="btn" (click)="askLogout()"><app-icon name="logout" [size]="18" />{{ 'logout' | t }}</button></app-page-header>
     <div class="grid gap-4" [class]="ui.lay() === 'phone' ? '' : 'grid-cols-2'">
-      <section class="card grid gap-3 p-5"><h2 class="text-xl font-semibold">Perfil</h2>
-        <div class="flex items-center gap-3"><app-avatar [name]="game.me().nick" [c]="game.me().c" [size]="44" /><div><p class="font-semibold">{{ game.me().nick }}</p><p class="text-sm text-mute">Usuário: {{ game.me().id }}</p></div></div>
-        <label class="grid gap-1"><span class="text-sm font-semibold">Apelido</span><input class="input" [value]="game.me().nick" /><span class="text-xs text-mute">Aparece no chat e no histórico. Evite usar o seu nome real.</span></label>
-        <button class="btn btn-primary w-fit">Salvar apelido</button></section>
-      <section class="card grid gap-3 p-5"><h2 class="text-xl font-semibold">Segurança</h2>
-        <p class="text-sm text-mute">Sessões ativas</p>
-        <ul class="grid gap-2 text-sm"><li class="flex items-center justify-between gap-2 rounded-ctl border border-line p-3"><span>Este aparelho · Firefox no Linux<br /><span class="text-mute">Agora</span></span><span class="chip">Atual</span></li>
-          <li class="flex items-center justify-between gap-2 rounded-ctl border border-line p-3"><span>Tablet · Chrome no Android<br /><span class="text-mute">Há 2 dias</span></span><button class="btn">Encerrar</button></li></ul>
-        <button class="btn w-fit">Gerar novo código de recuperação</button></section>
-      <section class="card grid gap-3 p-5"><h2 class="text-xl font-semibold">Aparência</h2>
-        <p class="text-mute">Estilo, tema, navegação e cor de destaque.</p><a routerLink="/conta/aparencia" class="btn w-fit"><app-icon name="palette" [size]="18" />Abrir preferências</a></section>
-      <section class="card grid gap-3 p-5"><h2 class="text-xl font-semibold text-danger">Excluir conta</h2>
-        <app-banner kind="warn">Seu conteúdo é mantido como “usuário removido”, sem dados pessoais. Seu apelido permanece no chat. @if (ui.role() === 'mestre') { Como Mestre, você precisa transferir ou fazer backup das suas campanhas antes. }</app-banner>
-        @if (ui.role() === 'mestre') { <label class="grid gap-1"><span class="text-sm font-semibold">Transferir campanhas para</span><select class="input"><option>Escolher um Mestre…</option><option>Duda</option></select></label> }
-        <label class="grid gap-1"><span class="text-sm font-semibold">Digite o seu usuário para confirmar</span><input class="input" /></label>
-        <button class="btn btn-danger w-fit" disabled>Excluir minha conta</button></section>
-    </div>`,
+      <section class="card grid content-start gap-3 p-5"><h2 class="text-xl font-semibold">{{ 'acc.profile' | t }}</h2>
+        <div class="flex items-center gap-3"><app-avatar [name]="game.me().nick" [c]="game.me().c" [size]="44" /><div><p class="font-semibold">{{ nick() }}</p><p class="text-sm text-mute">{{ 'acc.user' | t: { n: game.me().id } }}</p></div></div>
+        <form class="grid gap-3" novalidate (submit)="saveNick($event)">
+          <label class="grid gap-1"><span class="text-sm font-semibold">{{ 'acc.nick' | t }}</span><input class="input" [value]="nick()" (input)="nick.set($any($event.target).value); nickMsg.set('')" [attr.aria-invalid]="!nick().trim()" aria-describedby="nick-hint" /><span id="nick-hint" class="text-xs text-mute">{{ 'acc.nick.hint' | t }}</span></label>
+          <button class="btn btn-primary w-fit" type="submit" [disabled]="ui.offline()">{{ 'acc.nick.save' | t }}</button>
+          <p role="status" class="text-sm">@if (nickMsg()) { <span [class]="nickMsg() === 'acc.nick.saved' ? 'text-ok' : 'text-danger'">{{ nickMsg() | t }}</span> }</p></form></section>
+      <section class="card grid content-start gap-3 p-5"><h2 class="text-xl font-semibold">{{ 'acc.look' | t }}</h2>
+        <app-theme-switcher /><app-lang-switcher />
+        <a routerLink="/conta/aparencia" class="btn w-fit"><app-icon name="palette" [size]="18" />{{ 'acc.more' | t }}</a></section>
+      <section class="card grid content-start gap-3 p-5"><h2 class="text-xl font-semibold">{{ 'acc.sessions' | t }}</h2>
+        <ul class="grid gap-2 text-sm">
+          <li class="flex items-center justify-between gap-2 rounded-ctl border border-line p-3"><span>{{ 'acc.this' | t }}<br /><span class="text-mute">{{ 'acc.now' | t }}</span></span><span class="chip">{{ 'acc.current' | t }}</span></li>
+          @for (s of sessions(); track s[0]) { <li class="flex items-center justify-between gap-2 rounded-ctl border border-line p-3"><span>{{ s[0] | t }}<br /><span class="text-mute">{{ s[1] | t }}</span></span><button class="btn" [disabled]="ui.offline()" [attr.aria-label]="'acc.end.label' | t: { n: (s[0] | t) }" (click)="target.set(s[0]); modal.set('end')">{{ 'acc.end' | t }}</button></li> }</ul>
+        <button class="btn w-fit" [disabled]="ui.offline() || !sessions().length" (click)="target.set(''); modal.set('end')">{{ 'acc.end.all' | t }}</button>
+        <p role="status" class="text-sm text-ok">@if (message()) { ✓ {{ message() | t }} }</p></section>
+      <section class="card grid content-start gap-3 p-5"><h2 class="text-xl font-semibold">{{ 'acc.security' | t }}</h2>
+        <button class="btn w-fit" [disabled]="ui.offline()" (click)="open('password')">{{ 'acc.password' | t }}</button>
+        <button class="btn w-fit" [disabled]="ui.offline()" (click)="open('code')">{{ 'acc.newcode' | t }}</button></section>
+      <section class="card grid content-start gap-3 p-5"><h2 class="text-xl font-semibold text-danger">{{ 'acc.delete' | t }}</h2>
+        <app-banner kind="warn">{{ 'acc.delete.warn' | t }} @if (ui.role() === 'mestre') { {{ 'acc.delete.gm' | t }} }</app-banner>
+        @if (ui.role() === 'mestre') { <label class="grid gap-1"><span class="text-sm font-semibold">{{ 'acc.transfer' | t }}</span><select class="input"><option>{{ 'acc.choose' | t }}</option><option>Duda</option></select></label> }
+        <label class="grid gap-1"><span class="text-sm font-semibold">{{ 'acc.delete.type' | t }}</span><input class="input" /></label>
+        <button class="btn btn-danger w-fit" disabled>{{ 'acc.delete.btn' | t }}</button></section>
+    </div>
+
+    <app-dialog [open]="!!modal()" [heading]="heading() | t" (closed)="close()">
+      @switch (modal()) {
+        @case ('end') { <p>{{ 'acc.end.confirm' | t }}</p><div class="mt-3 flex gap-2"><button data-safe class="btn" (click)="close()">{{ 'btn.cancel' | t }}</button><button class="btn btn-danger" (click)="endSessions()">{{ 'acc.end' | t }}</button></div> }
+        @case ('password') { <form class="grid gap-3" novalidate (submit)="changePassword($event)">
+          <label class="grid gap-1"><span class="text-sm font-semibold">{{ 'pw.current' | t }}</span><input data-safe class="input" type="password" autocomplete="current-password" [value]="current()" (input)="current.set($any($event.target).value)" [attr.aria-invalid]="tried() && !current()" /></label>
+          @if (tried() && !current()) { <p class="text-sm font-semibold text-danger">⚠ {{ 'acc.current.required' | t }}</p> }
+          <app-new-password #np [user]="game.me().id" [showErrors]="tried()" />
+          <div class="flex gap-2"><button class="btn btn-primary" type="submit" (click)="valid.set(np.valid())">{{ 'acc.password' | t }}</button><button class="btn" type="button" (click)="close()">{{ 'btn.cancel' | t }}</button></div></form> }
+        @case ('code') { <form class="grid gap-3" novalidate (submit)="confirmPassword($event)"><p>{{ 'acc.newcode.pw' | t }}</p>
+          <label class="grid gap-1"><span class="text-sm font-semibold">{{ 'pw.current' | t }}</span><input data-safe class="input" type="password" autocomplete="current-password" [value]="current()" (input)="current.set($any($event.target).value)" [attr.aria-invalid]="tried() && !current()" /></label>
+          @if (tried() && !current()) { <p class="text-sm font-semibold text-danger">⚠ {{ 'acc.current.required' | t }}</p> }
+          <div class="flex gap-2"><button class="btn btn-primary" type="submit">{{ 'btn.continue' | t }}</button><button class="btn" type="button" (click)="close()">{{ 'btn.cancel' | t }}</button></div></form> }
+        @case ('newcode') { <app-recovery-code [(confirmed)]="saved" />
+          @if (tried() && !saved()) { <p class="mt-2 text-sm font-semibold text-danger" role="alert">⚠ {{ 'code.required' | t }}</p> }
+          <button class="btn btn-primary mt-3" (click)="finishCode()">{{ 'btn.finish' | t }}</button> }
+        @case ('logout') { @if (sync.pending()) { <app-banner kind="warn">{{ 'out.pending' | t }} {{ (ui.shared() ? 'out.pending.shared' : 'out.pending.keep') | t }}</app-banner> } @if (ui.shared()) { <p class="mt-2">{{ 'out.shared' | t }}</p> }
+          <div class="mt-3 flex flex-wrap gap-2"><button data-safe class="btn" (click)="close()">{{ 'out.stay' | t }}</button><button class="btn btn-danger" (click)="session.logout()">{{ 'logout' | t }}</button></div> }
+      }
+    </app-dialog>`,
 })
-export class Conta { ui = inject(Ui); game = inject(Game); }
+export class Conta {
+  ui = inject(Ui); game = inject(Game); session = inject(Session); sync = inject(Sync);
+  nick = linkedSignal(() => this.game.me().nick); nickMsg = signal('');
+  sessions = signal([['acc.tablet', 'acc.2d'], ['acc.phone', 'acc.1w']]); target = signal(''); message = signal('');
+  modal = signal<'' | 'end' | 'password' | 'code' | 'newcode' | 'logout'>('');
+  current = signal(''); tried = signal(false); valid = signal(false); saved = signal(false);
+  heading = computed(() => ({ '': '', end: 'acc.end', password: 'acc.password', code: 'acc.newcode', newcode: 'acc.newcode', logout: 'out.title' })[this.modal()]);
+  open(m: 'password' | 'code') { this.current.set(''); this.tried.set(false); this.saved.set(false); this.message.set(''); this.modal.set(m); }
+  close() { if (this.modal() === 'newcode' && !this.saved() && !confirm(tr('code.leave', this.ui.lang()))) return; this.modal.set(''); }
+  saveNick(e: Event) { e.preventDefault(); this.nickMsg.set(this.nick().trim() ? 'acc.nick.saved' : 'acc.nick.required'); }
+  endSessions() { const t = this.target(); this.sessions.update((l) => (t ? l.filter((s) => s[0] !== t) : [])); this.message.set('acc.ended'); this.modal.set(''); }
+  changePassword(e: Event) { e.preventDefault(); if (!this.current() || !this.valid()) { this.tried.set(true); return; } this.sessions.set([]); this.message.set('acc.password.done'); this.modal.set(''); }
+  confirmPassword(e: Event) { e.preventDefault(); if (!this.current()) { this.tried.set(true); return; } this.tried.set(false); this.modal.set('newcode'); }
+  finishCode() { if (!this.saved()) { this.tried.set(true); return; } this.sessions.set([]); this.message.set('acc.newcode.done'); this.modal.set(''); }
+  askLogout() { if (this.sync.pending() || this.ui.shared()) this.modal.set('logout'); else this.session.logout(); }
+}
 
 @Component({
   selector: 'page-licencas', imports: [PageHeader, TPipe],

@@ -100,3 +100,39 @@
 | **SPDX** | Padrão de identificadores de licença. |
 | **SRD** | *System Reference Document*, parte aberta das regras de um jogo. |
 | **OGL / CC BY** | Licenças abertas de conteúdo (Open Game License, Creative Commons Atribuição). |
+
+## Nomes no código
+
+Nomes em inglês usados em código, banco e API ([ADR-012](adr/ADR-012-ferramentas-e-convencoes.md)). Termo novo do domínio entra aqui antes de entrar no código.
+
+| Termo | No código |
+|---|---|
+| Administrador | Administrator |
+| Mestre | GameMaster (abreviado `Gm` em compostos) |
+| Jogador | Player |
+| Espectador | Spectator |
+| Apelido | Nickname |
+| Mundo | World |
+| Campanha | Campaign |
+| Entidade | Entity |
+| Personagem, local, item, criatura | Character, Location, Item, Creature |
+| Conteúdo | Content |
+| Texto do mestre | GmNotes |
+| Nome curto | ShortName |
+| Vínculo | EntityLink |
+| Permissão | Permission |
+| Publicar, baixar, importar | Publish, Export, Import |
+| Versão (de entidade) | EntityVersion |
+| Snapshot | Snapshot |
+| Armazenamento frio | ColdStorage |
+| Sessão de jogo | GameSession |
+| Sessão de login | LoginSession |
+| Mapa | BattleMap |
+| Token (do mapa) | MapToken |
+| Token de design | DesignToken |
+| Ficha | CharacterSheet |
+| Rolagem | DiceRoll |
+| Handout | Handout |
+| Neblina de guerra | FogOfWar |
+| Plugin, manifesto | Plugin, PluginManifest |
+| Instância | Instance |

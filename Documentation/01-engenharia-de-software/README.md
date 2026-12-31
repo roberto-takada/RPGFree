@@ -94,6 +94,7 @@ flowchart TB
 | [009](../adr/ADR-009-framework-do-cliente-web.md) | Cliente | **Angular + TypeScript**, com editor e mapa fora do ciclo do framework. |
 | [010](../adr/ADR-010-biblioteca-do-mapa.md) | Mapa | **PixiJS** com PoC, núcleo em TypeScript puro, camada acessível. Plano B: Konva. |
 | [011](../adr/ADR-011-estilizacao-do-cliente-web.md) | Estilização | **Tailwind** com tokens de design (variáveis CSS), Angular CDK e componentes próprios, contraste e textos verificados no CI. |
+| [012](../adr/ADR-012-ferramentas-e-convencoes.md) | Ferramentas e convenções | **.NET 10**, Node 26, xUnit v3, Vitest e Playwright, Minimal APIs com OpenAPI, código em inglês |
 
 ### 4.3 Decisões transversais
 - **Isolamento do Texto do mestre:** é um documento separado, com permissão própria. Não existe "versão filtrada" dele (RN-29, RN-30).

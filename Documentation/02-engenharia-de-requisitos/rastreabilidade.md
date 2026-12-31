@@ -174,3 +174,4 @@ Regras sem requisito próprio ficam marcadas, para que **nada seja esquecido** n
 | [ADR-009](../adr/ADR-009-framework-do-cliente-web.md) | Angular + TypeScript | RNF-01, RNF-15, RNF-24 |
 | [ADR-010](../adr/ADR-010-biblioteca-do-mapa.md) | PixiJS com spike, núcleo em TypeScript | RN-122, RN-123, RF-95, RF-97, RF-99 |
 | [ADR-011](../adr/ADR-011-estilizacao-do-cliente-web.md) | Tailwind, tokens de design e Angular CDK | RN-46, RN-124, RN-126 a RN-130, RF-115 a RF-121, RNF-01, RNF-24, RNF-32 a RNF-35 |
+| [ADR-012](../adr/ADR-012-ferramentas-e-convencoes.md) | Versões, testes, API e idioma do código | RN-26, RN-124, RNF-21, RNF-22, RNF-27 |

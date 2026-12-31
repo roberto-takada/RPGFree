@@ -1,5 +1,6 @@
 import { Pipe, PipeTransform, inject } from '@angular/core';
 import { Ui } from './ui';
+import { M2 } from './i18n-m2';
 
 // Todo texto da interface vem daqui (RNF-32): o tema nunca carrega texto.
 const D: Record<string, [string, string]> = {
@@ -37,9 +38,14 @@ const D: Record<string, [string, string]> = {
   'partial.info': ['Você vê só o que o Mestre liberou.', 'You only see what the GM has released.'],
   'lang': ['Idioma', 'Language'], 'help.on': ['Ajuda contextual', 'Contextual help'],
 };
+Object.assign(D, M2);
 @Pipe({ name: 't', pure: false })
 export class TPipe implements PipeTransform {
   private ui = inject(Ui);
-  transform(k: string): string { const e = D[k]; return e ? e[this.ui.lang() === 'pt' ? 0 : 1] : k; }
+  transform(k: string, params?: Record<string, string | number>): string { return tr(k, this.ui.lang(), params); }
 }
-export function tr(k: string, lang: 'pt' | 'en'): string { const e = D[k]; return e ? e[lang === 'pt' ? 0 : 1] : k; }
+export function tr(k: string, lang: 'pt' | 'en', params?: Record<string, string | number>): string {
+  let s = D[k] ? D[k][lang === 'pt' ? 0 : 1] : k;
+  for (const [p, v] of Object.entries(params ?? {})) s = s.replace('{' + p + '}', String(v));
+  return s;
+}

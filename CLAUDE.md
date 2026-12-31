@@ -67,9 +67,36 @@ Por instrução do desenvolvedor, nesta fase o Claude **cria, altera e exclui ar
 
 - na pasta **`Documentation/`**;
 - nos arquivos **`README.md`** (respeitando a regra do README principal acima);
-- neste **`CLAUDE.md`**, quando o dev pedir.
+- neste **`CLAUDE.md`** e nas pastas **`.claude/agents/`** e **`.claude/skills/`**, quando o dev pedir;
+- nas pastas de código, **por meio do agente responsável**, conforme a tabela abaixo.
 
 Todos os documentos usam a extensão **`.md`**. Qualquer alteração fora desse escopo exige **autorização explícita** do dev.
+
+### Pastas liberadas por agente
+
+Cada agente **lê** todo o repositório, mas **só altera** as pastas da sua linha, e apenas o que a tarefa pedir.
+
+| Agente | Pode alterar |
+|---|---|
+| `backend-dotnet` | `src/Server/`, `tests/Server/`, `tests/Conformance/`, `tests/Fixtures/`, `schemas/`, `build/` e, na raiz, a solução .NET, `global.json`, `Directory.Build.props` e `Directory.Packages.props` |
+| `frontend-angular` | `src/Client/`, `tests/Client/`, `tests/Conformance/` e, na raiz, `.nvmrc` |
+| `banco-de-dados` | `src/Server/RpgFree.Infrastructure/`, `tests/Server/`, `tests/Fixtures/` |
+| `qa-testes` | `tests/` |
+| `ui-ux` | `src/Client/ui/`, `teste-frontend/`, `Documentation/04-design/` (com o registro da Regra 1 em `Documentation/README.md`) |
+| `performance` | `src/`, `tests/Load/`, `tools/` |
+| `revisor-de-codigo` | Nada (somente leitura) |
+| `auditor-de-seguranca` | Nada (somente leitura) |
+
+A estrutura das pastas está em [Organização dos repositórios](Documentation/01-engenharia-de-software/repositorios.md). `.github/` e os demais arquivos da raiz continuam exigindo autorização explícita.
+
+## Limites de segurança
+
+Valem para o Claude, os agentes e as skills. Só o dev pode liberar uma exceção, de forma **explícita** e apenas para o caso pedido.
+
+1. **Não acessar arquivos locais fora da pasta `RPGFree`**, nem para leitura. **Exceção permanente**, para o Claude e todos os agentes: a **memória deste projeto** no Claude Code (`~/.claude/projects/`, só a pasta do RPGFree) e a **pasta temporária da sessão** criada pelo Claude Code. O resto de `~/.claude/` continua fora do limite. **Também são exceção permanente os caches de desenvolvimento**, só para compilar e testar: `~/.nuget/packages/`, `~/.npm/` e os navegadores do Playwright (`~/.cache/ms-playwright/`). Isso não inclui arquivos de configuração com credenciais nem perfis, histórico ou senhas dos navegadores pessoais.
+2. **Não executar código de terceiros sem permissão.** Inclui scripts baixados e a instalação ou execução de pacotes e ferramentas externas (por exemplo, `npx` e `dotnet tool install`). **Exceção permanente:** `npm install`, `npm ci` e `dotnet restore` podem rodar sem pedir, para instalar as dependências **já declaradas** no projeto. **Adicionar, atualizar ou trocar uma dependência** continua exigindo aprovação, com a licença compatível com a GPL-3.0-or-later conferida.
+3. **Não enviar arquivos ou informações para fora** da máquina, por nenhum meio (serviços externos, uploads, APIs, publicações ou mensagens).
+4. **Não alterar permissões do sistema sem permissão.** Inclui `sudo`, `chmod`, `chown`, usuários, grupos, serviços, firewall e as permissões do próprio Claude Code.
 
 ## Convenções da documentação
 

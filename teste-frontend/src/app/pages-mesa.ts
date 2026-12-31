@@ -26,7 +26,7 @@ import { TPipe } from './i18n';
       @if (canWrite()) {
         <form class="flex gap-2 border-t border-line p-2" (submit)="send($event)">
           <label class="min-w-0 flex-1"><span class="sr-only-x">{{ 'chat.placeholder' | t }}</span><input class="input" [placeholder]="'chat.placeholder' | t" [value]="text()" (input)="text.set($any($event.target).value)" /></label>
-          <button class="btn btn-primary" type="submit" [attr.aria-label]="'chat.send' | t"><app-icon name="send" [size]="18" /></button></form>
+          <button class="btn btn-primary" type="submit" [disabled]="ui.offline()" [attr.aria-label]="'chat.send' | t"><app-icon name="send" [size]="18" /></button></form>
       } @else { <p class="border-t border-line p-3 text-sm text-mute">Você lê este canal, mas só escreve no dos espectadores.</p> }
     </section>`,
 })
@@ -37,14 +37,14 @@ export class ChatPanel {
   msgs = computed(() => this.game.chat().filter((m) => m.canal === this.canal() && !(m.roll?.secret && this.ui.role() !== 'mestre')));
   canWrite = computed(() => this.ui.role() !== 'espectador' || this.canal() === 'espectadores');
   constructor() { effect(() => { if (this.ui.role() === 'espectador') this.canal.set('espectadores'); else if (!this.canais().includes(this.canal())) this.canal.set('jogadores'); }); }
-  send(e: Event) { e.preventDefault(); this.game.send(this.canal(), this.text()); this.text.set(''); }
+  send(e: Event) { e.preventDefault(); if (this.ui.offline()) return; this.game.send(this.canal(), this.text()); this.text.set(''); }
 }
 
 @Component({
   selector: 'app-dice', imports: [Icon, TPipe],
   template: `
     <section class="p-3" [attr.aria-label]="'dice.title' | t"><h2 class="mb-2 font-semibold">{{ 'dice.title' | t }}</h2>
-      <div class="flex flex-wrap gap-2">@for (d of dice; track d) { <button class="btn !min-w-[52px]" (click)="roll(d)">{{ d }}</button> }</div>
+      <div class="flex flex-wrap gap-2">@for (d of dice; track d) { <button class="btn !min-w-[52px]" [disabled]="ui.offline()" (click)="roll(d)">{{ d }}</button> }</div>
       @if (ui.role() === 'mestre') { <label class="mt-3 flex items-center gap-2 text-sm"><input type="checkbox" class="h-5 w-5" [checked]="secret()" (change)="secret.set($any($event.target).checked)" /><app-icon name="eyeoff" [size]="16" class="text-master" />{{ 'dice.secret' | t }}</label> }
       @if (last() !== null) { <p class="mt-3 text-sm text-mute" role="status">Resultado: <b class="font-mono text-2xl text-accent">{{ last() }}</b></p> }</section>`,
 })
@@ -107,11 +107,11 @@ export class Mesa {
   tabs: ['chat' | 'dados' | 'pecas', string][] = [['chat', 'Chat'], ['dados', 'Dados'], ['pecas', 'Peças']];
   visibleTokens = computed(() => this.game.tokens().filter((t) => !t.hidden || this.ui.role() === 'mestre'));
   label(t: Token) { return `${t.nome}, coluna ${t.x + 1}, linha ${t.y + 1}${t.hidden ? ', oculta dos jogadores' : ''}`; }
-  drop(x: number, y: number) { if (x > 19 || y > 13) return; this.game.moveToken(this.sel(), x, y); const t = this.game.tokens().find((k) => k.id === this.sel()); if (t) this.said.set(`${t.nome} movida para coluna ${x + 1}, linha ${y + 1}`); }
+  drop(x: number, y: number) { if (x > 19 || y > 13 || this.ui.offline()) return; this.game.moveToken(this.sel(), x, y); const t = this.game.tokens().find((k) => k.id === this.sel()); if (t) this.said.set(`${t.nome} movida para coluna ${x + 1}, linha ${y + 1}`); }
   key(e: KeyboardEvent, t: Token) {
     const d: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.sel.set(t.id); return; }
-    const v = d[e.key]; if (!v) return; e.preventDefault(); this.sel.set(t.id);
+    const v = d[e.key]; if (!v || this.ui.offline()) return; e.preventDefault(); this.sel.set(t.id);
     const x = Math.max(0, Math.min(19, t.x + v[0])), y = Math.max(0, Math.min(13, t.y + v[1])); this.game.moveToken(t.id, x, y);
     this.said.set(`${t.nome} movida para coluna ${x + 1}, linha ${y + 1}`);
   }
@@ -127,11 +127,11 @@ export class Mesa {
         <div class="grid grid-cols-2 gap-3" [class]="ui.lay() === 'phone' ? '' : 'sm:grid-cols-3'">
           @for (a of attrs; track a[0]) { <div class="rounded-ctl border border-line p-3"><p class="label-caps">{{ a[0] }}</p>
             <p class="font-display text-3xl font-semibold">{{ a[1] }}</p><p class="text-sm text-mute">mod. {{ mod(a[1]) >= 0 ? '+' : '' }}{{ mod(a[1]) }}</p>
-            <button class="btn mt-2 w-full" (click)="roll(a)"><app-icon name="dice" [size]="16" />Rolar</button></div> }</div></section>
+            <button class="btn mt-2 w-full" [disabled]="ui.offline()" (click)="roll(a)"><app-icon name="dice" [size]="16" />Rolar</button></div> }</div></section>
       <section class="card grid content-start gap-3 p-5"><h2 class="text-lg font-semibold">Combate</h2>
         <div class="flex items-center justify-between rounded-ctl border border-line p-3"><span>Classe de armadura <span title="Campo calculado" class="text-mute"><app-icon name="formula" [size]="14" class="align-[-2px]" /></span></span><b class="font-display text-2xl">{{ 10 + mod(14) + 4 }}</b></div>
         <div class="flex items-center justify-between rounded-ctl border border-line p-3"><span>Pontos de vida</span><b class="font-display text-2xl">42 / 49</b></div>
-        <div class="flex items-center justify-between rounded-ctl border border-line p-3"><span>Iniciativa <app-icon name="formula" [size]="14" class="align-[-2px] text-mute" /></span><button class="btn" (click)="roll(['Iniciativa', 14])"><app-icon name="dice" [size]="16" />1d20{{ mod(14) >= 0 ? '+' : '' }}{{ mod(14) }}</button></div></section>
+        <div class="flex items-center justify-between rounded-ctl border border-line p-3"><span>Iniciativa <app-icon name="formula" [size]="14" class="align-[-2px] text-mute" /></span><button class="btn" [disabled]="ui.offline()" (click)="roll(['Iniciativa', 14])"><app-icon name="dice" [size]="16" />1d20{{ mod(14) >= 0 ? '+' : '' }}{{ mod(14) }}</button></div></section>
       @if (ui.role() === 'mestre') {
         <section class="md:col-span-full"><app-master-field label="master.only"><p><b>Anotações do Mestre sobre Thorin:</b> o martelo da família é, na verdade, a chave da Fortaleza de Cinzas. Thorin ainda não sabe.</p></app-master-field></section> }
     </div>`,

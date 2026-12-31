@@ -69,6 +69,7 @@ Regra de ouro: **nenhum requisito sem regra de origem, e nenhuma regra sem requi
 
 Entradas mais recentes no topo. Formato: `descrição, DD/MM/AAAA, HH:MM, dev`. Regras em [CLAUDE.md](../../CLAUDE.md).
 
+- Adicionado o ADR-012 à rastreabilidade, 31/12/2026, 13:55, roberto-takada
 - Adicionados RF-115 a RF-121 (tema, navegação por papel, "Sair da mesa", marca do Texto do mestre, painel do Mestre, aparência e landing page), 27/12/2026, 22:51, roberto-takada
 - Adicionados RNF-32 a RNF-35 (tokens e localização, contraste dos temas, classes de tela, fontes e ícones livres), 27/12/2026, 22:51, roberto-takada
 - Adicionado UC-37 (painel da campanha do Mestre) e ligado à rastreabilidade, 27/12/2026, 22:51, roberto-takada

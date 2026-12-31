@@ -36,9 +36,17 @@ O **painel de teste** no topo (fora do produto) troca, ao vivo:
 | Papel | Mestre, Jogador ou Espectador (e Administrador, à parte) |
 | Dispositivo | Janela inteira, celular 390x844, tablet 1194x834 ou computador 1920x1080 |
 | Idioma | Português ou inglês |
-| Simular queda | Aviso de reconexão |
+| Simular queda | Corta a conexão: o editor passa a "salvo só neste aparelho" e os formulários desabilitam o envio |
+| Queda de +11 min | Faz a queda atual passar da janela, para ver a revisão antes de enviar |
+| Falha ao salvar | Estado de erro do editor |
+| Dados das listas | Normal, carregando, erro ou vazio |
+| Sessão de jogo aberta | Mostra ou esconde o item Mesa |
+| Porta ocupada | Aviso de porta trocada no Wizard |
+| Alternar edição do Caio em Seren | Retira ou devolve a permissão (edição rejeitada) |
+| Aviso de expiração | Diálogo de sessão do Administrador prestes a expirar |
+| Primeira execução | Reabre o Setup Wizard |
 | Movimento reduzido | Desliga animações |
-| Ir para a tela | Atalho para as 22 telas |
+| Ir para a tela | Atalho para as telas, incluindo falha ao iniciar e o editor do Jogador |
 
 ## Como está organizado
 
@@ -50,6 +58,9 @@ O **painel de teste** no topo (fora do produto) troca, ao vivo:
 | `src/app/i18n.ts` | Textos da interface em PT-BR e EN (nada de texto fixo no tema) |
 | `src/app/shell.ts` | Navegação por papel, barra da sessão com "Sair da mesa" e adaptação ao dispositivo |
 | `src/app/pages-*.ts` | Telas |
+| `src/app/session.ts` | Sincronização, rascunho local por usuário e sessão de login |
+| `src/app/kit.ts` | Componentes compartilhados: diálogo, senha, código de recuperação, estado de salvamento, estados de dados |
+| `src/app/i18n-m2.ts` | Textos PT-BR e EN das telas de M1 e M2 |
 | `src/app/color.ts` | Contraste WCAG, distância de cor e ajuste automático de cor própria |
 
 As telas só usam classes semânticas. Fontes e ícones são locais (sem CDN).

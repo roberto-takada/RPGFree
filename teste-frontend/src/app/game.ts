@@ -57,6 +57,13 @@ export class Game {
   entity(id: string) { return this.entities.find((e) => e.id === id); }
   entityByRef(ref: string) { return this.entities.find((e) => e.tipo + ':' + e.curto === ref); }
 
+  /** Projeção para o Jogador: nunca leva o Texto do mestre nem a referência de vínculos não liberados (RN-14, RN-30). No produto, quem filtra é o servidor. */
+  playerView(id: string, playerId: string) {
+    const e = this.entity(id);
+    if (!e || !this.canSee(id, playerId)) return undefined;
+    const conteudo: Seg[] = e.conteudo.map((s) => { const t = s.ref ? this.entityByRef(s.ref) : undefined; return s.t === 'link' && t && this.canSee(t.id, playerId) ? { ...s } : { t: 'text', v: s.v }; });
+    return { id: e.id, tipo: e.tipo, nome: e.nome, curto: e.curto, conteudo, canEdit: !!this.perm()[id]?.[playerId]?.alt };
+  }
   chat = signal<Msg[]>([
     { id: 1, canal: 'jogadores', autor: 'Marina', c: 1, texto: 'A noite cai sobre o porto de Valdoria. O que vocês fazem?' },
     { id: 2, canal: 'jogadores', autor: 'Caio', c: 2, texto: 'Vou até a taverna ouvir os rumores.' },

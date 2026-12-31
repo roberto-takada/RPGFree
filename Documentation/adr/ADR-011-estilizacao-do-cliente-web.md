@@ -18,6 +18,7 @@ A [identidade visual](../04-design/identidade-visual-modular.md) pede uma interf
 7. **Verificação de contraste automatizada** dos temas no CI (RNF-33), usando os pares da identidade visual, e testes de acessibilidade por componente (RNF-24).
 8. **Fontes e ícones livres e hospedados no aplicativo**, sem CDN, reduzidos aos caracteres usados, e listados em "Licenças e atribuições" (RNF-35, RF-100).
 9. **Preferências de aparência** (pós-MVP) são lidas da conta e aplicadas por cima do tema. O MVP já carrega a camada de preferências do sistema (claro e escuro, movimento reduzido, contraste).
+10. **Origem de verdade dos tokens** (decidida em 2026-12-31): um **arquivo versionado no código**, em `src/Client/ui/`. O CSS e os testes de contraste partem dele, e a [Identidade visual](../04-design/identidade-visual-modular.md) explica o uso e os critérios, sem ser uma segunda fonte de valores.
 
 ## Alternativas consideradas
 
@@ -37,11 +38,11 @@ A [identidade visual](../04-design/identidade-visual-modular.md) pede uma interf
 | Telas com cores fixas voltam a aparecer | Regra de lint e teste no CI (decisão 4) |
 | Cores do usuário quebram o contraste | Verificação antes de salvar e papéis reservados (RN-126) |
 | Plugins de interface própria (camada 3, iframe) não herdam as variáveis | Repassar os tokens ao iframe no desenho da camada 3 (P-30) |
-| Fonte de verdade dos tokens duplicada (documento e código) | Definir uma origem única (P-31) |
+| Fonte de verdade dos tokens duplicada (documento e código) | O arquivo no código é a origem (decisão 10) |
 | Fontes pesadas aumentam o pacote | Reduzir por caracteres e pesos usados, e medir no orçamento do ADR-008 |
 
 ## Perguntas em aberto
 
-1. Origem de verdade dos tokens: documento, arquivo versionado no código, ou o arquivo como origem e o documento gerado dele (P-31).
+1. Formato do arquivo de tokens e como o CSS é gerado dele (M0).
 2. Confirmar Tailwind 4 e a decisão 6 (CDK com componentes próprios) no M0.
 3. Fonte para leitura acessível (dislexia), entre as livres listadas na identidade visual (P-29).

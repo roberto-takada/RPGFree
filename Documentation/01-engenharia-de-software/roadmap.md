@@ -75,7 +75,7 @@ Cada marco termina com a **revisão** da seção 8. Esforço relativo na tabela 
 - **Executável único** "olá mundo" para Windows x64 e Linux x64, gerado pelo CI.
 - **Consulta jurídica (P-13) iniciada** em paralelo, e concluída antes do Beta.
 
-**Saída:** CI verde bloqueando merge; artefato rodando em máquinas limpas; análise de licenças sem dependência incompatível; fluxo de PR documentado. **Pendências:** P-02, P-31, parte de P-04.
+**Saída:** CI verde bloqueando merge; artefato rodando em máquinas limpas; análise de licenças sem dependência incompatível; fluxo de PR documentado. **Pendências:** P-02, P-31 (resolvida: tokens em `src/Client/ui/`), parte de P-04.
 
 ### M1 — PoC de CRDT e editor colaborativo
 **Objetivo:** validar a decisão mais arriscada ([ADR-001](../adr/ADR-001-stack-e-empacotamento.md), [ADR-003](../adr/ADR-003-tempo-real-e-colaboracao.md), [ADR-009](../adr/ADR-009-framework-do-cliente-web.md)).
@@ -231,7 +231,7 @@ Ao final de cada marco: checar os **critérios de saída** e a **Definição de 
 
 | Marco | Pendências resolvidas |
 |---|---|
-| M0 | P-02 (resolvida), P-13 (iniciada), P-31 |
+| M0 | P-02 (resolvida), P-13 (iniciada), P-31 (resolvida) |
 | M1 | P-03, P-04, P-12 |
 | M5 | P-05 |
 | M6 | P-07, P-08, P-11 |

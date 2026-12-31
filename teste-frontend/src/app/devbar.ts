@@ -1,10 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Ui } from './ui';
+import { Session, Sync } from './session';
+import { Game } from './game';
 import { Icon } from './shared';
 
 const SCREENS: [string, string][] = [
   ['/landing', 'Landing page externa'], ['/entrar', 'Login'], ['/recuperar', 'Recuperar acesso'], ['/primeiro-acesso', 'Primeiro acesso'], ['/wizard', 'Setup Wizard'],
+  ['/falha-inicializacao', 'Falha ao iniciar'], ['/campanhas/editar/seren', 'Editor do Jogador'],
   ['/inicio', 'Início'], ['/mundos', 'Lista de mundos'], ['/mundos/entidades', 'Navegador de entidades'], ['/mundos/editor/valdoria', 'Editor de entidade'],
   ['/campanhas', 'Campanhas'], ['/campanhas/painel', 'Painel da campanha (Mestre)'], ['/campanhas/consulta', 'Consulta da campanha'],
   ['/campanhas/permissoes', 'Permissões e ver como jogador'], ['/mesa', 'Mesa'], ['/ficha', 'Ficha'], ['/chat', 'Chat'],
@@ -53,10 +56,30 @@ const SCREENS: [string, string][] = [
             <label class="flex items-center gap-1.5"><input type="checkbox" [checked]="ui.reduced()" (change)="ui.reduced.set($any($event.target).checked)" />Movimento reduzido</label>
           </div>
         </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-3 py-2">
+          <label class="flex items-center gap-2"><span class="label-caps">Dados das listas</span><select class="input !min-h-[36px] !w-auto !py-1" [value]="ui.dataState()" (change)="ui.dataState.set($any($event.target).value)">
+            <option value="normal">Normal</option><option value="loading">Carregando</option><option value="error">Erro</option><option value="empty">Vazio</option></select></label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" [checked]="ui.sessionOpen()" (change)="ui.sessionOpen.set($any($event.target).checked)" />Sessão de jogo aberta</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" [checked]="ui.saveFail()" (change)="ui.saveFail.set($any($event.target).checked)" />Falha ao salvar</label>
+          <label class="flex items-center gap-1.5"><input type="checkbox" [checked]="ui.portBusy()" (change)="ui.portBusy.set($any($event.target).checked)" />Porta ocupada</label>
+          <button class="btn !min-h-[36px] !py-1" [disabled]="!ui.offline()" (click)="sync.skip()">Queda de +11 min</button>
+          <button class="btn !min-h-[36px] !py-1" (click)="revoke()">Alternar edição do Caio em Seren</button>
+          <button class="btn !min-h-[36px] !py-1" (click)="session.simulate()">Aviso de expiração</button>
+          <button class="btn !min-h-[36px] !py-1" (click)="firstRun()">Primeira execução</button>
+        </div>
       }
     </div>`,
 })
 export class DevBar {
   ui = inject(Ui); private router = inject(Router); screens = SCREENS;
-  go(p: string) { if (p) this.router.navigateByUrl(p); }
+  sync = inject(Sync); session = inject(Session); private game = inject(Game);
+  revoke() { this.game.setPerm('seren', 'caio', 'alt', !this.game.perm()['seren']['caio'].alt); }
+  firstRun() { this.sync.clearLocal(); this.ui.configured.set(false); this.ui.loggedIn.set(false); void this.router.navigateByUrl('/wizard'); }
+  go(p: string) {
+    if (!p) return;
+    if (p === '/wizard') { this.firstRun(); return; }
+    if (p === '/primeiro-acesso') this.ui.mustChange.set(true); else this.ui.mustChange.set(false);
+    if (p === '/campanhas/editar/seren') this.ui.role.set('jogador');
+    this.ui.configured.set(true); this.session.start(); void this.router.navigateByUrl(p);
+  }
 }

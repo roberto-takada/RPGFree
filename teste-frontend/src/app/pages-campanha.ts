@@ -4,12 +4,14 @@ import { Ui } from './ui';
 import { Game } from './game';
 import { Avatar, Banner, Icon, MasterField, PageHeader } from './shared';
 import { TPipe } from './i18n';
+import { DataState } from './kit';
 
 @Component({
-  selector: 'page-campanhas', imports: [RouterLink, PageHeader, Icon, TPipe, Avatar],
+  selector: 'page-campanhas', imports: [RouterLink, PageHeader, Icon, TPipe, Avatar, DataState],
   template: `
     <app-page-header [title]="'camp.title' | t" kicker="Parte B" sub="As campanhas de que você participa.">
       @if (ui.role() === 'mestre') { <a routerLink="/campanhas/publicar" class="btn btn-primary"><app-icon name="plus" [size]="18" />Publicar mundo</a> }</app-page-header>
+    <app-data-state emptyKey="empty.campaigns">
     <div class="grid gap-4" [class]="ui.lay() === 'phone' ? '' : 'grid-cols-2'">
       <article class="card p-5"><div class="flex items-start justify-between gap-3"><div><h2 class="font-display text-xl font-semibold">A Aurora de Valdoria</h2><p class="text-mute">Mundo: Valdoria · 4 jogadores · 1 espectador</p></div><span class="chip">Sessão quinta, 20h</span></div>
         <div class="mt-3 flex -space-x-1">@for (p of game.people; track p.id) { <app-avatar [name]="p.nick" [c]="p.c" /> }</div>
@@ -18,7 +20,7 @@ import { TPipe } from './i18n';
           @else if (ui.role() === 'jogador') { <a routerLink="/campanhas/consulta" class="btn btn-primary">Consultar</a><a routerLink="/ficha" class="btn">Minha ficha</a> }
           @else { <a routerLink="/mesa" class="btn btn-primary">Assistir ao vivo</a> }</div></article>
       <article class="card p-5"><h2 class="font-display text-xl font-semibold">Ruínas de Cobre</h2><p class="text-mute">Mundo: Ilhas de Cobre · campanha curta</p><p class="mt-3 text-sm text-mute">Encerrada em 14/10.</p></article>
-    </div>`,
+    </div></app-data-state>`,
 })
 export class Campanhas { ui = inject(Ui); game = inject(Game); }
 
@@ -80,16 +82,16 @@ export class Painel implements OnDestroy {
           <p class="mt-3 leading-relaxed">@for (s of e.conteudo; track $index) {
             @if (s.t === 'text') { <span>{{ s.v }}</span> } @else if (open(s.ref)) { <button class="vinculo bg-transparent" (click)="goto(s.ref)">{{ s.v }}</button> } @else { <span>{{ s.v }}</span> } }</p>
           <p class="mt-4 text-xs text-mute">Links para o que você ainda não vê aparecem como texto simples, sem pistas.</p>
-          @if (canEdit()) { <div class="mt-4 flex items-center gap-2"><app-icon name="eye" class="text-ok" /><span class="text-sm">Você pode alterar este conteúdo.</span><a routerLink="/mundos/editor/seren" class="btn">Editar</a></div> }
+          @if (canEdit()) { <div class="mt-4 flex items-center gap-2"><app-icon name="eye" class="text-ok" /><span class="text-sm">Você pode alterar este conteúdo.</span><a [routerLink]="['/campanhas/editar', e.id]" class="btn">Editar</a></div> }
         } @else { <p class="text-mute">Escolha uma entrada ao lado.</p> }
       </section>
     </div>}`,
 })
 export class Consulta {
   ui = inject(Ui); game = inject(Game); sel = signal('valdoria');
-  visible = computed(() => this.game.entities.filter((e) => this.game.canSee(e.id, 'caio')));
-  cur = computed(() => this.visible().find((e) => e.id === this.sel()));
-  canEdit = computed(() => !!this.game.perm()[this.sel()]?.['caio']?.alt);
+  visible = computed(() => this.game.entities.map((e) => this.game.playerView(e.id, 'caio')).filter((e) => !!e));
+  cur = computed(() => this.game.playerView(this.sel(), 'caio'));
+  canEdit = computed(() => !!this.cur()?.canEdit);
   open(ref?: string) { const e = ref ? this.game.entityByRef(ref) : undefined; return !!e && this.game.canSee(e.id, 'caio'); }
   goto(ref?: string) { const e = ref ? this.game.entityByRef(ref) : undefined; if (e) this.sel.set(e.id); }
 }
@@ -107,8 +109,8 @@ export class Consulta {
           <tr class="text-xs text-mute"><th></th>@for (p of game.players; track p.id) { <th class="px-2 font-normal">{{ 'perm.see' | t }}</th><th class="px-2 font-normal">{{ 'perm.edit' | t }}</th> }<th></th></tr></thead>
         <tbody>@for (e of game.entities; track e.id) { <tr class="border-t border-line"><th class="py-2 pr-3 text-left font-semibold" scope="row">{{ e.nome }}<br /><span class="vinculo !border-0 !no-underline text-xs">{{ e.tipo }}:{{ e.curto }}</span></th>
           @for (p of game.players; track p.id) {
-            <td class="px-2 text-center"><input type="checkbox" class="h-5 w-5" [checked]="game.perm()[e.id][p.id].ver" (change)="game.setPerm(e.id, p.id, 'ver', $any($event.target).checked)" [attr.aria-label]="p.nick + ' pode ver ' + e.nome" /></td>
-            <td class="px-2 text-center"><input type="checkbox" class="h-5 w-5" [checked]="game.perm()[e.id][p.id].alt" (change)="game.setPerm(e.id, p.id, 'alt', $any($event.target).checked)" [attr.aria-label]="p.nick + ' pode alterar ' + e.nome" /></td> }
+            <td class="px-2 text-center"><input type="checkbox" class="h-5 w-5" [checked]="game.perm()[e.id][p.id].ver" [disabled]="ui.offline()" (change)="game.setPerm(e.id, p.id, 'ver', $any($event.target).checked)" [attr.aria-label]="p.nick + ' pode ver ' + e.nome" /></td>
+            <td class="px-2 text-center"><input type="checkbox" class="h-5 w-5" [checked]="game.perm()[e.id][p.id].alt" [disabled]="ui.offline()" (change)="game.setPerm(e.id, p.id, 'alt', $any($event.target).checked)" [attr.aria-label]="p.nick + ' pode alterar ' + e.nome" /></td> }
           <td class="px-2 text-center text-master" [title]="'perm.notrelease' | t"><app-icon name="eyeoff" [size]="18" /><span class="sr-only-x">{{ 'perm.notrelease' | t }}</span></td></tr> }</tbody></table>
         <p class="mt-3 text-xs text-mute">Revogar uma permissão tira o conteúdo da tela do jogador em tempo real e rejeita edições em andamento.</p></section>
       @if (viewAs(); as pid) {

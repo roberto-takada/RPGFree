@@ -11,8 +11,8 @@ Documentation/
 ├── 01-engenharia-de-software/     visão, arquitetura, roadmap, repositórios, riscos e pendências
 ├── 02-engenharia-de-requisitos/   regras, requisitos, rastreabilidade, personas, casos de uso
 ├── 03-modelo-de-dominio.md        entidades, relações, visibilidade, invariantes
-├── 04-design/                     briefing visual, identidade visual modular (conceitos 01, 02 e 03)
-├── adr/                           decisões de arquitetura (ADR-001 a ADR-011)
+├── 04-design/                     briefing, identidade visual, revisão do protótipo e componentes base
+├── adr/                           decisões de arquitetura (ADR-001 a ADR-012)
 └── modelos/                       rascunhos de arquivos do repositório (temporário, até o fim do M0)
 ```
 
@@ -34,7 +34,9 @@ Documentation/
 | **Modelo de domínio** | [Modelo de domínio](03-modelo-de-dominio.md) | Entidades, relações, visibilidade e invariantes |
 | **Design** | [Briefing visual e telas](04-design/briefing-visual-e-telas.md) | Direções de identidade, telas principais e prompts para o Claude Design |
 | | [Identidade visual modular](04-design/identidade-visual-modular.md) | Conceitos 01, 02 e 03 (temas intercambiáveis), tokens, paletas, navegação e mapa de telas |
-| **Decisões** | [ADRs](adr/README.md) | Decisões de arquitetura (ADR-001 a ADR-011) |
+| | [Revisão do protótipo (M1 e M2)](04-design/revisao-prototipo-m1-m2.md) | Falhas e lacunas das telas de editor, Wizard, login, contas e administração |
+| | [Componentes base](04-design/componentes-base.md) | Estados e requisitos de acessibilidade dos componentes |
+| **Decisões** | [ADRs](adr/README.md) | Decisões de arquitetura (ADR-001 a ADR-012) |
 | **Apoio** | [Glossário](glossario.md) | Termos usados em todos os documentos |
 | | [Modelos para o repositório](modelos/README.md) | **Rascunhos** de CONTRIBUTING, SECURITY, PR, issues, GitHub Actions e configurações |
 
@@ -76,12 +78,17 @@ Documentation/
 
 ## Estado atual
 
-Fase de **Engenharia de Software e Requisitos**: a documentação está consolidada e os **onze ADRs estão aceitos**. Ainda **não há código**. Os próximos passos são a validação da **organização dos repositórios** (P-02), a **consulta jurídica** (P-13) e a **PoC de CRDT** (P-03), conforme o [roadmap](01-engenharia-de-software/roadmap.md).
+Fase de **Engenharia de Software e Requisitos**: a documentação está consolidada e os **doze ADRs estão aceitos**. Ainda **não há código**. Os próximos passos são a validação da **organização dos repositórios** (P-02), a **consulta jurídica** (P-13) e a **PoC de CRDT** (P-03), conforme o [roadmap](01-engenharia-de-software/roadmap.md).
 
 ## Registro de alterações
 
 Entradas mais recentes no topo. Formato: `descrição, DD/MM/AAAA, HH:MM, dev`. Regras em [CLAUDE.md](../CLAUDE.md).
 
+- Corrigidos no protótipo os achados da revisão de M1 e M2 (estado de salvamento sem conexão, Wizard, recuperação, editor do Jogador, sair da conta, tema) e atualizada a revisão, 31/12/2026, 14:30, roberto-takada
+- Criados a revisão do protótipo (M1 e M2) e o inventário dos componentes base (04-design/), 31/12/2026, 14:12, roberto-takada
+- Criado o arquivo de tokens do Conceito 01 (src/Client/ui/design-tokens.json, --ok claro corrigido) e a identidade visual passou a apontar para ele, 31/12/2026, 14:12, roberto-takada
+- Conceito 01 adotado como placeholder visual e P-31 resolvida (tokens no código), 31/12/2026, 14:01, roberto-takada
+- Adicionados ao glossário os nomes no código e o ADR-012 à Engenharia de Software, 31/12/2026, 13:55, roberto-takada
 - Adicionados os rascunhos dos modelos do repositório (modelos/) e o material para a consulta jurídica (juridico/), P-13 pronta para iniciar, 29/11/2026, 18:59, roberto-takada
 - Reescrita a identidade visual modular: tokens novos (campo, foco, atenção, informação, presença), paletas ajustadas, navegação por papel, telas para celular e computador, mapa de telas ampliado e Conceito 03, sem dependência de ferramentas externas, 27/12/2026, 22:51, roberto-takada
 - Adicionado o ADR-011 (estilização com Tailwind), glossário de design, atributos de aparência e landing page no modelo de domínio, marcos e trilha de aparência no roadmap, pendências P-29 a P-31, 27/12/2026, 22:51, roberto-takada

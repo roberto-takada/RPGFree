@@ -14,7 +14,9 @@ Os conceitos são **temas intercambiáveis sobre a mesma interface**, não produ
 
 A **personalização pelo usuário não entra no MVP** (Could, no fim do roadmap), mas a **arquitetura nasce preparada**: tokens, atributos no `<html>` e textos localizados desde o primeiro marco (RNF-32).
 
-- **Estado:** conceitual. O conceito padrão de fábrica ainda não foi escolhido (ver seção 11).
+- **Estado:** conceitual. O **Conceito 01** é o padrão **provisório** (placeholder), com o tema seguindo o navegador. O visual definitivo será redesenhado depois.
+- **Tokens:** a origem de verdade dos valores do Conceito 01 é o arquivo [`src/Client/ui/design-tokens.json`](../../src/Client/ui/design-tokens.json) (ADR-011). Este documento explica o **uso** e os **critérios**. Os valores do Conceito 02 ficam aqui (seção 7) até irem para o arquivo.
+- **Revisão do protótipo e componentes:** [revisão das telas de M1 e M2](revisao-prototipo-m1-m2.md) e [inventário dos componentes base](componentes-base.md).
 - **Telas:** o mapa da seção 9 lista as telas por caso de uso e requisito. Os desenhos são feitos a partir dele.
 - **Formatos de referência:** celular em retrato (390 x 844 px), tablet em paisagem (1194 x 834 px) e computador (1920 x 1080 px).
 - **Requisitos de origem:** [casos de uso](../02-engenharia-de-requisitos/casos-de-uso.md) e [requisitos funcionais](../02-engenharia-de-requisitos/requisitos-funcionais.md) (RF-115 a RF-121).
@@ -36,7 +38,7 @@ Todo tema, dos conceitos prontos às cores escolhidas pelo usuário, respeita as
 
 ## 3. Papéis de cor (tokens)
 
-Os tokens são o **contrato** entre as telas e os temas. As telas leem só os tokens. Os valores de cada conceito estão nas seções 6 e 7.
+Os tokens são o **contrato** entre as telas e os temas. As telas leem só os tokens. Os valores do Conceito 01 estão no [arquivo de tokens](../../src/Client/ui/design-tokens.json), com o mesmo nome sem os dois traços (`--ac` é a chave `ac`). Os do Conceito 02 estão na seção 7.
 
 | Token | Papel | Onde aparece |
 |---|---|---|
@@ -59,6 +61,7 @@ Os tokens são o **contrato** entre as telas e os temas. As telas leem só os to
 | `--dg` | Perigo | Excluir, substituir, erros, servidor sem HTTPS |
 | `--in` / `--inbg` | Informação | Dicas, notas neutras e avisos sem urgência |
 | `--p1` a `--p6` | Presença | Cursor e avatar de quem edita ou participa, sempre com o apelido ao lado |
+| `--on-p1` a `--on-p6` | Texto sobre a presença | Inicial no avatar e apelido no rótulo do cursor, um para cada cor de presença |
 
 ### Regras de uso dos tokens
 
@@ -66,24 +69,26 @@ Os tokens são o **contrato** entre as telas e os temas. As telas leem só os to
 2. **Foco:** anel de **2 px** com **afastamento de 2 px**, em `--focus`, visível sobre `--bg`, `--sf`, `--sf2` e `--fld`. O afastamento deixa o fundo da página entre o anel e o botão de destaque, por isso o contraste é medido contra o fundo.
 3. **Atenção, perigo e sucesso** sempre aparecem com **ícone e texto**, em faixa com o fundo próprio (`--wnbg`). `--ac` nunca preenche faixas de aviso. No Conceito 01 o amarelo de atenção fica perto do âmbar do destaque, e é essa regra que mantém os dois distintos.
 4. **Informação** é neutra e **nunca sublinhada**, para não se confundir com vínculo (`--ln`).
-5. **Presença:** a cor identifica o cursor, e o **apelido** sempre acompanha. O texto do rótulo é branco ou preto, o que tiver maior contraste (todas as combinações passam de 4,5:1).
+5. **Presença:** a cor identifica o cursor, e o **apelido** sempre acompanha. O texto do rótulo usa `--on-p1` a `--on-p6`, branco ou preto, o que tiver maior contraste com a cor em cada tema.
 6. **Mestre:** a cor `--gm` precisa ser **diferente do conteúdo normal** (`--tx`) e do destaque, em qualquer tema ou cor escolhida pelo usuário (RN-130).
 
-### Verificação feita nesta revisão
+### Verificação de contraste
 
-Os valores das seções 6 e 7 foram calculados e passam em todos os pares abaixo, nos quatro temas.
+Os valores do Conceito 01 (arquivo de tokens) e do Conceito 02 (seção 7) foram calculados pela fórmula da WCAG 2.2 em 31/12/2026 e passam em todos os pares abaixo, em claro e escuro. O teste automatizado do CI (RNF-33) deve cobrir os mesmos pares.
+
+**Fundos** = `--bg`, `--sf`, `--sf2`, `--fld`, `--ac-soft`, `--gmbg`, `--wnbg` e `--inbg`.
 
 | Par | Mínimo exigido |
 |---|:-:|
-| `--tx` e `--mu` sobre `--bg`, `--sf`, `--sf2` e `--fld` | 4,5:1 |
-| `--ac`, `--ln`, `--gm` sobre `--bg`, `--sf` e `--sf2` | 4,5:1 |
-| `--ac` sobre `--ac-soft` e `--on-ac` sobre `--ac` | 4,5:1 |
-| `--gm` sobre `--gmbg`, `--wn` sobre `--wnbg`, `--in` sobre `--inbg` | 4,5:1 |
-| `--ok` e `--dg` sobre `--bg` e `--sf` | 4,5:1 |
-| `--bd-ctl` e `--focus` sobre `--bg`, `--sf`, `--sf2` e `--fld` | 3:1 |
+| `--tx`, `--mu`, `--ac`, `--ln`, `--gm`, `--ok`, `--wn`, `--dg` e `--in` sobre todos os fundos | 4,5:1 |
+| `--on-ac` sobre `--ac` | 4,5:1 |
+| `--on-p1` a `--on-p6` sobre `--p1` a `--p6` | 4,5:1 |
+| `--bd-ctl` e `--focus` sobre todos os fundos | 3:1 |
 | `--p1` a `--p6` sobre `--bg`, `--sf`, `--sf2` e `--fld` | 3:1 |
 
-Distância de cor entre papéis (escala CIE ΔE, quanto maior, mais diferentes): **Mestre e vínculo** de 52 a 57 (antes 29 a 40). Destaque e perigo, e destaque e sucesso, 36 ou mais. Informação e vínculo ficam perto (20 a 39), por isso a informação é neutra, com ícone, e sem sublinhado.
+O teste cobre mais combinações do que as telas usam hoje, para que um componente novo não crie um par sem verificação. A primeira versão da tabela testava `--ok` só sobre `--bg` e `--sf`, e o tom claro do Conceito 01 falhava sobre `--sf2`, `--fld`, `--ac-soft`, `--gmbg` e `--inbg`. O valor foi corrigido no arquivo.
+
+Distância de cor entre papéis (CIE ΔE 1976, quanto maior, mais diferentes): **Mestre e vínculo** entre 51 e 58. Destaque e perigo, e destaque e sucesso, 36 ou mais. Informação e vínculo ficam perto (cerca de 20 a 39), por isso a informação é neutra, com ícone, e sem sublinhado.
 
 ## 4. Arquitetura modular
 
@@ -101,12 +106,12 @@ flowchart TB
 
 Trocar de conceito muda só a camada do meio. As escolhas do usuário ficam por cima e nunca exigem mexer nas telas. O mecanismo (atributos `data-concept`, `data-theme`, `data-nav` e `data-user-colors` no `<html>`, variáveis CSS e Tailwind) está no [ADR-011](../adr/ADR-011-estilizacao-do-cliente-web.md).
 
-Exemplo do contrato, com os valores do Conceito 01 escuro:
+Exemplo do contrato, com os valores do Conceito 02 escuro. O CSS do Conceito 01 parte do arquivo de tokens:
 
 ```css
-:root[data-concept="01"][data-theme="dark"] {
-  --bg: 15 18 24;   /* #0F1218 */
-  --ac: 232 169 58; /* #E8A93A */
+:root[data-concept="02"][data-theme="dark"] {
+  --bg: 13 19 33;    /* #0D1321 */
+  --ac: 63 207 166;  /* #3FCFA6 */
 }
 /* cores do usuário: aplicadas por último, a partir da conta */
 :root[data-user-colors] { --ac: var(--user-ac); }
@@ -120,7 +125,7 @@ O usuário pode trocar as cores do front end, mas o sistema garante que o result
 
 1. **Primeira etapa:** só a cor de destaque (`--ac`). O sistema calcula sozinho `--on-ac` e `--ac-soft` para os temas claro e escuro.
 2. **Segunda etapa:** paleta completa, editando cada token da tabela de papéis de cor.
-3. **Contraste obrigatório:** cada cor é testada contra `--bg` e `--sf` nos dois temas. Abaixo de 4,5:1, o sistema não salva e sugere o tom mais próximo que passa.
+3. **Contraste obrigatório:** cada cor é testada, nos dois temas, contra todos os fundos onde o destaque aparece como texto (`--bg`, `--sf`, `--sf2`, `--fld` e `--ac-soft`). Abaixo de 4,5:1, o sistema não salva e sugere o tom mais próximo que passa.
 4. **Papéis reservados:** Mestre, atenção, perigo e sucesso podem mudar de cor, mas precisam continuar **diferentes do destaque, do conteúdo normal e entre si**. Uma cor muito parecida gera um aviso antes de salvar.
 5. **Pré-visualização e volta ao padrão:** a troca aparece numa prévia antes de ser aplicada, e um botão restaura a paleta do conceito.
 6. **Plugins não escolhem cores.** No MVP, a interface de plugins é declarativa e desenhada pelo núcleo (ADR-004), então herda tudo. Quando houver interface própria de plugin (camada 3, em iframe), os tokens precisarão ser repassados ao iframe (pendência P-30). Em nenhum caso o plugin redefine as cores do Mestre.
@@ -158,49 +163,25 @@ Cada pessoa vê **só os itens que o seu papel usa**, sempre na mesma ordem. Que
 
 Tinta escura e pergaminho, com âmbar de vela como destaque: um visual de livro de lore, pensado para quem passa horas escrevendo o mundo.
 
-- **Tipografia:** Fraunces (serifada, 500 e 600) para nomes de mundos, entidades e títulos. Inter (400, 500 e 600) para toda a interface. Texto em fonte mono só em vínculos `tipo:nomecurto`.
-- **Formas:** cantos arredondados (14 px em cartões, 10 px em controles), chips em pílula e avatares redondos.
+- **Tipografia:** `font-display` (Fraunces, serifada) para nomes de mundos, entidades e títulos. `font-ui` (Inter) para toda a interface. `font-mono` só em vínculos `tipo:nomecurto`. A família mono deste conceito ainda não foi escolhida, e o arquivo usa a do sistema.
+- **Formas:** cantos arredondados (`r-card` em cartões, `r-ctl` em controles), chips em pílula (`r-chip`) e avatares redondos.
 - **Navegação padrão:** barra lateral com ícone e rótulo.
 - **Texto do mestre:** bloco **preenchido em violeta** (`--gmbg`), com o ícone de **olho riscado** e o rótulo "Texto do mestre" em negrito.
 - **Vínculos:** azul sublinhado.
 - **Status:** ponto colorido mais texto.
 
-### Paleta
+### Paleta, fontes e cantos
 
-| Token | Escuro | Claro |
-|---|---|---|
-| `--bg` | `#0F1218` | `#F6F3EC` |
-| `--sf` | `#171B23` | `#FFFFFF` |
-| `--sf2` | `#1F2430` | `#EFEAE0` |
-| `--fld` | `#0B0E13` | `#EDE7DA` |
-| `--bd` | `#2A3140` | `#DCD4C4` |
-| `--bd-ctl` | `#727C8F` | `#857D6A` |
-| `--tx` | `#E8E6E1` | `#1C1F26` |
-| `--mu` | `#A3A9B5` | `#5B606B` |
-| `--ac` | `#E8A93A` | `#8A4F00` |
-| `--on-ac` | `#1A1206` | `#FFFFFF` |
-| `--ac-soft` | `#3A2C12` | `#F5E6CC` |
-| `--focus` | `#F5F7FA` | `#0B0D12` |
-| `--ln` | `#6BC6F2` | `#1F6999` |
-| `--gm` | `#D49AF0` | `#8A3FB0` |
-| `--gmbg` | `#2B1D38` | `#F2E8FA` |
-| `--ok` | `#5CC28A` | `#1E7A4C` |
-| `--wn` | `#F2D04B` | `#7A5A00` |
-| `--wnbg` | `#33290C` | `#FBF0CC` |
-| `--dg` | `#F08A80` | `#B3261E` |
-| `--in` | `#A9BBCF` | `#44566B` |
-| `--inbg` | `#1B2733` | `#E6ECF2` |
-
-O `--ac` claro foi escurecido de `#9A5B00` para `#8A4F00`: o contraste sobre `--ac-soft` passou de 4,41:1 para 5,34:1. O `--gm` e o `--ln` foram afastados (violeta mais para o roxo, azul mais claro).
+Os valores estão em [`src/Client/ui/design-tokens.json`](../../src/Client/ui/design-tokens.json) (`themes.light`, `themes.dark`, `shape` e `fontWeights`) e não se repetem aqui. O uso de cada cor está na seção 3. O destaque é o âmbar (escurecido no tema claro para manter o contraste sobre `--ac-soft`), o Mestre é violeta e o vínculo é azul.
 
 ### Alternativas ao âmbar
 
-Quatro destaques foram testados e passam em AA nos dois temas. Eles servem de sugestão inicial no seletor de cores do usuário.
+Quatro destaques foram testados e passam em 4,5:1, nos dois temas, sobre `--bg`, `--sf`, `--sf2` e `--fld` do Conceito 01. Eles servem de sugestão inicial no seletor de cores do usuário.
 
 | Destaque | Escuro | Claro | Observação |
 |---|---|---|---|
 | Bronze | `#D8B25A` | `#7A5C00` | Troca segura: fica longe do perigo e do sucesso (substitui o antigo "Cobre", que ficava perto do perigo) |
-| Jade arcano | `#3FCFA6` | `#0B7A5C` | Exige mudar a cor de sucesso |
+| Jade arcano | `#3FCFA6` | `#0A7254` | Exige mudar a cor de sucesso |
 | Carmesim | `#F27685` | `#A3243B` | Exige diferenciar a cor de perigo |
 | Ciano rúnico | `#45C8DC` | `#0A6E82` | Fica perto do azul dos vínculos |
 
@@ -241,13 +222,9 @@ Azul-noite e jade, como um painel de controle para mestres: um visual moderno e 
 | `--in` | `#A6B8D4` | `#46566F` |
 | `--inbg` | `#172338` | `#E6EBF3` |
 
-Como o destaque é jade, a cor de sucesso virou verde-limão para não se confundir com ele. Esse é o mesmo cuidado que o seletor de cores do usuário precisa ter com os papéis reservados.
+### Presença
 
-## 8. Elementos comuns aos conceitos
-
-### Cores de presença
-
-Seis cores para cursores e avatares de edição colaborativa e presença na mesa. Valem para os conceitos 01 e 02 (e para o 03, salvo ajuste).
+Hoje são os mesmos valores do Conceito 01.
 
 | Token | Escuro | Claro |
 |---|---|---|
@@ -257,6 +234,20 @@ Seis cores para cursores e avatares de edição colaborativa e presença na mesa
 | `--p4` | `#70EBE0` | `#159389` |
 | `--p5` | `#70A3EB` | `#1855AA` |
 | `--p6` | `#EB70C2` | `#AA1879` |
+| `--on-p1` | `#000000` | `#FFFFFF` |
+| `--on-p2` | `#000000` | `#000000` |
+| `--on-p3` | `#000000` | `#000000` |
+| `--on-p4` | `#000000` | `#000000` |
+| `--on-p5` | `#000000` | `#FFFFFF` |
+| `--on-p6` | `#000000` | `#FFFFFF` |
+
+Como o destaque é jade, a cor de sucesso virou verde-limão para não se confundir com ele. Esse é o mesmo cuidado que o seletor de cores do usuário precisa ter com os papéis reservados.
+
+## 8. Elementos comuns aos conceitos
+
+### Cores de presença
+
+Seis cores (`--p1` a `--p6`) para cursores e avatares de edição colaborativa e presença na mesa, cada uma com o seu texto (`--on-p1` a `--on-p6`). Os Conceitos 01 e 02 usam hoje os mesmos valores (o 03 também, salvo ajuste): os do 01 no arquivo de tokens, os do 02 na seção 7.
 
 ### Texto do mestre e visibilidade (RN-130)
 
@@ -348,7 +339,7 @@ Os conceitos usam os mesmos tokens, componentes e telas. O que muda é só a cam
 | Destaque | Âmbar | Jade | Tons de terra e mar (areia, ocre, azul-petróleo) |
 | Títulos | Fraunces (serifada) | Space Grotesk (geométrica) | Sem serifa geométrica, números destacados |
 | Interface | Inter | IBM Plex Sans + Plex Mono | A definir (fonte livre) |
-| Cantos | Arredondados (10 a 14 px) | Retos (4 a 8 px) | A definir (linhas finas) |
+| Cantos | Arredondados | Retos (4 a 8 px) | A definir (linhas finas) |
 | Rótulos de seção | Caixa alta em Inter | Caixa alta em fonte mono | A definir |
 | Navegação padrão | Barra lateral | Barra superior | A definir |
 | Abas de seção | Sublinhadas | Controle segmentado | A definir |
@@ -359,9 +350,14 @@ O **Conceito 03** entra **só como opção de teste**. Como os temas são interc
 
 ## 11. Pendências e próximos passos
 
-- [ ] Decidir o **conceito padrão de fábrica** e o **tema inicial** (claro, escuro ou do navegador), e se o Setup Wizard deixa o administrador escolher.
+- [x] **Conceito padrão** provisório: 01. **Tema inicial:** o do navegador (RN-127).
+- [ ] Desenhar o **visual definitivo** que substituirá o placeholder.
+- [ ] Definir se o Setup Wizard deixa o administrador escolher o conceito e o tema.
 - [ ] Transformar os tokens num **design system** e num preset do Tailwind, com os conceitos (ADR-011).
-- [ ] Definir a **origem de verdade dos tokens**: este documento, um arquivo de tokens versionado no código, ou o arquivo como origem e este documento gerado a partir dele (P-31).
+- [x] **Origem de verdade dos tokens:** arquivo versionado no código (ADR-011).
+- [x] Criar o arquivo de tokens com o Conceito 01 (`src/Client/ui/design-tokens.json`).
+- [ ] Decidir o formato definitivo do arquivo e como o CSS é gerado dele (ADR-011, pergunta em aberto 1).
+- [ ] Escolher a fonte mono do Conceito 01.
 - [ ] Desenhar as telas do mapa da seção 9, nas três classes (celular, tablet e computador).
 - [ ] Desenhar a **tela de preferências de aparência** e a variação de cada tela com a navegação trocada.
 - [ ] Desenhar o **Conceito 03: Atlas** para testes, com paletas claro e escuro validadas contra a seção 3.
