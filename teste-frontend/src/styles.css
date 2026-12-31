@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import '@fontsource/fraunces/500.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/josefin-sans/600.css';
+@import '@fontsource/josefin-sans/700.css';
+@import '@fontsource/public-sans/400.css';
+@import '@fontsource/public-sans/600.css';
+
+/* Tokens semânticos → classes do Tailwind (as telas nunca usam hexadecimal) */
+@theme inline {
+  --color-page: rgb(var(--bg));
+  --color-surface: rgb(var(--sf));
+  --color-surface2: rgb(var(--sf2));
+  --color-field: rgb(var(--fld));
+  --color-line: rgb(var(--bd));
+  --color-ctl: rgb(var(--bd-ctl));
+  --color-ink: rgb(var(--tx));
+  --color-mute: rgb(var(--mu));
+  --color-accent: rgb(var(--ac));
+  --color-onaccent: rgb(var(--on-ac));
+  --color-accentsoft: rgb(var(--ac-soft));
+  --color-focus: rgb(var(--focus));
+  --color-link: rgb(var(--ln));
+  --color-master: rgb(var(--gm));
+  --color-masterbg: rgb(var(--gmbg));
+  --color-ok: rgb(var(--ok));
+  --color-warn: rgb(var(--wn));
+  --color-warnbg: rgb(var(--wnbg));
+  --color-danger: rgb(var(--dg));
+  --color-info: rgb(var(--in));
+  --color-infobg: rgb(var(--inbg));
+  --color-p1: rgb(var(--p1)); --color-p2: rgb(var(--p2)); --color-p3: rgb(var(--p3));
+  --color-p4: rgb(var(--p4)); --color-p5: rgb(var(--p5)); --color-p6: rgb(var(--p6));
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
+  --font-mono: var(--font-mono);
+  --radius-card: var(--r-card);
+  --radius-ctl: var(--r-ctl);
+  --radius-chip: var(--r-chip);
+}
+
+/* Camada de tema (forma): fontes e cantos por conceito */
+:root[data-concept='01'] {
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-card: 14px; --r-ctl: 10px; --r-chip: 999px;
+  --label-font: 'Inter', system-ui, sans-serif;
+}
+:root[data-concept='02'] {
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-ui: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-card: 8px; --r-ctl: 6px; --r-chip: 4px;
+  --label-font: 'IBM Plex Mono', ui-monospace, monospace;
+}
+:root[data-concept='03'] {
+  --font-display: 'Josefin Sans', system-ui, sans-serif;
+  --font-ui: 'Public Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --r-card: 4px; --r-ctl: 3px; --r-chip: 2px;
+  --label-font: 'Josefin Sans', system-ui, sans-serif;
+}
+/* Atlas: grade cartográfica discreta no fundo, linhas finas e números em destaque */
+:root[data-concept='03'] body { background-image: linear-gradient(rgb(var(--bd) / .45) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--bd) / .45) 1px, transparent 1px); background-size: 48px 48px; background-attachment: local; }
+:root[data-concept='03'] .card { border-width: 1px; box-shadow: 3px 3px 0 0 rgb(var(--bd)); }
+:root[data-concept='03'] h1::after { content: ''; display: block; width: 56px; height: 2px; margin-top: .5rem; background: rgb(var(--ac)); }
+:root[data-concept='03'] .label-caps { letter-spacing: .14em; font-weight: 600; font-size: .78rem; }
+:root[data-concept='03'] .font-display { letter-spacing: .01em; }
+:root[data-concept='03'] .text-3xl.font-display, :root[data-concept='03'] .text-2xl.font-display { color: rgb(var(--ac)); font-variant-numeric: lining-nums tabular-nums; }
+:root[data-concept='03'] .vinculo { text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+:root[data-concept='03'] .texto-mestre { background: rgb(var(--gmbg)); border: 1px solid rgb(var(--gm)); border-left: 6px solid rgb(var(--gm)); }
+:root[data-concept='03'] .btn { text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+body { font-variant-numeric: lining-nums; }
+:root[data-reduced-motion='true'] *, :root[data-reduced-motion='true'] *::before { animation: none !important; transition: none !important; }
+
+html, body { height: 100%; }
+body { background: rgb(var(--bg)); color: rgb(var(--tx)); font-family: var(--font-ui); }
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+.label-caps { font-family: var(--label-font); text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; color: rgb(var(--mu)); }
+
+/* Foco visível: anel de 2px com afastamento de 2px (identidade visual, regra 2) */
+:focus-visible { outline: 2px solid rgb(var(--focus)); outline-offset: 2px; }
+
+/* Vínculos: conceito 01 sublinhado; conceito 02 traço inferior de 2px */
+.vinculo { color: rgb(var(--ln)); font-family: var(--font-mono); font-size: .92em; cursor: pointer; }
+:root[data-concept='01'] .vinculo { text-decoration: underline; text-underline-offset: 3px; }
+:root[data-concept='02'] .vinculo { border-bottom: 2px solid rgb(var(--ln)); text-decoration: none; }
+
+/* Texto do mestre: mesmo ícone, rótulo e posição; só o tratamento muda por conceito */
+:root[data-concept='01'] .texto-mestre { background: rgb(var(--gmbg)); border: 1px solid transparent; }
+:root[data-concept='02'] .texto-mestre { background: transparent; border: 2px dashed rgb(var(--gm)); }
+
+/* Controles: preenchimento próprio + borda de controle com 3:1 */
+.input { background: rgb(var(--fld)); border: 1px solid rgb(var(--bd-ctl)); border-radius: var(--r-ctl); color: rgb(var(--tx)); padding: .55rem .75rem; min-height: 44px; width: 100%; }
+.input::placeholder { color: rgb(var(--mu)); }
+.btn { min-height: 44px; min-width: 44px; padding: .5rem 1rem; border-radius: var(--r-ctl); font-weight: 600; border: 1px solid rgb(var(--bd-ctl)); background: rgb(var(--sf)); color: rgb(var(--tx)); cursor: pointer; display: inline-flex; align-items: center; gap: .5rem; justify-content: center; }
+.btn:hover { background: rgb(var(--sf2)); }
+.btn-primary { background: rgb(var(--ac)); color: rgb(var(--on-ac)); border-color: rgb(var(--ac)); }
+.btn-primary:hover { background: rgb(var(--ac)); filter: brightness(1.08); }
+.btn-danger { color: rgb(var(--dg)); border-color: rgb(var(--dg)); }
+.chip { border-radius: var(--r-chip); padding: .15rem .6rem; font-size: .8rem; background: rgb(var(--ac-soft)); color: rgb(var(--ac)); display: inline-flex; gap: .3rem; align-items: center; }
+.card { background: rgb(var(--sf)); border: 1px solid rgb(var(--bd)); border-radius: var(--r-card); }
+.sr-only-x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+router-outlet { display: contents; }
+page-mesa, page-ficha, page-chatpage { display: block; }
+page-mesa { height: 100%; }
+input[type='checkbox'], input[type='radio'], input[type='range'] { accent-color: rgb(var(--ac)); }

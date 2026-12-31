@@ -70,6 +70,7 @@ classDiagram
 | `estado` | Ativo, desativado, **anonimizado** (excluído). | RN-98 |
 | `trocaSenhaObrigatoria` | Verdadeiro após criação ou redefinição por terceiros. | RN-37 |
 | `criadoPor` | Quem criou a conta (Mestre ou Administrador). | RN-33 |
+| `preferenciasAparencia` | Estilo, tema, navegação e cores escolhidos (valem em qualquer dispositivo). **Pós-MVP**, opcional. | RN-126 |
 
 Dados pessoais (se houver, como e-mail e nome real) ficam **separados** do apelido e do login, para poderem ser apagados na anonimização sem afetar o histórico.
 
@@ -215,7 +216,7 @@ Dados criados pelos plugins, **marcados com o plugin de origem** e a campanha.
 Arquivo `.zip` com `manifesto` (`tipoDeObjeto`: mundo, campanha, instância; `versaoDoFormato`; `geradoEm`; `versaoDoSistema`), dados e mídia. Regras: **tipo compatível** com o alvo, **versão suportada**, **substitui apenas o objeto-alvo** e cria snapshots antes e depois (RN-38 a RN-40, RN-50, RN-51).
 
 ### 9.2 Configuracao da instância
-Parâmetros do Administrador: janela offline (5 a 10 min, padrão 10), prazo da sessão do Administrador (padrão 30 min), verificação de versões (opt-in), URL de releases, canal (estável ou pré-lançamento) (RN-60 a RN-65, RN-74, RN-81).
+Parâmetros do Administrador: janela offline (5 a 10 min, padrão 10), prazo da sessão do Administrador (padrão 30 min), verificação de versões (opt-in), URL de releases, canal (estável ou pré-lançamento) (RN-60 a RN-65, RN-74, RN-81). Inclui também o conteúdo da **landing page externa** (nome, apresentação e regras, RN-129) e o **padrão de aparência** da instância (RN-126), ambos pós-MVP.
 
 ### 9.3 Release/Atualização
 `versaoAtual`, `versaoDisponivel`, `changelog`, `assinaturaVerificada`, `estadoDaAtualizacao`. Cada atualização cria um snapshot antes e permite reverter (RN-66 a RN-68).

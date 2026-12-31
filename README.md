@@ -2,7 +2,7 @@
 
 Ecossistema **open source** (GNU GPL v3 ou posterior), **gratuito**, **self-hosted** e extensível por **plugins**, para **criar mundos de RPG, gerir campanhas e jogar online**. Agnóstico de sistema de regras.
 
-> **Estado:** fase de **Engenharia de Software e Requisitos**. A documentação está consolidada e os dez ADRs estão aceitos. **Ainda não há código.**
+> **Estado:** fase de **Engenharia de Software e Requisitos**. A documentação está consolidada e os onze ADRs estão aceitos. **Ainda não há código.**
 
 ## O que é
 

@@ -40,6 +40,16 @@
 | **Pacote (de backup)** | Arquivo `.zip` com manifesto (tipo e versão do formato), dados e mídia. |
 | **Instância** | Uma instalação do RPGFree, com seus usuários, mundos e campanhas. |
 
+## Design e interface
+
+| Termo | Definição |
+|---|---|
+| **Token de design** | Variável semântica de cor ou forma (`--ac`, `--sf`, `--gm`) lida pelas telas. Não confundir com o **token** do mapa. |
+| **Conceito visual** | Conjunto de fontes, cantos e paletas (01 Grimório moderno, 02 Mesa digital, 03 Atlas) aplicado sobre a mesma interface (RN-126). |
+| **Tema** | Variação clara ou escura de um conceito. Segue o navegador por padrão (RN-127). |
+| **Painel da campanha** | Visão do **Mestre** com o resumo da campanha e atalhos para gerir participantes, permissões e mudanças (UC-37). A visão do Jogador é a **Consulta da campanha** (UC-33). |
+| **Barra da sessão** | Barra que substitui a navegação principal durante a mesa, com o botão "Sair da mesa" (RN-128). |
+
 ## Mesa e tempo real
 
 | Termo | Definição |

@@ -19,17 +19,17 @@
 | Categoria | Regras |
 |---|---:|
 | [1. Visão, escopo e princípios](#1-visão-escopo-e-princípios) | 9 |
-| [2. Contas, papéis e acesso](#2-contas-papéis-e-acesso) | 23 |
+| [2. Contas, papéis e acesso](#2-contas-papéis-e-acesso) | 24 |
 | [3. Parte A: mundos e conteúdo](#3-parte-a-mundos-e-conteúdo) | 14 |
 | [4. Backup, importação e publicação](#4-backup-importação-e-publicação) | 10 |
-| [5. Parte B: campanhas e permissões](#5-parte-b-campanhas-e-permissões) | 14 |
+| [5. Parte B: campanhas e permissões](#5-parte-b-campanhas-e-permissões) | 15 |
 | [6. Colaboração e tempo real](#6-colaboração-e-tempo-real) | 11 |
 | [7. Parte C: mesa de jogo](#7-parte-c-mesa-de-jogo) | 10 |
 | [8. Plugins](#8-plugins) | 9 |
-| [9. Instalação, acesso e rede](#9-instalação-acesso-e-rede) | 11 |
+| [9. Instalação, acesso e rede](#9-instalação-acesso-e-rede) | 12 |
 | [10. Atualizações](#10-atualizações) | 11 |
-| [11. Qualidade, privacidade e acessibilidade](#11-qualidade-privacidade-e-acessibilidade) | 3 |
-| **Total** | **125** |
+| [11. Qualidade, privacidade e acessibilidade](#11-qualidade-privacidade-e-acessibilidade) | 5 |
+| **Total** | **130** |
 
 ## 1. Visão, escopo e princípios
 
@@ -72,6 +72,7 @@
 | **RN-99** | Um **Mestre dono de campanhas não pode excluir a conta** sem antes **transferir as campanhas a outro Mestre** ou **baixar o backup** delas. | M | MVP | Casos de uso |
 | **RN-100** | Cada usuário tem um **apelido** exibido aos demais, **alterável**, com efeito **retroativo**. O sistema orienta a não usar o nome real. | M | MVP | Casos de uso |
 | **RN-120** | No login, o usuário pode marcar **"dispositivo compartilhado"**: a sessão expira em **2 h de inatividade** ou **12 h no total** (configurável), o navegador não guarda a sessão além disso, e o **cache local** é apagado ao sair. | M | MVP | ADR-008 |
+| **RN-128** | A **navegação principal** mostra **só os itens que o papel do usuário usa**, sem revelar o que ele não pode acessar (RN-14). Durante a sessão, a **barra da sessão** traz sempre o botão **"Sair da mesa"**, que volta à navegação principal. | M | MVP | Design |
 
 ## 3. Parte A: mundos e conteúdo
 
@@ -125,6 +126,7 @@
 | **RN-102** | Um Jogador pode controlar **vários personagens**, com um **principal**. Cada personagem tem ficha e token próprios. | M | MVP | Domínio |
 | **RN-105** | O **último Mestre** de uma campanha não pode ser removido nem se remover sem antes transferir o papel. | M | MVP | Domínio |
 | **RN-111** | Esquemas de plugin podem declarar **visibilidade por campo** (`mestre` ou `todos`). O núcleo filtra no servidor, inclusive em histórico, busca e eventos. | M | MVP | ADR-004 |
+| **RN-130** | O **Texto do mestre** é sempre marcado com o ícone de **olho riscado** e o rótulo **"Texto do mestre"**, na cor própria do Mestre (diferente do conteúdo normal e do destaque), em **campo separado abaixo do Conteúdo**. A mesma marca é gerada pelo núcleo nos campos de plugin com visibilidade `mestre`. O vínculo para o que o jogador não vê aparece como **texto simples** (RN-14). | M | MVP | Design |
 
 ## 6. Colaboração e tempo real
 
@@ -186,6 +188,7 @@
 | **RN-114** | No MVP o acesso é **local (localhost e rede local)**, por **abertura de portas guiada** ou por **VPS**. Túnel de terceiros e rede em malha ficam fora do MVP. UPnP automático e relé do projeto estão rejeitados. | M | MVP | ADR-006 |
 | **RN-116** | No **modo público**, o painel do Administrador é acessível **só da rede local** por padrão, com opção de liberar conscientemente. | M | MVP | ADR-006 |
 | **RN-117** | Com o servidor **exposto à internet**, o sistema **tenta usar HTTPS** (ACME automático ou certificado informado). Sem HTTPS, o painel exibe **alerta forte e permanente**. O modo local não exige HTTPS. | M | MVP | ADR-006 |
+| **RN-129** | A instância pode ter uma **landing page externa** (página pública antes do login) com **nome, apresentação e regras** editáveis pelo Administrador. Ela **não mostra** dados de campanhas, mundos nem contas (RN-116, RN-117). | C | Pós-MVP | Design |
 
 ## 10. Atualizações
 
@@ -210,6 +213,8 @@
 | **RN-25** | A **LGPD** e a **acessibilidade** são consideradas desde o início. No MVP, o usuário exporta os próprios dados e a conta pode ser excluída com anonimização. | M | MVP | Rodada 1 |
 | **RN-46** | Meta mínima de acessibilidade: **WCAG 2.2 nível AA** em todas as telas, incluindo o mapa na medida do viável. As **10 heurísticas de Nielsen** guiam o desenho. | M | MVP | Rodadas 2 e 4 |
 | **RN-115** | Os **registros de segurança** (tentativas de login, IPs) são mantidos por **90 dias** (padrão), configuráveis, e documentados na política de privacidade da instância. | M | MVP | ADR-006 |
+| **RN-126** | O usuário poderá **personalizar a aparência** na conta: **estilo** (conceito visual), **tema**, **navegação** (lateral ou superior) e **cores**. O sistema impede cores ilegíveis (texto com no mínimo 4,5:1) e mantém distintos os papéis reservados (Mestre, atenção, perigo e sucesso). Antes do login valem o padrão da instância e o tema do navegador. **Não entra no MVP** (fim do roadmap). | C | Pós-MVP | Design |
+| **RN-127** | A interface oferece **tema claro e escuro** e, por padrão, **segue o navegador**. Respeita as preferências de **movimento reduzido**, **contraste** e **alto contraste** do navegador e do sistema. A integração com a configuração de outros sistemas e gerenciadores de janela (Linux) é **futura**. | M | MVP | Design |
 
 ## Índice numérico
 
@@ -223,6 +228,7 @@
 | RN-98 a RN-107 | Conta, apelido, vários Mestres e armazenamento (Casos de uso e Domínio) |
 | RN-108 a RN-123 | Retenção, instalação, rede, licenças, mapa e imagens (ADRs) |
 | RN-124 e RN-125 | Idiomas e licença do projeto (decisões da Rodada 1 que ainda não tinham número) |
+| RN-126 a RN-130 | Identidade visual, aparência, navegação e landing page (Design) |
 
 ## Regras revisadas ao longo do projeto
 
@@ -262,3 +268,6 @@ Decisões posteriores **substituíram** o texto original de algumas regras. O ca
 | Túnel de terceiros e rede em malha (RN-114) | Fora do MVP, a reavaliar |
 | Grade hexagonal, mosaicos de imagem, régua (ADR-010) | Depois do MVP |
 | Linux ARM64 e macOS (ADR-008) | Depois do MVP |
+| Aparência personalizável pelo usuário: estilo, navegação e cores (RN-126) | Pós-MVP, fim do roadmap |
+| Landing page externa da instância (RN-129) | Pós-MVP |
+| Tema acompanhando a configuração de outros sistemas e gerenciadores de janela (RN-127) | Futuro |

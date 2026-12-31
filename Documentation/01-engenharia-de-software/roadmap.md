@@ -71,10 +71,11 @@ Cada marco termina com a **revisão** da seção 8. Esforço relativo na tabela 
 **Objetivo:** o terreno pronto para construir com qualidade desde a primeira linha.
 - **Repositórios e estrutura** ([Organização dos repositórios](repositorios.md), P-02), a partir dos [rascunhos em modelos/](../modelos/README.md): ramificação `main` protegida, **CI** (build, testes, análise estática, vulnerabilidades, **licenças**, DCO), `CONTRIBUTING`, `SECURITY` (rascunho), modelos de issue e PR, cabeçalhos SPDX.
 - **Esqueleto** da solução .NET e do workspace Angular (i18n PT-BR e EN, verificação de acessibilidade), com testes unitários, de integração e de ponta a ponta no CI.
+- **Design system inicial** ([ADR-011](../adr/ADR-011-estilizacao-do-cliente-web.md), [identidade visual](../04-design/identidade-visual-modular.md)): tokens, tema claro e escuro, regra de lint contra cor e texto fixos, fontes livres hospedadas e teste de contraste no CI (RNF-32, RNF-33, RNF-35).
 - **Executável único** "olá mundo" para Windows x64 e Linux x64, gerado pelo CI.
 - **Consulta jurídica (P-13) iniciada** em paralelo, e concluída antes do Beta.
 
-**Saída:** CI verde bloqueando merge; artefato rodando em máquinas limpas; análise de licenças sem dependência incompatível; fluxo de PR documentado. **Pendências:** P-02, parte de P-04.
+**Saída:** CI verde bloqueando merge; artefato rodando em máquinas limpas; análise de licenças sem dependência incompatível; fluxo de PR documentado. **Pendências:** P-02, P-31, parte de P-04.
 
 ### M1 — PoC de CRDT e editor colaborativo
 **Objetivo:** validar a decisão mais arriscada ([ADR-001](../adr/ADR-001-stack-e-empacotamento.md), [ADR-003](../adr/ADR-003-tempo-real-e-colaboracao.md), [ADR-009](../adr/ADR-009-framework-do-cliente-web.md)).
@@ -91,7 +92,7 @@ Cada marco termina com a **revisão** da seção 8. Esforço relativo na tabela 
 - **Recuperação** por código, redefinição pelo Administrador e **comando local** de resgate.
 - **Administração:** criar contas, parâmetros do sistema, **registros de segurança** com retenção.
 - **Dados:** SQLite com **migrações versionadas**, **backup antes de migrar**, recusa de iniciar com esquema mais novo.
-- **Modos de escuta** e **linha de base de segurança**; infraestrutura de **i18n**; componentes acessíveis.
+- **Modos de escuta** e **linha de base de segurança**; infraestrutura de **i18n**; componentes acessíveis; **tema claro e escuro** e **navegação por papel** (RF-115, RF-116).
 
 **Saída:** fluxos de ponta a ponta 1 e 2 verdes; testes de segurança de autenticação, limites e cabeçalhos; **Joãozinho conclui o Wizard sem ajuda**; acessibilidade sem violações graves; teste de **migração** com restauração. **Versão 0.1 (interna).**
 
@@ -106,6 +107,7 @@ Cada marco termina com a **revisão** da seção 8. Esforço relativo na tabela 
 **Objetivo:** publicar e entregar aos jogadores **só o que o Mestre liberou**.
 - **Publicar** como snapshot independente (copy-on-write), várias campanhas por mundo; **participantes, vários Mestres**, último Mestre protegido; o **Mestre cria contas** de jogadores.
 - **Permissões** por entidade, **"ver como jogador"**, **visão parcial** em API, busca, vínculos, histórico e eventos.
+- **Painel da campanha do Mestre** (UC-37, RF-119).
 - **Sincronização mundo → campanha por entidade** (Should), **reconexão** com revalidação, **vários personagens por jogador**, **exclusão de conta** com anonimização e transferência de campanhas.
 
 **Saída:** fluxo 4 verde; **suíte de autorização completa** (papéis × canais × dados), incluindo **revogação em tempo real**; testes com 3 jogadores e 1 espectador simulados; importação de **campanha**; revisão de metas do "fim da Parte B". **Versão 0.3 (interna).**
@@ -122,7 +124,7 @@ Cada marco termina com a **revisão** da seção 8. Esforço relativo na tabela 
 ### M6 — Parte C: Mesa de jogo (MVP parcial)
 **Objetivo:** jogar, com **desempenho** como critério.
 - **6a (sessão e comunicação):** **sessão agendada**, **salas**, **chat com dois canais**, moderação dos espectadores, **presença** (inclusive ocultar espectadores), **rolagens** públicas e **secretas**, **armazenamento frio** do histórico.
-- **6b (mapa e fichas):** **PoC do PixiJS** no início ([ADR-010](../adr/ADR-010-biblioteca-do-mapa.md)), **mapas** e **estados de tokens**, **tokens** (mover, ocultar, controlar), **previsão otimista**, **camada acessível**, **imagens reduzidas** e **pré-carga**, **handouts**, **fichas** na mesa.
+- **6b (mapa e fichas):** **PoC do PixiJS** no início ([ADR-010](../adr/ADR-010-biblioteca-do-mapa.md)), **mapas** e **estados de tokens**, **tokens** (mover, ocultar, controlar), **previsão otimista**, **camada acessível**, **imagens reduzidas** e **pré-carga**, **handouts**, **fichas** na mesa, **barra da sessão** com "Sair da mesa" (RF-117) e telas de **ficha e chat para celular** (RNF-34).
 
 **Saída:** fluxo 7 verde; **cargas C1 a C4** no mínimo ou melhor em máquina de referência fixa; **orçamento de rede** respeitado; mapa a **60 quadros/s com 100 tokens** (mínimo 30); camada acessível validada com **Helena**; **nenhum vazamento** por eventos (tokens ocultos, rolagens secretas, canais); adendo ao ADR-010. **Portão (início da 6b):** *PixiJS ou Konva?* **Versão 0.8 (beta, com o M7).**
 
@@ -173,6 +175,7 @@ Sem datas. Ordem **sugerida**, a rever com o feedback:
 | **Comunidade** | Convites, conta de convidado, catálogo de plugins, importação de outras ferramentas, idiomas adicionais |
 | **Plataformas e escala** | Linux ARM64, macOS, serviço do sistema, PostgreSQL, criptografia em repouso |
 | **Imagens** | Compressão no cliente (RF-102) |
+| **Aparência** (fim do roadmap) | Estilo, navegação e cores escolhidos pelo usuário (RF-120), landing page externa (RF-121), fonte para dislexia (P-29), tema acompanhando outros sistemas (RN-127) |
 
 ## 6. Mapa de requisitos por marco
 
@@ -180,13 +183,13 @@ Todo requisito funcional tem um marco. Os **complementos** de um requisito em ou
 
 | Marco | Requisitos funcionais | Qtd. |
 |---|---|:-:|
-| **M2** | RF-01 a RF-05, RF-10, RF-11, RF-13 a RF-21, RF-25, RF-26, RF-85, RF-113 | 20 |
-| **M3** | RF-30 a RF-42, RF-50 a RF-54, RF-57, RF-106 a RF-109 | 23 |
-| **M4** | RF-12, RF-24, RF-55, RF-56, RF-60 a RF-64, RF-66 a RF-69, RF-103, RF-104 | 15 |
+| **M2** | RF-01 a RF-05, RF-10, RF-11, RF-13 a RF-21, RF-25, RF-26, RF-85, RF-113, RF-115, RF-116 | 22 |
+| **M3** | RF-30 a RF-42, RF-50 a RF-54, RF-57, RF-106 a RF-109, RF-118 | 24 |
+| **M4** | RF-12, RF-24, RF-55, RF-56, RF-60 a RF-64, RF-66 a RF-69, RF-103, RF-104, RF-119 | 16 |
 | **M5** | RF-43, RF-70 a RF-74, RF-100, RF-101, RF-114 | 9 |
-| **M6** | RF-65, RF-90 a RF-98, RF-105, RF-110 | 12 |
+| **M6** | RF-65, RF-90 a RF-98, RF-105, RF-110, RF-117 | 13 |
 | **M8** | RF-06, RF-08, RF-80, RF-111, RF-112 | 5 |
-| **Pós** | RF-07, RF-22, RF-23, RF-75, RF-81 a RF-84, RF-99, RF-102 | 10 |
+| **Pós** | RF-07, RF-22, RF-23, RF-75, RF-81 a RF-84, RF-99, RF-102, RF-120, RF-121 | 12 |
 
 *(M0, M1 e M7 não entregam requisitos novos: preparam a base, validam a arquitetura e dão conteúdo ao plugin de referência.)* Os requisitos não funcionais **atravessam todos os marcos** e são verificados na **Definição de Pronto**.
 
@@ -228,14 +231,14 @@ Ao final de cada marco: checar os **critérios de saída** e a **Definição de 
 
 | Marco | Pendências resolvidas |
 |---|---|
-| M0 | P-02 (resolvida), P-13 (iniciada) |
+| M0 | P-02 (resolvida), P-13 (iniciada), P-31 |
 | M1 | P-03, P-04, P-12 |
 | M5 | P-05 |
 | M6 | P-07, P-08, P-11 |
 | M7 | P-06 |
 | M8 | P-09, P-10, P-13 (concluída antes do Beta), P-14, P-15, P-16, P-17, P-28 (assinatura, retomar antes do Beta) |
 | M9 | P-20 |
-| Pós-MVP | P-18, P-19, P-21 a P-27 |
+| Pós-MVP | P-18, P-19, P-21 a P-27, P-29, P-30 |
 
 ## 10. Riscos do plano
 

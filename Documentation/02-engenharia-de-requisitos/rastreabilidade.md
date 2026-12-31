@@ -133,6 +133,11 @@ Regras sem requisito próprio ficam marcadas, para que **nada seja esquecido** n
 | RN-123 | Parte C: mesa de jogo | RNF-30 |
 | RN-124 | Visão, escopo e princípios | RNF-15 |
 | RN-125 | Visão, escopo e princípios | RNF-16 |
+| RN-126 | Qualidade, privacidade e acessibilidade | RF-120, RNF-32, RNF-33 |
+| RN-127 | Qualidade, privacidade e acessibilidade | RF-115 |
+| RN-128 | Contas, papéis e acesso | RF-116, RF-117 |
+| RN-129 | Instalação, acesso e rede | RF-121 |
+| RN-130 | Parte B: campanhas e permissões | RF-118 |
 
 ## 2. Casos de uso → requisitos funcionais
 
@@ -149,6 +154,7 @@ Regras sem requisito próprio ficam marcadas, para que **nada seja esquecido** n
 | UC-30 a UC-32 | RF-55, RF-56, RF-60, RF-62, RF-69 |
 | UC-33, UC-34 | RF-61, RF-63 a RF-65 |
 | UC-35, UC-36 | RF-66 a RF-68 |
+| UC-37 | RF-119 |
 | UC-40 a UC-42 | RF-70 a RF-74 |
 | UC-50, UC-51 | RF-80 a RF-83 |
 | UC-60 a UC-66 | RF-90 a RF-99 |
@@ -167,3 +173,4 @@ Regras sem requisito próprio ficam marcadas, para que **nada seja esquecido** n
 | [ADR-008](../adr/ADR-008-metas-numericas.md) | Metas numéricas e retenção | RNF-09, RNF-10, RNF-19, RNF-26, RNF-27, RNF-30, RNF-31, RN-82, RN-84, RN-120 |
 | [ADR-009](../adr/ADR-009-framework-do-cliente-web.md) | Angular + TypeScript | RNF-01, RNF-15, RNF-24 |
 | [ADR-010](../adr/ADR-010-biblioteca-do-mapa.md) | PixiJS com spike, núcleo em TypeScript | RN-122, RN-123, RF-95, RF-97, RF-99 |
+| [ADR-011](../adr/ADR-011-estilizacao-do-cliente-web.md) | Tailwind, tokens de design e Angular CDK | RN-46, RN-124, RN-126 a RN-130, RF-115 a RF-121, RNF-01, RNF-24, RNF-32 a RNF-35 |

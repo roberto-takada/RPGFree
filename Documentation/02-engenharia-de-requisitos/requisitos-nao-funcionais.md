@@ -29,6 +29,10 @@
 | RNF-20 | **Disponibilidade offline** | Funciona sem internet, em rede local ou no próprio computador. | M | RN-23, RN-69 | Teste sem rede externa |
 | RNF-30 | **Desempenho de rede** | Imagens servidas por **HTTP com cache**, nunca pelo canal de tempo real, otimizadas no servidor (WebP) e **pré-carregadas** ao puxar o conteúdo da sessão. Tráfego médio por cliente de até **50 kbit/s** sem imagens. | M | RN-121, RN-123 | Teste de carga com orçamento de rede (ADR-008, seção 4.4) |
 | RNF-31 | **Compatibilidade** | Duas últimas versões principais de Chrome, Edge, Firefox e Safari, e de Safari (iOS) e Chrome (Android). Telas a partir de 320 px. Mapa de combate com foco em tablet e computador. | M | RN-24 | Testes em navegadores e dispositivos de referência |
+| RNF-32 | **Interface por tokens e localização** | Estilo, cores e navegação definidos por **tokens semânticos**. As telas não têm cor, fonte nem texto fixos, e todo texto vem da localização PT-BR e EN. | M | RN-124, RN-126 | Regra de lint e testes no CI (ADR-011) |
+| RNF-33 | **Contraste dos temas** | Texto com **4,5:1** e componentes, foco e bordas de controle com **3:1**, nos temas dos conceitos e nas cores do usuário. | M | RN-46, RN-126 | Teste automatizado dos pares de tokens no CI |
+| RNF-34 | **Classes de tela** | Celular (320 a 767 px): consulta, ficha e chat. Tablet (768 a 1199 px). Computador (1200 px ou mais, referência 1920 x 1080), sem esticar o texto de leitura. | M | RN-24, RN-46 | Testes de reflow e visuais nas três classes (ADR-008) |
+| RNF-35 | **Fontes e ícones livres** | Licença livre, **hospedados no aplicativo** (sem CDN), reduzidos aos caracteres usados e listados em "Licenças e atribuições". | M | RN-26, RN-69, RN-119 | Análise de licenças no CI |
 
 ## 2. Qualidade de engenharia: testes automatizados e CI
 

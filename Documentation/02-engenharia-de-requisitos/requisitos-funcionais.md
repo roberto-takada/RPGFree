@@ -129,3 +129,14 @@
 | RF-102 | **Compressão e conversão de imagens no cliente** antes do envio (por exemplo, PNG para WebP), com revalidação e reotimização no servidor. **A avaliar.** | C | RN-121 | MA |
 | RF-105 | **Armazenamento do chat e das rolagens**: sessão mais recente em cache e anteriores em **armazenamento frio comprimido**, com prazo definido pelo Mestre (padrão 90 dias), aviso e opção de baixar antes de apagar. | M | RN-103, RN-106 | MA |
 | RF-110 | O Mestre pode **ocultar a presença dos espectadores** para os jogadores. | M | RN-110 | MA |
+
+## 9. Interface, aparência e navegação
+| ID | Requisito | Pri. | RN | Personas |
+|---|---|---|---|---|
+| RF-115 | **Tema claro e escuro** que segue o navegador por padrão, com escolha manual. Respeita movimento reduzido, contraste e alto contraste do Windows. | M | RN-127, RN-46 | HE, todas |
+| RF-116 | **Navegação principal por papel**: cada pessoa vê só os itens que usa, na mesma ordem. Abaixo de 768 px vira menu recolhível. | M | RN-128, RN-14 | todas |
+| RF-117 | **Barra da sessão** da mesa com o botão **"Sair da mesa"**, que volta à navegação principal. | M | RN-128 | MA, CA |
+| RF-118 | **Marca do Texto do mestre** (olho riscado e rótulo "Texto do mestre") em campo separado abaixo do Conteúdo, também para campos de plugin com visibilidade `mestre`. Vínculo para o que o jogador não vê aparece como texto simples. | M | RN-130, RN-111, RN-14 | MA, CA |
+| RF-119 | **Painel da campanha do Mestre** (UC-37): resumo de participantes, permissões, mudanças do mundo ainda não trazidas, conteúdo alterado por jogadores, plugins e próxima sessão, com atalhos e atualização em tempo real. | M | RN-13, RN-14, RN-55 | MA |
+| RF-120 | **Preferências de aparência** na conta: estilo, tema, navegação e cores, com verificação de contraste, prévia e volta ao padrão. **Pós-MVP.** | C | RN-126 | MA, CA, HE |
+| RF-121 | **Landing page externa** da instância (nome, apresentação e regras editáveis pelo Administrador), sem dados de campanhas, mundos ou contas. **Pós-MVP.** | C | RN-129 | RA |

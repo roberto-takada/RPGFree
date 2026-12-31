@@ -79,6 +79,7 @@
 | P-10 | **Documentação da atualização manual** e da verificação de checksum e assinatura. | Doc | ADR-005 |
 | P-11 | **Máquina de referência fixa** para os testes de carga. | Dec | ADR-008 |
 | P-12 | **Medições iniciais** das metas na PoC e revisão nos marcos do ADR-008. | PoC | ADR-008 |
+| P-31 | **Origem de verdade dos tokens de design**: este documento, um arquivo versionado no código, ou o arquivo como origem e o documento gerado dele. Decidir no M0. | Dec | ADR-011, identidade visual |
 
 ### 2.3 Antes do primeiro lançamento público
 
@@ -105,3 +106,5 @@
 | P-25 | **PostgreSQL** como evolução para nuvem em escala e **criptografia em repouso**. | ADR | ADR-002 |
 | P-26 | **AOT** do .NET (arranque rápido, restrições de bibliotecas). | ADR | ADR-001 |
 | P-27 | **Convites e conta de convidado**, **importação de outras ferramentas** e **IA**. | Dec | RN-33, RN-92, RN-91, RN-28 |
+| P-29 | **Fonte para leitura acessível (dislexia)**, entre as livres sugeridas na identidade visual (Atkinson Hyperlegible, Lexend, OpenDyslexic). Could. | Dec | Identidade visual |
+| P-30 | **Tokens de design em plugins de interface própria** (camada 3, em iframe): como repassar as variáveis e manter as cores do Mestre fora do alcance do plugin. | ADR | ADR-004, ADR-011 |

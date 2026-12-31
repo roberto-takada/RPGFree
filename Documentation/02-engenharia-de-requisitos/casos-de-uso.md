@@ -23,7 +23,7 @@ Os papéis Mestre, Jogador e Espectador são **por campanha**. O Administrador �
 | **Instalação e conta** | UC-01 Executar Setup Wizard · UC-02 Autenticar-se · UC-03 Recuperar acesso com código · UC-04 Gerir contas · UC-05 Gerir sessões · UC-06 Gerar novo código de recuperação |
 | **Parte A: Mundos** | UC-10 Gerir mundos · UC-11 Gerir entidades · UC-12 Editar texto (rich text) · UC-13 Vincular entidades por digitação · UC-14 Gerir árvore genealógica · UC-15 Gerir linha do tempo · UC-16 Gerir calendário customizado · UC-17 Consultar histórico e restaurar versão · UC-18 Gerir snapshots do mundo · UC-19 Editar em colaboração |
 | **Backup** | UC-20 Baixar backup (.zip) · UC-21 Importar backup · UC-22 Backup e importação da instância |
-| **Parte B: Campanhas** | UC-30 Publicar mundo como campanha · UC-31 Gerir participantes · UC-32 Conceder permissões · UC-33 Consultar campanha (visão parcial) · UC-34 Editar conteúdo permitido · UC-35 Trazer mudança do mundo para a campanha · UC-36 Reconectar após queda |
+| **Parte B: Campanhas** | UC-30 Publicar mundo como campanha · UC-31 Gerir participantes · UC-32 Conceder permissões · UC-33 Consultar campanha (visão parcial) · UC-34 Editar conteúdo permitido · UC-35 Trazer mudança do mundo para a campanha · UC-36 Reconectar após queda · UC-37 Acompanhar e gerir a campanha (painel do Mestre) |
 | **Plugins** | UC-40 Instalar plugin · UC-41 Ativar/desativar plugin na campanha · UC-42 Bloquear plugin (Administrador) |
 | **Atualização** | UC-52 Atualizar manualmente (MVP) · UC-50 Verificar versão (pós-MVP) · UC-51 Atualizar no aplicativo (pós-MVP) |
 | **Parte C: Mesa** | UC-60 Agendar e iniciar sessão · UC-61 Usar chat · UC-62 Moderar chat dos espectadores · UC-63 Rolar dados · UC-64 Gerir mapa de combate e tokens · UC-65 Usar fichas de personagens e NPCs · UC-66 Compartilhar handouts |
@@ -266,6 +266,18 @@ flowchart LR
 - **FA1 (acima de 10 minutos):** o sistema **não mescla**; exibe as alterações locais para **revisão** (manter, descartar, copiar) (RN-75).
 - **FE1:** Permissão retirada durante a queda: as edições são **rejeitadas** e o usuário é informado (RN-76).
 
+#### UC-37 Acompanhar e gerir a campanha (painel do Mestre)
+- **Ator:** Mestre. **RF:** RF-119, RF-60, RF-62, RF-64, RF-66. **RN:** RN-13, RN-14, RN-55, RN-128.
+- **Relacionado a:** UC-30, UC-31, UC-32, UC-34 e UC-35.
+- **Fluxo principal:**
+  1. O Mestre abre a campanha na navegação principal.
+  2. O sistema mostra o **painel da campanha**: participantes e papéis, permissões concedidas, **mudanças do mundo ainda não trazidas**, **conteúdo alterado por jogadores**, plugins ativos e próxima sessão.
+  3. O Mestre escolhe um bloco e vai direto à tarefa: gerir participantes (UC-31), conceder permissões (UC-32), trazer uma mudança do mundo (UC-35) ou ver o que os jogadores alteraram (UC-34).
+  4. O painel se atualiza em tempo real quando outro Mestre ou um jogador altera algo.
+- **FA1:** Campanha com vários Mestres: todos veem o mesmo painel (RN-101).
+- **FE1:** Sem mudanças nem edições pendentes: o bloco mostra um estado vazio com explicação.
+- **Regra:** o painel é só do Mestre. A visão do Jogador é o UC-33.
+
 ### 5.5 Plugins
 
 #### UC-40 Instalar plugin
@@ -388,6 +400,7 @@ flowchart LR
 | UC-30 a UC-32 | RF-55, RF-56, RF-60, RF-62, RF-69 |
 | UC-33, UC-34 | RF-61, RF-63 a RF-65 |
 | UC-35, UC-36 | RF-66 a RF-68 |
+| UC-37 | RF-119 (e os RF dos UC-30 a UC-35) |
 | UC-40 a UC-42 | RF-70 a RF-74 |
 | UC-52 | RF-80 |
 | UC-50, UC-51 (pós-MVP) | RF-81 a RF-83 |

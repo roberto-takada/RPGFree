@@ -17,6 +17,7 @@
 | [ADR-008](ADR-008-metas-numericas.md) | Metas numéricas (desempenho, escala, retenção, cobertura de testes) | **Aceito** (valores iniciais, revisão por marcos) |
 | [ADR-009](ADR-009-framework-do-cliente-web.md) | Framework do cliente web | **Aceito** (Angular + TypeScript) |
 | [ADR-010](ADR-010-biblioteca-do-mapa.md) | Biblioteca do mapa de combate (canvas) | **Aceito** (PixiJS com spike; plano B Konva) |
+| [ADR-011](ADR-011-estilizacao-do-cliente-web.md) | Estilização do cliente web (tokens de design) | **Aceito** (Tailwind com variáveis CSS; detalhes no M0) |
 
 ## Modelo de cada ADR
 
@@ -33,5 +34,6 @@
 
 Entradas mais recentes no topo. Formato: `descrição, DD/MM/AAAA, HH:MM, dev`. Regras em [CLAUDE.md](../../CLAUDE.md).
 
+- Adicionado o ADR-011 (estilização do cliente web com Tailwind e tokens de design), 27/12/2026, 22:51, roberto-takada
 - Condensados os ADR-001 a ADR-010 (decisão, alternativas, riscos e pendências), removidas as perguntas arquivadas e o anexo jurídico do ADR-007, 29/11/2026, 19:27, roberto-takada
 - Criado o registro de alterações dos ADRs. Regras de atualização definidas no CLAUDE.md, 29/11/2026, 11:02, roberto-takada
