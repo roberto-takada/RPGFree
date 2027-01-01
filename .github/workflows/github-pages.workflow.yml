@@ -1,7 +1,4 @@
 # Publica o protótipo (teste-frontend) no GitHub Pages.
-# ATENÇÃO: este arquivo está aqui só como modelo. Para funcionar, mova-o para
-#   .github/workflows/pages-teste-frontend.yml
-# na raiz do repositório (o Claude não altera essa pasta).
 name: Publicar protótipo no GitHub Pages
 
 on:

@@ -11,5 +11,13 @@ export default {
     include: ['**/*.spec.ts'],
     environment: 'node',
     globals: true,
+    // Lines of the framework-free code and scripts; app/ is measured by `ng test` (angular.json).
+    coverage: {
+      provider: 'v8',
+      include: ['core/**/*.ts', 'scripts/**/*.mjs'],
+      reporter: ['text', 'text-summary'],
+      reportsDirectory: 'coverage/unit',
+      thresholds: { lines: 70 },
+    },
   },
 };

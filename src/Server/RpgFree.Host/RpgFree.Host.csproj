@@ -6,7 +6,7 @@
 
   <PropertyGroup>
     <AssemblyName>rpgfree</AssemblyName>
-    <!-- No IIS hosting and no static files yet; revisit when the web client gets embedded. -->
+    <!-- No IIS hosting, and the web client is embedded below instead of using static web assets. -->
     <IsTransformWebConfigDisabled>true</IsTransformWebConfigDisabled>
     <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
     <!-- Unconditional so that build, publish and the lock file agree on the ILLink package. -->
@@ -19,6 +19,26 @@
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   </PropertyGroup>
+
+  <!-- The Angular output, when already built, goes inside the executable (ADR-001). -->
+  <PropertyGroup>
+    <ClientDistDir>$(MSBuildThisFileDirectory)../../Client/dist/rpgfree-client/browser/</ClientDistDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WithCulture=false: names such as "messages.pt-BR.json" must not become satellite assemblies. -->
+    <EmbeddedResource Include="$(ClientDistDir)**/*"
+                      LogicalName="client/%(RecursiveDir)%(Filename)%(Extension)"
+                      WithCulture="false" />
+  </ItemGroup>
+
+  <!-- A release without the web client would be an empty product; AllowMissingClient=true opts out. -->
+  <Target Name="RequireWebClientOnReleasePublish"
+          BeforeTargets="PrepareForPublish"
+          Condition="'$(Configuration)' == 'Release' and '$(AllowMissingClient)' != 'true'">
+    <Error Condition="!Exists('$(ClientDistDir)index.html')"
+           Text="Web client not built: '$(ClientDistDir)index.html' is missing. Run 'npm ci' and 'npm run build' in src/Client first, or pass -p:AllowMissingClient=true to publish the server alone." />
+  </Target>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />

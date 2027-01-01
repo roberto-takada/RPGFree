@@ -2,6 +2,7 @@ name: ci
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
   push:
     branches: [main]
 
@@ -37,6 +38,13 @@ jobs:
         run: dotnet format RpgFree.slnx --verify-no-changes --no-restore
       - run: dotnet test --solution RpgFree.slnx -c Release --no-build
       - if: matrix.os == 'ubuntu-latest'
+        name: Coverage (minimum 70% of lines)
+        run: >
+          dotnet test --project tests/Server/RpgFree.IntegrationTests/RpgFree.IntegrationTests.csproj -c Release --no-build
+          --results-directory coverage --coverlet --coverlet-output-format cobertura
+          --coverlet-include '[rpgfree]*' --coverlet-include '[RpgFree.*]*' --coverlet-exclude '[RpgFree.*Tests]*'
+          --coverlet-threshold 70 --coverlet-threshold-type line --coverlet-threshold-stat Total
+      - if: matrix.os == 'ubuntu-latest'
         name: Vulnerable packages
         shell: bash
         run: |
@@ -58,8 +66,93 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - run: npm run coverage
       - run: npm run build
       - run: npm audit --audit-level=high
+
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            rid: linux-x64
+          - os: windows-latest
+            rid: win-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: src/Client/package-lock.json
+      - name: Build the web client
+        shell: bash
+        run: cd src/Client && npm ci && npm run build
+      - name: Publish the single executable
+        shell: bash
+        run: bash build/publish.sh ${{ matrix.rid }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rpgfree-${{ matrix.rid }}
+          path: dist/rpgfree-*
+          if-no-files-found: error
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            src/Client/package-lock.json
+            tests/E2E/package-lock.json
+      - run: cd src/Client && npm ci && npm run build
+      - run: bash build/publish.sh linux-x64
+      - run: cd tests/E2E && npm ci
+      - run: cd tests/E2E && npm run typecheck
+      - run: cd tests/E2E && npx --no-install playwright install --with-deps chromium firefox
+      - run: cd tests/E2E && npx --no-install playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            tests/E2E/playwright-report
+            tests/E2E/test-results
+
+  dependency-licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet restore RpgFree.slnx --locked-mode
+      - run: python3 -I .github/scripts/check_licenses.py
+
+  pull-request:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Title and DCO sign-off
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: bash .github/scripts/check_pull_request.sh
 
   docs-links:
     runs-on: ubuntu-latest
@@ -70,7 +163,6 @@ jobs:
           args: --no-progress --offline --exclude-path Documentation/modelos "Documentation/**/*.md" "*.md"
           fail: true
 
-  # Informative until the REUSE annotations are confirmed; not part of the required "ci" check.
   licenses:
     runs-on: ubuntu-latest
     steps:
@@ -80,7 +172,7 @@ jobs:
   # Single required status check for branch protection.
   ci:
     if: always()
-    needs: [server, client, docs-links]
+    needs: [server, client, docs-links, licenses, package, e2e, dependency-licenses, pull-request]
     runs-on: ubuntu-latest
     steps:
       - name: Check results

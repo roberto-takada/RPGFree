@@ -13,8 +13,16 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="coverlet.MTP" />
     <PackageReference Include="xunit.v3" />
     <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- A stand-in web client, so the tests do not depend on the Angular build. -->
+  <ItemGroup>
+    <EmbeddedResource Include="../../Fixtures/client/**/*"
+                      LogicalName="client/%(RecursiveDir)%(Filename)%(Extension)"
+                      WithCulture="false" />
   </ItemGroup>
 
   <ItemGroup>

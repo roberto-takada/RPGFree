@@ -1,0 +1,21 @@
+{
+  "name": "rpgfree-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "npm@12.2.3",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "build:product": "cd ../../src/Client && npm run build && cd ../.. && bash build/publish.sh linux-x64",
+    "test": "playwright test",
+    "e2e": "npm run build:product && playwright test",
+    "typecheck": "node ../../src/Client/node_modules/typescript/bin/tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}

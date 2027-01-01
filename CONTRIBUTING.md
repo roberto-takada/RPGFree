@@ -31,7 +31,14 @@ npm ci
 npm ci --prefix tools/openapi   # gerador de tipos da API
 npm run lint
 npm test
+npm run coverage   # cobertura (mínimo de 70% das linhas)
 npm run build
+
+# ponta a ponta e acessibilidade
+cd ../../tests/E2E
+npm ci
+npx --no-install playwright install chromium firefox
+npm run e2e
 ```
 
 No Linux, o executável do servidor precisa da biblioteca **ICU** do sistema (`libicu`).

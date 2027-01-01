@@ -31,7 +31,14 @@ npm ci
 npm ci --prefix tools/openapi   # API type generator
 npm run lint
 npm test
+npm run coverage   # coverage (at least 70% of lines)
 npm run build
+
+# end to end and accessibility
+cd ../../tests/E2E
+npm ci
+npx --no-install playwright install chromium firefox
+npm run e2e
 ```
 
 On Linux, the server executable needs the system **ICU** library (`libicu`).

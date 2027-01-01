@@ -23,6 +23,16 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource/inter",
+                "output": "licenses/fonts/inter"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource/fraunces",
+                "output": "licenses/fonts/fraunces"
               }
             ],
             "styles": ["app/styles.css"],
@@ -70,7 +80,10 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "include": ["../../../tests/Client/components/**/*.spec.ts"],
-            "runnerConfig": "vitest.components.config.mjs"
+            "runnerConfig": "vitest.components.config.mjs",
+            "coverageInclude": ["app/**/*.ts"],
+            "coverageReporters": ["text", "text-summary"],
+            "coverageThresholds": { "lines": 70 }
           }
         },
         "extract-i18n": {

@@ -17,6 +17,7 @@ npm ci
 npm ci --prefix tools/openapi   # only to generate API types
 npm start
 npm run lint && npm test && npm run build
+npm run coverage                 # at least 70% of lines in each suite
 npm run generate:api -- <openapi file or URL>
 ```
 

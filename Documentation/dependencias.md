@@ -10,6 +10,7 @@
 | Microsoft.AspNetCore.Mvc.Testing | 10.0.16 | testes de integração | MIT | [doc](https://learn.microsoft.com/aspnet/core/test/integration-tests) |
 | xunit.v3 | 4.0.4 | testes | Apache-2.0 | [doc](https://xunit.net/docs/getting-started/v3/getting-started) |
 | Microsoft.NET.ILLink.Tasks | 10.0.16 | análise de arquivo único (SDK) | MIT | [doc](https://learn.microsoft.com/dotnet/core/deploying/single-file/overview) |
+| coverlet.MTP | 10.1.1 | cobertura de testes | MIT | [doc](https://github.com/coverlet-coverage/coverlet/blob/master/Documentation/Coverlet.MTP.Integration.md) |
 
 ## Cliente (npm)
 
@@ -44,9 +45,12 @@
 | jsdom | 31.3.0 | desenvolvimento | MIT | [doc](https://github.com/jsdom/jsdom) |
 | openapi-typescript (tools/openapi) | 7.13.0 | desenvolvimento | MIT | [doc](https://openapi-ts.dev) |
 | typescript (tools/openapi) | 5.9.3 | desenvolvimento | Apache-2.0 | [doc](https://www.typescriptlang.org/docs/) |
+| @vitest/coverage-v8 | 5.1.2 | desenvolvimento | MIT | [doc](https://vitest.dev/guide/coverage) |
+| @playwright/test (tests/E2E) | 1.66.1 | desenvolvimento | Apache-2.0 | [doc](https://playwright.dev) |
+| @axe-core/playwright (tests/E2E) | 4.14.1 | desenvolvimento | MPL-2.0 | [doc](https://github.com/dequelabs/axe-core-npm) |
 
 ## Transitivas e observações
 
 - **Servidor:** MIT ou Apache-2.0. Os pacotes de teste trazem telemetria da Microsoft, desligada por `TESTINGPLATFORM_TELEMETRY_OPTOUT=1`.
-- **Cliente:** maioria MIT, Apache-2.0, ISC e BSD. Pedem atenção **MPL-2.0** (`lightningcss`, só no build), **CC-BY-4.0** (dados do `caniuse-lite`), **BlueOak-1.0.0** e **OFL-1.1** (fontes, distribuídas como arquivos separados). Nenhuma incompatibilidade encontrada.
+- **Cliente:** maioria MIT, Apache-2.0, ISC e BSD. Pedem atenção **MPL-2.0** (`lightningcss`, só no build), **CC-BY-4.0** (dados do `caniuse-lite`), **BlueOak-1.0.0** e **OFL-1.1** (fontes, distribuídas como arquivos separados). Nenhuma incompatibilidade encontrada. O CI verifica as licenças de todas as dependências (`.github/scripts/check_licenses.py`).
 - `openapi-typescript` fica isolado em `src/Client/tools/openapi/`, porque exige TypeScript 5 e o Angular 22 exige o 6.

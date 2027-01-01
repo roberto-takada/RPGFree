@@ -15,6 +15,13 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Contribuidores do RPGFree"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
+# Workflows are code, not documentation.
+[[annotations]]
+path = [".github/**/*.yml"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Contribuidores do RPGFree"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # Code folders: fills in whatever a file header does not state.
 [[annotations]]
 path = ["src/**", "tests/**"]

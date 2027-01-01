@@ -38,6 +38,7 @@ Documentation/
 | | [Componentes base](04-design/componentes-base.md) | Estados e requisitos de acessibilidade dos componentes |
 | **Decisões** | [ADRs](adr/README.md) | Decisões de arquitetura (ADR-001 a ADR-012) |
 | **Dependências** | [Dependências e licenças](dependencias.md) | O que o projeto usa, licença e documentação |
+| **Revisões** | [Revisão do esqueleto do M0](05-revisoes/revisao-esqueleto-m0.md) | Achados e análise arquivo por arquivo |
 | **Apoio** | [Glossário](glossario.md) | Termos usados em todos os documentos |
 | | [Modelos para o repositório](modelos/README.md) | **Rascunhos** de CONTRIBUTING, SECURITY, PR, issues, GitHub Actions e configurações |
 
@@ -85,6 +86,8 @@ Documentation/
 
 Entradas mais recentes no topo. Formato: `descrição, DD/MM/AAAA, HH:MM, dev`. Regras em [CLAUDE.md](../CLAUDE.md).
 
+- Registradas as novas dependências de teste e a situação dos achados da revisão do M0, 31/12/2026, 16:58, roberto-takada
+- Adicionado o relatório de [revisão do esqueleto do M0](05-revisoes/revisao-esqueleto-m0.md), 31/12/2026, 16:39, roberto-takada
 - Adicionada a lista de [dependências e licenças](dependencias.md) do M0, 31/12/2026, 17:30, roberto-takada
 - Projeto passou a código em desenvolvimento; documentação em PT-BR e inglês (P-32), 31/12/2026, 17:23, roberto-takada
 - Corrigidos no protótipo os achados da revisão de M1 e M2 (estado de salvamento sem conexão, Wizard, recuperação, editor do Jogador, sair da conta, tema) e atualizada a revisão, 31/12/2026, 14:30, roberto-takada
